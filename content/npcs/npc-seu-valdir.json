@@ -1,0 +1,32 @@
+{
+  "id": "npc-seu-valdir",
+  "name": "Seu Valdir",
+  "role": "resident",
+  "title": "Morador — Rua das Acácias, 22",
+  "householdId": "house-acacias-22",
+  "appearance": {
+    "body": "elder_m",
+    "skinTone": "negra_01",
+    "hair": "bald_gray",
+    "outfit": "mechanic_overall",
+    "accessory": "cap_blue",
+    "spriteKey": "char-npc-seu-valdir",
+    "portraitKey": "portrait-npc-seu-valdir"
+  },
+  "personalityTraits": ["grumpy", "protective", "proud"],
+  "greetingPtBr": "O que foi agora? Cuidado com o Brutus ali fora que ele não gosta de correria.",
+  "initialTrust": 0,
+  "initialAdherence": 15,
+  "socialLinks": [
+    { "targetNpcId": "npc-tereza", "relation": "neighbor_friend", "weight": 0.15 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "int-house-acacias-22",
+      "anchor": "house22_workshop",
+      "facing": "down"
+    }
+  ]
+}

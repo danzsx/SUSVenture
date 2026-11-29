@@ -1,0 +1,33 @@
+{
+  "id": "npc-dona-cleusa",
+  "name": "Dona Cleusa",
+  "role": "resident",
+  "title": "Síndica — Conjunto Parque das Flores",
+  "householdId": null,
+  "appearance": {
+    "body": "elder_f",
+    "skinTone": "parda_01",
+    "hair": "bun_gray",
+    "outfit": "syndic_blazer",
+    "accessory": "glasses",
+    "spriteKey": "char-npc-dona-cleusa",
+    "portraitKey": "portrait-npc-dona-cleusa"
+  },
+  "personalityTraits": ["organized", "protective", "direct"],
+  "greetingPtBr": "Aqui no Parque das Flores quase todo mundo só chega às sete da noite. Se combinar direito no interfone, eu abro o mural dos blocos!",
+  "initialTrust": 1,
+  "initialAdherence": 65,
+  "socialLinks": [
+    { "targetNpcId": "npc-dr-rafael", "relation": "neighbor_friend", "weight": 0.3 },
+    { "targetNpcId": "npc-silvio", "relation": "neighbor_friend", "weight": 0.2 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "parque-das-flores",
+      "anchor": "parque_courtyard_gate",
+      "facing": "down"
+    }
+  ]
+}

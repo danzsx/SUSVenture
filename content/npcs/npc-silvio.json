@@ -1,0 +1,33 @@
+{
+  "id": "npc-silvio",
+  "name": "Sílvio",
+  "role": "ubs_staff",
+  "title": "Gerente Administrativo — UBS Jardim Esperança",
+  "householdId": null,
+  "appearance": {
+    "body": "adult_m",
+    "skinTone": "parda_02",
+    "hair": "short_dark",
+    "outfit": "manager_shirt",
+    "accessory": "glasses",
+    "spriteKey": "char-npc-silvio",
+    "portraitKey": "portrait-npc-silvio"
+  },
+  "personalityTraits": ["methodical", "stressed", "fair"],
+  "greetingPtBr": "Alex, a secretaria cobrou os indicadores do mês. Sincronize o tablet direitinho que eu seguro a pressão lá em cima.",
+  "initialTrust": 1,
+  "initialAdherence": 90,
+  "socialLinks": [
+    { "targetNpcId": "npc-lucia", "relation": "coworker", "weight": 0.35 },
+    { "targetNpcId": "npc-tereza", "relation": "coworker", "weight": 0.2 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "ubs-jardim-esperanca",
+      "anchor": "ubs_manager_corner",
+      "facing": "down"
+    }
+  ]
+}

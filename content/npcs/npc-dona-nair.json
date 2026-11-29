@@ -1,0 +1,48 @@
+{
+  "id": "npc-dona-nair",
+  "name": "Dona Nair",
+  "role": "resident",
+  "title": "Moradora — Rua das Acácias, 14",
+  "householdId": "house-acacias-14",
+  "appearance": {
+    "body": "elder_f",
+    "skinTone": "parda_02",
+    "hair": "bun_gray",
+    "outfit": "floral_dress_blue",
+    "accessory": "none",
+    "spriteKey": "char-npc-dona-nair",
+    "portraitKey": "portrait-npc-dona-nair"
+  },
+  "personalityTraits": ["stubborn", "generous", "proud"],
+  "greetingPtBr": "Oi, meu filho! Entra aí na cozinha — hoje tem bolo de fubá no forno!",
+  "initialTrust": 1,
+  "initialAdherence": 30,
+  "socialLinks": [
+    { "targetNpcId": "npc-tereza", "relation": "neighbor_friend", "weight": 0.3 },
+    { "targetNpcId": "npc-seu-antonio", "relation": "neighbor_friend", "weight": 0.25 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 720,
+      "zoneId": "int-house-acacias-14",
+      "anchor": "house14_kitchen",
+      "facing": "down"
+    },
+    {
+      "startMin": 720,
+      "endMin": 960,
+      "zoneId": "rua-das-acacias",
+      "anchor": "acacias_house14_gate",
+      "facing": "down",
+      "weatherExclude": ["heavy_rain"]
+    },
+    {
+      "startMin": 960,
+      "endMin": 1410,
+      "zoneId": "int-house-acacias-14",
+      "anchor": "house14_kitchen",
+      "facing": "down"
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "encounters": [
+    {
+      "id": "enc-dona-nair",
+      "npcId": "npc-dona-nair",
+      "householdId": "house-acacias-14",
+      "titlePtBr": "Sintonia do Papo — Dona Nair",
+      "initialHarmony": 38,
+      "initialPatience": 80,
+      "beats": [
+        {
+          "id": "nair-1",
+          "cue": "resistance",
+          "cueLabelPtBr": "Resistência Orgulhosa",
+          "textPtBr": "Ah, meu filho, não precisa anotar nada não! Eu tô ótima, minha pressão nunca me derrubou e não quero preocupar minha filha à toa.",
+          "bestMove": "validate",
+          "acceptableMove": "close_warmly",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "É bom alguém ouvir sem já sair dando bronca... A senhora aqui se vira sozinha há anos, né.",
+          "failReplyPtBr": "Ih, lá vem discurso de posto! Se for pra me dar sermão, nem precisava bater no portão."
+        },
+        {
+          "id": "nair-2",
+          "cue": "fake_news",
+          "cueLabelPtBr": "Mito do Grupo da Família",
+          "textPtBr": "No grupo mandaram que chá de folha de chuchu substitui o comprimido da manhã, e ainda não dá dor de estômago! Eu parei o remédio faz três dias.",
+          "bestMove": "present_fact",
+          "acceptableMove": "validate",
+          "requiresTimingWindow": false,
+          "requiresItemId": "folheto-saude",
+          "successReplyPtBr": "Nossa, olha nesse desenho aqui... o chá até ajuda a hidratar, mas não segura o pico de pressão sozinho! Vou voltar pro horário certo.",
+          "failReplyPtBr": "Hum... sei não, minha vizinha jurou que funcionou pra cunhada dela."
+        },
+        {
+          "id": "nair-3",
+          "cue": "closing",
+          "cueLabelPtBr": "Fechamento Afetivo",
+          "textPtBr": "Tá bom, menino, você ganhou! Pode olhar os pratinhos lá no quintal e semana que vem eu passo pra medir com a Lúcia.",
+          "bestMove": "close_warmly",
+          "acceptableMove": "validate",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Volta sempre, Alex! Da próxima separo um pedaço de bolo de fubá.",
+          "failReplyPtBr": "Nossa, que pressa... mas pode ir olhar o quintal lá fora."
+        }
+      ],
+      "successSummaryPtBr": "Dona Nair topou retomar o acompanhamento e liberou o quintal!",
+      "failSummaryPtBr": "A visita terminou meio atravessada, mas você ainda conseguiu registrar a ficha."
+    },
+    {
+      "id": "enc-seu-antonio",
+      "npcId": "npc-seu-antonio",
+      "householdId": "house-acacias-18",
+      "titlePtBr": "Sintonia do Papo — Seu Antônio",
+      "initialHarmony": 45,
+      "initialPatience": 90,
+      "beats": [
+        {
+          "id": "antonio-1",
+          "cue": "rambling",
+          "cueLabelPtBr": "Tagarelice Infinita (Acerte a Pausa!)",
+          "textPtBr": "Ô rapaz, entra! Isso me lembra 1984 quando eu pesquei um pintado de onze quilos lá na represa e o compadre Zé perdeu a bota na lama, aí depois a gente foi...",
+          "bestMove": "redirect",
+          "acceptableMove": "validate",
+          "requiresTimingWindow": true,
+          "successReplyPtBr": "Haha, boa pescaria mesmo! Mas deixa eu te responder do meu joelho e do meu cartão de vacina que você perguntou!",
+          "failReplyPtBr": "Espera que ainda nem cheguei na parte do fusca atolado! (Você ficou preso mais meia hora na sala...)"
+        },
+        {
+          "id": "antonio-2",
+          "cue": "vent",
+          "cueLabelPtBr": "Desabafo Silencioso",
+          "textPtBr": "Desculpa falar demais, viu... Desde que a finada partiu, às vezes passo três dias sem trocar palavra com ninguém nessa rua.",
+          "bestMove": "validate",
+          "acceptableMove": "close_warmly",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Obrigado por escutar de verdade, Alex. Vou ver se apareço no dominó da praça qualquer tarde dessas.",
+          "failReplyPtBr": "Pois é, todo mundo anda correndo hoje em dia..."
+        },
+        {
+          "id": "antonio-3",
+          "cue": "closing",
+          "cueLabelPtBr": "Despedida no Horário",
+          "textPtBr": "Pronto, meu cartão tá todo em dia! Vai lá cuidar da rua que o sol tá subindo.",
+          "bestMove": "close_warmly",
+          "acceptableMove": "redirect",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Até a próxima, meu jovem! Se quiser conferir os vasos no quintal, tá aberto!",
+          "failReplyPtBr": "Já vai? Ah, mas antes deixa eu te contar só mais uma coisinha..."
+        }
+      ],
+      "successSummaryPtBr": "Você ouviu Seu Antônio com carinho e saiu no horário sem magoá-lo!",
+      "failSummaryPtBr": "Seu Antônio te prendeu no papo, mas o cadastro foi atualizado."
+    },
+    {
+      "id": "enc-camila",
+      "npcId": "npc-camila",
+      "householdId": "house-acacias-20",
+      "titlePtBr": "Sintonia do Papo — Camila",
+      "initialHarmony": 34,
+      "initialPatience": 70,
+      "beats": [
+        {
+          "id": "camila-1",
+          "cue": "vent",
+          "cueLabelPtBr": "Sobrecarga & Pressa",
+          "textPtBr": "Olha, desculpa a correria, eu tô saindo pro segundo turno daqui a dez minutos! Eu sei que a vacina do Enzo atrasou, não precisa me julgar.",
+          "bestMove": "validate",
+          "acceptableMove": "redirect",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Nossa, que alívio... Achei que ia ouvir que sou mãe relapsa. É que o posto fecha na hora que eu saio do ônibus.",
+          "failReplyPtBr": "Falar que é só 'dar um jeitinho' é fácil pra quem não pega dois ônibus com criança!"
+        },
+        {
+          "id": "camila-2",
+          "cue": "clinical_hint",
+          "cueLabelPtBr": "Solução Prática",
+          "textPtBr": "Se tiver horário estendido ou sábado de campanha na praça, eu consigo levar o Enzo sem perder o ponto no trabalho!",
+          "bestMove": "present_fact",
+          "acceptableMove": "validate",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Sábado de manhã na praça?! Fechado demais! Anota o nome dele aí, por favor!",
+          "failReplyPtBr": "Vou tentar ver com minha patroa, mas não prometo nada..."
+        },
+        {
+          "id": "camila-3",
+          "cue": "closing",
+          "cueLabelPtBr": "Fechamento Rápido",
+          "textPtBr": "Valeu por ser direto, Alex! O portão do quintal fica destrancado se precisar dar aquela olhada rápida.",
+          "bestMove": "close_warmly",
+          "acceptableMove": "redirect",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Obrigada mesmo! Te vejo na campanha de sábado!",
+          "failReplyPtBr": "Preciso voar agora, tchau!"
+        }
+      ],
+      "successSummaryPtBr": "Camila confirmou a vacinação do Enzo e agradeceu pelo respeito ao tempo dela!",
+      "failSummaryPtBr": "Camila saiu correndo pro trabalho, mas o alerta ficou anotado no Tablet."
+    },
+    {
+      "id": "enc-seu-valdir",
+      "npcId": "npc-seu-valdir",
+      "householdId": "house-acacias-22",
+      "titlePtBr": "Sintonia do Papo — Seu Valdir",
+      "initialHarmony": 26,
+      "initialPatience": 75,
+      "beats": [
+        {
+          "id": "valdir-1",
+          "cue": "resistance",
+          "cueLabelPtBr": "Desconfiança no Portão",
+          "textPtBr": "Mais gente da prefeitura querendo mandar eu jogar fora minhas peças de oficina? Isso aqui é ferramenta minha, não é lixo não!",
+          "bestMove": "validate",
+          "acceptableMove": "redirect",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Hmph... pelo menos você entendeu que essas chaves não são entulho qualquer. Mas eu não vou jogar tudo fora.",
+          "failReplyPtBr": "Se veio falar de multa, pode dar meia-volta agora mesmo!"
+        },
+        {
+          "id": "valdir-2",
+          "cue": "fake_news",
+          "cueLabelPtBr": "Mito sobre Dengue",
+          "textPtBr": "E outra: mosquito da dengue só nasce em água limpinha, né? Naquela água escura do pneu velho não vinga nada!",
+          "bestMove": "present_fact",
+          "acceptableMove": "validate",
+          "requiresTimingWindow": false,
+          "requiresItemId": "folheto-saude",
+          "successReplyPtBr": "Sério que a larva aguenta até pneu velho e ovo seco por meses?! Aí complica... e o Brutus bebe água ali perto.",
+          "failReplyPtBr": "Conversa fiada! Sempre teve pneu aí e ninguém pegou nada."
+        },
+        {
+          "id": "valdir-3",
+          "cue": "closing",
+          "cueLabelPtBr": "Pacto pelo Quintal",
+          "textPtBr": "Tá certo, moleque. Pode entrar no quintal pra passar esse tal larvicida nos pneus — só não mexe na tigela limpa do Brutus!",
+          "bestMove": "close_warmly",
+          "acceptableMove": "validate",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Combinado! E se a prefeitura mandar o mutirão pra levar a carcaça pesada, eu ajudo a empurrar.",
+          "failReplyPtBr": "Vai lá rápido então antes que eu mude de ideia."
+        }
+      ],
+      "successSummaryPtBr": "Seu Valdir baixou a guarda e liberou a vistoria no quintal!",
+      "failSummaryPtBr": "Seu Valdir continuou desconfiado, mas deixou você olhar o quintal de longe."
+    },
+    {
+      "id": "enc-jessica",
+      "npcId": "npc-jessica",
+      "householdId": null,
+      "titlePtBr": "Sintonia do Papo — Jéssica (Onda de Boatos)",
+      "initialHarmony": 36,
+      "initialPatience": 80,
+      "beats": [
+        {
+          "id": "jessica-1",
+          "cue": "resistance",
+          "cueLabelPtBr": "Desconfiança Viral",
+          "textPtBr": "Olha, eu só repostei o áudio no grupo do Alto da Vista porque o pessoal daqui sempre fica por último pra saber das coisas! Ninguém explica nada direito.",
+          "bestMove": "validate",
+          "acceptableMove": "redirect",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Pô, valeu por não vir já me chamando de mentirosa... A galera aqui em cima fica assustada mesmo quando falta informação clara.",
+          "failReplyPtBr": "Ah pronto, mais alguém dando lição de moral sem nem ouvir por que o bairro tá preocupado!"
+        },
+        {
+          "id": "jessica-2",
+          "cue": "fake_news",
+          "cueLabelPtBr": "Boato sobre a Vacina",
+          "textPtBr": "Nesse áudio dizia que o lote novo da campanha na praça tá vencido e dá febre de uma semana! Se for verdade, eu aviso todo mundo pra não ir.",
+          "bestMove": "present_fact",
+          "acceptableMove": "validate",
+          "requiresTimingWindow": false,
+          "requiresItemId": "folheto-saude",
+          "successReplyPtBr": "Espera... aqui no folheto tem até o número do lote, a cadeia de frio da UBS e o telefone pra conferir! O áudio cortou um vídeo de três anos atrás!",
+          "failReplyPtBr": "Falar de boca é fácil, né? Quero ver provar isso pros meus seguidores."
+        },
+        {
+          "id": "jessica-3",
+          "cue": "closing",
+          "cueLabelPtBr": "Virada Comunitária",
+          "textPtBr": "Fechou, Alex! Vou gravar um vídeo rapidinho desmentindo esse áudio e convidando o pessoal do morro pro Dia D na Praça!",
+          "bestMove": "close_warmly",
+          "acceptableMove": "validate",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Tamo junto! Se precisar espalhar aviso verdadeiro aqui no Alto da Vista, manda no meu zap!",
+          "failReplyPtBr": "Vou postar uma nota curta lá no grupo, beleza?"
+        }
+      ],
+      "successSummaryPtBr": "Jéssica gravou um vídeo desmentindo o boato! A onda de fake news no bairro foi contida!",
+      "failSummaryPtBr": "Jéssica ainda ficou na defensiva, mas prometeu verificar antes de repassar novos áudios."
+    },
+    {
+      "id": "enc-dona-cleusa",
+      "npcId": "npc-dona-cleusa",
+      "householdId": null,
+      "titlePtBr": "Sintonia do Papo — Dona Cleusa (Parque das Flores)",
+      "initialHarmony": 38,
+      "initialPatience": 80,
+      "beats": [
+        {
+          "id": "cleusa-1",
+          "cue": "resistance",
+          "cueLabelPtBr": "Regra do Condomínio",
+          "textPtBr": "Olha, moço, eu tenho 64 apartamentos sob minha responsabilidade e metade dos moradores trabalha fora o dia inteiro! Não posso deixar qualquer um sair batendo porta por porta.",
+          "bestMove": "validate",
+          "acceptableMove": "redirect",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Ainda bem que você respeita a organização dos blocos! O pessoal daqui já cansou de gente aparecendo sem crachá nem aviso.",
+          "failReplyPtBr": "Se você não entende a rotina de quem pega ônibus às cinco da manhã, vai ser difícil combinar!"
+        },
+        {
+          "id": "cleusa-2",
+          "cue": "clinical_hint",
+          "cueLabelPtBr": "Acesso pelo Interfone & Mural",
+          "textPtBr": "Tem gestante no Bloco B e três idosos no Bloco A precisando atualizar a vacina da gripe. Como a UBS consegue atender quem só volta à noite?",
+          "bestMove": "present_fact",
+          "acceptableMove": "validate",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Horário estendido na Feira da Primavera e agendamento direto pelo interfone?! Assim sim funciona pro trabalhador!",
+          "failReplyPtBr": "Pois é, só pedir pra irem às duas da tarde no posto não resolve..."
+        },
+        {
+          "id": "cleusa-3",
+          "cue": "closing",
+          "cueLabelPtBr": "Parceria nos Blocos",
+          "textPtBr": "Pode deixar comigo, Alex! Vou fixar o calendário da equipe nos murais dos Blocos A e B hoje mesmo.",
+          "bestMove": "close_warmly",
+          "acceptableMove": "validate",
+          "requiresTimingWindow": false,
+          "successReplyPtBr": "Combinado! Qualquer recado urgente pros apartamentos, toca o interfone que eu ajudo!",
+          "failReplyPtBr": "Beleza, vou colocar no quadro de avisos."
+        }
+      ],
+      "successSummaryPtBr": "Dona Cleusa virou parceira da equipe e liberou os murais e interfones do Parque das Flores!",
+      "failSummaryPtBr": "Dona Cleusa anotou o recado da UBS, mas pediu mais antecedência na próxima visita."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "npc-tereza",
+  "name": "Dona Tereza",
+  "role": "ubs_staff",
+  "title": "ACS Veterana",
+  "householdId": null,
+  "appearance": {
+    "body": "elder_f",
+    "skinTone": "negra_01",
+    "hair": "bun_gray",
+    "outfit": "acs_veteran",
+    "accessory": "backpack",
+    "spriteKey": "char-npc-tereza",
+    "portraitKey": "portrait-npc-tereza"
+  },
+  "personalityTraits": ["experienced", "witty", "protective"],
+  "greetingPtBr": "Ô novato, não esquece a garrafa d'água! Dezoito anos de rua e te garanto: na Rua das Acácias, a sombra da mangueira vale ouro.",
+  "initialTrust": 2,
+  "initialAdherence": 100,
+  "socialLinks": [
+    { "targetNpcId": "npc-lucia", "relation": "coworker", "weight": 0.35 },
+    { "targetNpcId": "npc-dona-nair", "relation": "neighbor_friend", "weight": 0.3 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 660,
+      "zoneId": "ubs-jardim-esperanca",
+      "anchor": "ubs_acs_table",
+      "facing": "left"
+    },
+    {
+      "startMin": 660,
+      "endMin": 960,
+      "zoneId": "rua-das-acacias",
+      "anchor": "acacias_shade_bench",
+      "facing": "down",
+      "weatherExclude": ["heavy_rain"]
+    },
+    {
+      "startMin": 960,
+      "endMin": 1080,
+      "zoneId": "ubs-jardim-esperanca",
+      "anchor": "ubs_acs_table",
+      "facing": "left"
+    }
+  ]
+}

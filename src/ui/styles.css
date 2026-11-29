@@ -1,0 +1,1520 @@
+/* ============================================================================
+   SUSventure — Identidade Visual RPG Indie Pixel Art ("Brasil Solar")
+   Inspiração: Stardew Valley, Travellers Rest & Graveyard Keeper
+   Linguagem: Madeira entalhada quente, pergaminho solar, couro tático & azulejo
+   ============================================================================ */
+
+:root {
+  --ink-deep: #1b1624;
+  --ink-wood: #2b1812;
+  --ink-warm: #4f2d1d;
+  --ink-muted: #735648;
+
+  --wood-dark: #3d2419;
+  --wood-frame: #5c3724;
+  --wood-mid: #825033;
+  --wood-warm: #a86d48;
+  --wood-hi: #deb085;
+
+  --paper-bright: #faf4e8;
+  --paper-cream: #f7efe1;
+  --paper-warm: #f0dcc5;
+  --paper-aged: #e6cfad;
+  --paper-shadow: #c9ab93;
+
+  --sus-deep: #17385c;
+  --sus-blue: #2c71a6;
+  --sus-mid: #3684bd;
+  --sus-light: #9ee0f7;
+
+  --health-deep: #194d44;
+  --health-mid: #338c74;
+  --health-bright: #72cf9f;
+
+  --grass-mid: #458546;
+  --grass-bright: #83bf5c;
+
+  --sun-deep: #9e471c;
+  --sun-warm: #d47524;
+  --sun-gold: #f2a638;
+  --sun-bright: #ffd15c;
+  --sun-cream: #fff0a6;
+
+  --coral-deep: #731d2b;
+  --coral-mid: #b83242;
+  --coral-bright: #eb5e65;
+  --terracotta: #c97449;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--ink-deep);
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Segoe UI', sans-serif;
+  color: var(--ink-wood);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-root canvas,
+.px-icon,
+.dialogue-portrait {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#ui-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.px-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================================
+   1. HUD COMPACTO — ALMANAQUE DE BOLSO (CANTO SUPERIOR ESQUERDO)
+   ============================================================================ */
+
+.hud-panel {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 230px;
+  background: var(--paper-cream);
+  border: 3px solid var(--wood-dark);
+  box-shadow:
+    inset 0 2px 0 var(--paper-bright),
+    inset 0 -3px 0 var(--paper-aged),
+    0 0 0 2px var(--wood-warm),
+    0 4px 0 rgba(27, 22, 36, 0.55);
+  border-radius: 3px;
+  padding: 7px 9px 8px;
+  pointer-events: auto;
+}
+
+.hud-top-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 2px solid var(--paper-shadow);
+}
+
+.hud-weather-badge {
+  width: 34px;
+  height: 34px;
+  background: var(--wood-frame);
+  border: 2px solid var(--wood-dark);
+  box-shadow: inset 0 2px 0 var(--wood-mid);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.weather-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.hud-time-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.hud-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.hud-clock {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink-wood);
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.hud-date {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--wood-mid);
+  white-space: nowrap;
+}
+
+.hud-subrow {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--sus-deep);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-sep {
+  color: var(--paper-shadow);
+}
+
+.hud-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 18px 1fr 24px;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.bar-track {
+  height: 10px;
+  background: var(--wood-dark);
+  border: 2px solid var(--wood-frame);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 0 rgba(27, 22, 36, 0.5);
+}
+
+.bar-fill {
+  height: 100%;
+  transition: width 140ms ease-out;
+  box-shadow: inset 0 2px 0 rgba(255, 244, 232, 0.38);
+}
+
+.bar-stamina {
+  background: var(--grass-mid);
+}
+
+.bar-hydration {
+  background: var(--sus-mid);
+}
+
+.bar-mood {
+  background: var(--sun-gold);
+}
+
+.bar-val {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-warm);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 2px solid var(--paper-shadow);
+}
+
+.hud-money-wrap,
+.hud-rhythm-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.hud-money {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--wood-dark);
+}
+
+.hud-rhythm-wrap {
+  background: var(--health-deep);
+  border: 2px solid var(--wood-dark);
+  border-radius: 2px;
+  padding: 1px 6px 1px 4px;
+}
+
+.hud-rhythm {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--sun-bright);
+}
+
+.hud-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.hud-chips:empty {
+  display: none;
+}
+
+.hud-sunscreen,
+.hud-route {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 2px;
+  border: 2px solid var(--wood-dark);
+  align-items: center;
+}
+
+.hud-sunscreen {
+  background: var(--sun-warm);
+  color: var(--paper-bright);
+}
+
+.hud-route {
+  background: var(--health-mid);
+  color: var(--paper-bright);
+}
+
+/* ============================================================================
+   2. CANTO SUPERIOR DIREITO — PLACA DE BAIRRO & DOCK COMPACTO DE ÍCONES
+   ============================================================================ */
+
+.top-right-stack {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.zone-plaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--wood-frame);
+  border: 3px solid var(--wood-dark);
+  box-shadow:
+    inset 0 2px 0 var(--wood-warm),
+    inset 0 -2px 0 var(--wood-dark),
+    0 3px 0 rgba(27, 22, 36, 0.55);
+  border-radius: 3px;
+  padding: 4px 10px 4px 7px;
+  pointer-events: auto;
+}
+
+.pin-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.zone-banner {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--paper-bright);
+  text-shadow: 0 1px 0 var(--wood-dark);
+  letter-spacing: 0.2px;
+}
+
+.top-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.top-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 7px;
+  background: var(--paper-cream);
+  color: var(--ink-wood);
+  border: 2px solid var(--wood-dark);
+  box-shadow:
+    inset 0 2px 0 var(--paper-bright),
+    inset 0 -2px 0 var(--paper-aged),
+    0 2px 0 rgba(27, 22, 36, 0.5);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 80ms ease, background 80ms ease;
+}
+
+.top-pill-btn.icon-only {
+  width: 28px;
+  padding: 0;
+  justify-content: center;
+}
+
+.top-pill-btn .btn-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.top-pill-btn.accent {
+  background: var(--sun-gold);
+  color: var(--ink-wood);
+  box-shadow:
+    inset 0 2px 0 var(--sun-cream),
+    inset 0 -2px 0 var(--sun-warm),
+    0 2px 0 rgba(27, 22, 36, 0.5);
+}
+
+.top-pill-btn:hover {
+  transform: translateY(-1px);
+  background: var(--paper-bright);
+}
+
+.top-pill-btn.accent:hover {
+  background: var(--sun-bright);
+}
+
+.top-pill-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.top-pill-btn.muted {
+  background: var(--paper-shadow);
+  opacity: 0.85;
+}
+
+/* ============================================================================
+   3. FAIXAS CONTEXTUAIS, PROMPT NO MUNDO & TOAST
+   ============================================================================ */
+
+.hud-event-banner {
+  display: none;
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 410px;
+  background: var(--coral-mid);
+  border: 3px solid var(--coral-deep);
+  box-shadow:
+    inset 0 2px 0 var(--coral-bright),
+    0 3px 0 rgba(27, 22, 36, 0.6);
+  border-radius: 3px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--paper-bright);
+  text-shadow: 0 1px 0 var(--coral-deep);
+  text-align: center;
+  line-height: 1.3;
+  z-index: 25;
+}
+
+.hud-event-banner.visible {
+  display: block;
+}
+
+.yard-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--health-deep);
+  border: 3px solid var(--wood-dark);
+  box-shadow:
+    inset 0 2px 0 var(--health-mid),
+    0 3px 0 rgba(27, 22, 36, 0.55);
+  color: var(--paper-bright);
+  padding: 5px 13px;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 3px;
+  display: none;
+  z-index: 24;
+}
+
+.yard-banner.visible {
+  display: block;
+}
+
+.interact-prompt {
+  position: absolute;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper-cream);
+  border: 3px solid var(--wood-dark);
+  box-shadow:
+    inset 0 2px 0 var(--paper-bright),
+    0 3px 0 rgba(27, 22, 36, 0.55);
+  color: var(--ink-wood);
+  padding: 4px 12px 4px 6px;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 3px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.interact-prompt.visible {
+  display: flex;
+}
+
+.interact-key {
+  background: var(--wood-frame);
+  color: var(--sun-bright);
+  border: 2px solid var(--wood-dark);
+  box-shadow: inset 0 1px 0 var(--wood-warm);
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.hud-toast {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--wood-dark);
+  border: 2px solid var(--wood-hi);
+  box-shadow: 0 3px 0 rgba(27, 22, 36, 0.7);
+  color: var(--paper-bright);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  z-index: 35;
+}
+
+.hud-toast.visible {
+  opacity: 1;
+}
+
+/* ============================================================================
+   4. BARRA RÁPIDA DE COURO & MADEIRA (QUICKBAR RPG)
+   ============================================================================ */
+
+.quickbar {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  background: var(--wood-frame);
+  border: 3px solid var(--wood-dark);
+  box-shadow:
+    inset 0 2px 0 var(--wood-warm),
+    inset 0 -3px 0 var(--wood-dark),
+    0 4px 0 rgba(27, 22, 36, 0.6);
+  border-radius: 4px;
+  padding: 5px 6px;
+  pointer-events: auto;
+}
+
+.quick-slot {
+  position: relative;
+  width: 56px;
+  height: 54px;
+  background: var(--paper-warm);
+  border: 2px solid var(--wood-dark);
+  box-shadow:
+    inset 0 2px 0 var(--paper-aged),
+    inset 0 -2px 0 var(--paper-bright);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding-top: 4px;
+  color: var(--ink-wood);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 80ms ease, background 80ms ease;
+}
+
+.quick-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.quick-lbl {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--ink-warm);
+  line-height: 1;
+}
+
+.quick-key {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 8px;
+  font-weight: 800;
+  color: var(--paper-bright);
+  background: var(--wood-dark);
+  padding: 0 3px;
+  border-radius: 1px;
+  line-height: 1.3;
+}
+
+.quick-slot:hover {
+  transform: translateY(-2px);
+  background: var(--paper-bright);
+}
+
+.quick-slot.active {
+  background: var(--sun-cream);
+  border-color: var(--sun-deep);
+  box-shadow:
+    inset 0 0 0 2px var(--sun-gold),
+    0 0 0 1px var(--wood-hi);
+}
+
+.quick-slot.active .quick-key {
+  background: var(--sun-deep);
+  color: var(--sun-cream);
+}
+
+/* ============================================================================
+   5. CAIXA DE DIÁLOGO (PERGAMINHO QUENTE + MOLDURA DE MADEIRA)
+   ============================================================================ */
+
+.dialogue-box {
+  position: absolute;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(650px, calc(100% - 32px));
+  background: var(--paper-cream);
+  border: 3px solid var(--wood-dark);
+  box-shadow:
+    inset 0 3px 0 var(--paper-bright),
+    inset 0 -3px 0 var(--paper-aged),
+    0 0 0 3px var(--wood-mid),
+    0 7px 0 rgba(27, 22, 36, 0.65);
+  border-radius: 4px;
+  padding: 12px 14px;
+  display: none;
+  gap: 14px;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.dialogue-box.open {
+  display: flex;
+}
+
+.dialogue-portrait-frame {
+  padding: 4px;
+  background: var(--wood-frame);
+  border: 2px solid var(--wood-dark);
+  box-shadow:
+    inset 0 2px 0 var(--wood-warm),
+    0 2px 0 rgba(27, 22, 36, 0.35);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.dialogue-portrait {
+  display: block;
+  width: 92px;
+  height: 92px;
+  background: var(--paper-aged);
+  border: 2px solid var(--wood-dark);
+}
+
+.dialogue-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.dialogue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--paper-shadow);
+}
+
+.dialogue-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-wood);
+}
+
+.dialogue-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--paper-bright);
+  background: var(--health-mid);
+  border: 2px solid var(--health-deep);
+  border-radius: 2px;
+  padding: 1px 7px;
+}
+
+.dialogue-text {
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--ink-wood);
+  font-weight: 600;
+}
+
+.dialogue-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.dialogue-trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-warm);
+}
+
+.trust-hearts {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.heart-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.dialogue-close {
+  background: var(--sus-blue);
+  color: var(--paper-bright);
+  border: 2px solid var(--sus-deep);
+  box-shadow:
+    inset 0 2px 0 var(--sus-mid),
+    0 2px 0 var(--wood-dark);
+  border-radius: 3px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dialogue-close:hover {
+  background: var(--sus-mid);
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+   6. MODAIS UNIFICADOS — PERGAMINHO, CADERNO, PRANCHETA & MOCHILA DE COURO
+   ============================================================================ */
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 22, 36, 0.68);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 40;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  width: min(580px, calc(100vw - 36px));
+  background: var(--paper-cream);
+  color: var(--ink-wood);
+  border: 3px solid var(--wood-dark);
+  box-shadow:
+    inset 0 3px 0 var(--paper-bright),
+    inset 0 -3px 0 var(--paper-aged),
+    0 0 0 3px var(--wood-mid),
+    0 10px 0 rgba(27, 22, 36, 0.72);
+  border-radius: 5px;
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-card.wide {
+  width: min(740px, calc(100vw - 36px));
+}
+
+.scrollable-modal {
+  max-height: 86vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 9px;
+  border-bottom: 2px solid var(--paper-shadow);
+}
+
+.modal-header h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink-wood);
+  margin-bottom: 4px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  background: var(--paper-aged);
+  border: 2px solid var(--wood-warm);
+  border-radius: 2px;
+  color: var(--ink-wood);
+}
+
+.badge.weight-light {
+  background: var(--health-deep);
+  border-color: var(--wood-dark);
+  color: var(--paper-bright);
+}
+
+.badge.weight-overloaded {
+  background: var(--coral-mid);
+  border-color: var(--coral-deep);
+  color: var(--paper-bright);
+}
+
+/* Botões táteis de madeira / RPG */
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--paper-warm);
+  color: var(--ink-wood);
+  border: 2px solid var(--wood-dark);
+  box-shadow:
+    inset 0 2px 0 var(--paper-bright),
+    inset 0 -2px 0 var(--paper-shadow),
+    0 2px 0 var(--wood-dark);
+  border-radius: 3px;
+  padding: 6px 11px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 70ms ease, background 70ms ease;
+}
+
+.pixel-btn:hover {
+  background: var(--paper-bright);
+  transform: translateY(-1px);
+}
+
+.pixel-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.pixel-btn.accent {
+  background: var(--sus-blue);
+  color: var(--paper-bright);
+  border-color: var(--sus-deep);
+  box-shadow:
+    inset 0 2px 0 var(--sus-mid),
+    inset 0 -2px 0 var(--sus-deep),
+    0 2px 0 var(--wood-dark);
+}
+
+.pixel-btn.accent:hover {
+  background: var(--sus-mid);
+}
+
+.pixel-btn.danger {
+  background: var(--coral-mid);
+  color: var(--paper-bright);
+  border-color: var(--coral-deep);
+  box-shadow:
+    inset 0 2px 0 var(--coral-bright),
+    0 2px 0 var(--wood-dark);
+}
+
+.pixel-btn.danger:hover {
+  background: var(--coral-bright);
+  color: var(--ink-wood);
+}
+
+.pixel-btn.small {
+  padding: 4px 8px;
+  font-size: 10px;
+}
+
+.modal-hint {
+  font-size: 11px;
+  color: var(--ink-muted);
+  line-height: 1.42;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   7. MOCHILA TÁTICA 4x3 (BOLSA DE COURO & LONA COM ÍCONES PIXEL ART)
+   ============================================================================ */
+
+.bp-layout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.bp-grid-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bp-grid {
+  display: grid;
+  width: fit-content;
+  gap: 5px;
+  background: var(--wood-frame);
+  padding: 8px;
+  border: 3px solid var(--wood-dark);
+  box-shadow:
+    inset 0 2px 0 var(--wood-mid),
+    0 3px 0 rgba(27, 22, 36, 0.35);
+  border-radius: 4px;
+  position: relative;
+}
+
+.bp-cell {
+  background: var(--wood-dark);
+  border: 2px dashed var(--wood-mid);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.bp-cell:hover {
+  background: var(--wood-mid);
+  border-color: var(--sun-bright);
+}
+
+.bp-item {
+  position: relative;
+  background: var(--paper-cream);
+  border: 2px solid var(--wood-dark);
+  box-shadow:
+    inset 0 3px 0 var(--item-accent, var(--wood-warm)),
+    inset 0 -2px 0 var(--paper-shadow);
+  border-radius: 3px;
+  color: var(--ink-wood);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 3px 3px;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 70ms ease;
+}
+
+.bp-item:hover {
+  background: var(--paper-bright);
+  transform: translateY(-1px);
+}
+
+.bp-item.selected {
+  background: var(--sun-cream);
+  border-color: var(--sun-deep);
+  box-shadow:
+    inset 0 3px 0 var(--item-accent, var(--sun-gold)),
+    0 0 0 2px var(--sun-gold);
+}
+
+.bp-item-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.bp-item-charges {
+  position: absolute;
+  top: 4px;
+  right: 3px;
+  background: var(--wood-dark);
+  color: var(--sun-bright);
+  font-size: 8px;
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.bp-item-name {
+  font-size: 10px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.bp-item-weight {
+  font-size: 9px;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.bp-side {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bp-detail,
+.bp-stash {
+  background: var(--paper-warm);
+  border: 2px solid var(--paper-shadow);
+  border-radius: 3px;
+  padding: 9px 11px;
+}
+
+.bp-detail h4,
+.bp-stash h4,
+.p4-section h4,
+.tablet-campaign h4 {
+  color: var(--wood-dark);
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.bp-detail p {
+  font-size: 11px;
+  line-height: 1.42;
+  color: var(--ink-warm);
+  margin-bottom: 6px;
+}
+
+.bp-meta {
+  font-weight: 700;
+  color: var(--sus-deep) !important;
+}
+
+.bp-actions,
+.bp-stash-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.stash-btn {
+  padding-left: 5px !important;
+}
+
+/* ============================================================================
+   8. TABLET e-SUS, PRONTUÁRIOS, ROTAS, SINTONIA DO PAPO, ARCADE & CADERNO
+   ============================================================================ */
+
+.tablet-list,
+.chart-list,
+.tablet-quest-list,
+.a11y-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tablet-row,
+.chart-row,
+.tablet-quest-row,
+.equip-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper-bright);
+  border: 2px solid var(--paper-shadow);
+  border-radius: 3px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--ink-wood);
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto;
+  font-size: 11px;
+}
+
+.chart-row.flagged {
+  border-color: var(--coral-mid);
+  background: #fae2df;
+}
+
+.chart-label {
+  font-weight: 800;
+  color: var(--wood-dark);
+  margin-bottom: 2px;
+}
+
+.chart-recorded {
+  color: var(--ink-warm);
+}
+
+.chart-clue {
+  color: var(--sus-deep);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.chart-referral {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--sun-cream);
+  border: 2px solid var(--sun-warm);
+  border-radius: 3px;
+  padding: 8px 10px;
+  cursor: pointer;
+  color: var(--ink-wood);
+}
+
+.tablet-sub {
+  font-size: 10px;
+  color: var(--sus-deep);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.tablet-badges {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  background: var(--paper-aged);
+  border: 2px solid var(--paper-shadow);
+  border-radius: 2px;
+  color: var(--ink-wood);
+}
+
+.pill.done {
+  background: var(--health-deep);
+  border-color: var(--health-deep);
+  color: var(--paper-bright);
+}
+
+.pill.warn {
+  background: var(--sun-warm);
+  border-color: var(--sun-deep);
+  color: var(--paper-bright);
+}
+
+.tablet-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 2px solid var(--paper-shadow);
+  padding-top: 8px;
+  font-size: 12px;
+}
+
+.tablet-campaign {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-top: 2px solid var(--paper-shadow);
+  padding-top: 9px;
+}
+
+.tablet-alert-banner {
+  background: var(--coral-mid);
+  border: 2px solid var(--coral-deep);
+  border-radius: 3px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--paper-bright);
+  line-height: 1.35;
+}
+
+.tablet-quest-row.done,
+.ach-done {
+  border-color: var(--health-mid);
+  background: #e4f4eb;
+}
+
+/* Sintonia do Papo & Timing Bar */
+.social-meters {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-warm);
+}
+
+.social-stage {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--paper-bright);
+  border: 2px solid var(--paper-shadow);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+
+.social-speech {
+  font-size: 13px;
+  line-height: 1.48;
+  font-weight: 600;
+  color: var(--ink-wood);
+}
+
+.social-feedback {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--sun-deep);
+  background: var(--sun-cream);
+  border-left: 4px solid var(--sun-gold);
+  padding: 5px 8px;
+  border-radius: 2px;
+}
+
+.social-moves {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.timing-wrap {
+  background: var(--paper-warm);
+  border: 2px solid var(--wood-warm);
+  border-radius: 3px;
+  padding: 8px 10px;
+}
+
+.timing-label {
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--ink-wood);
+}
+
+.timing-track {
+  position: relative;
+  height: 14px;
+  background: var(--wood-dark);
+  border: 2px solid var(--wood-frame);
+  border-radius: 2px;
+}
+
+.timing-zone {
+  position: absolute;
+  left: 35%;
+  width: 30%;
+  top: 0;
+  bottom: 0;
+  background: var(--grass-mid);
+}
+
+.timing-marker {
+  position: absolute;
+  top: -3px;
+  width: 7px;
+  height: 18px;
+  background: var(--sun-bright);
+  border: 2px solid var(--wood-dark);
+  border-radius: 1px;
+  transform: translateX(-50%);
+}
+
+.yard-target {
+  background: var(--paper-bright);
+  border: 2px solid var(--paper-shadow);
+  border-radius: 3px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  background: var(--paper-bright);
+  border: 2px solid var(--paper-shadow);
+  border-radius: 3px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Cards de Rota, Praça, Dificuldade & Arcade */
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.route-card {
+  background: var(--paper-bright);
+  border: 2px solid var(--paper-shadow);
+  box-shadow: 0 2px 0 var(--paper-shadow);
+  border-radius: 3px;
+  color: var(--ink-wood);
+  padding: 9px 11px;
+  text-align: left;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: transform 70ms ease, border-color 70ms ease;
+}
+
+.route-card:hover {
+  border-color: var(--wood-mid);
+  transform: translateY(-1px);
+}
+
+.route-card strong {
+  color: var(--wood-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.route-card.selected {
+  border-color: var(--health-deep);
+  background: #dff2e8;
+  box-shadow: inset 0 0 0 1px var(--health-mid);
+}
+
+.study-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.equip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 175px;
+  overflow-y: auto;
+}
+
+.gossip-box {
+  background: var(--paper-bright);
+  border: 2px solid var(--paper-shadow);
+  border-radius: 3px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.gossip-line.positive {
+  color: var(--health-deep);
+}
+
+.gossip-line.negative {
+  color: var(--coral-mid);
+}
+
+.arcade-rank-badge {
+  background: var(--sun-gold);
+  color: var(--ink-wood);
+  border: 2px solid var(--wood-dark);
+  box-shadow: inset 0 2px 0 var(--sun-cream);
+  border-radius: 3px;
+  padding: 4px 12px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* Caderno de Campo — Folhas Ilustradas */
+.notebook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.notebook-card {
+  background: var(--paper-bright);
+  border: 2px solid var(--paper-shadow);
+  border-radius: 3px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.notebook-card.unlocked {
+  border-color: var(--wood-warm);
+  box-shadow: 0 2px 0 var(--paper-aged);
+}
+
+.notebook-card.locked {
+  background: var(--paper-warm);
+  opacity: 0.72;
+}
+
+.notebook-card strong {
+  color: var(--wood-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.notebook-card p {
+  line-height: 1.42;
+  color: var(--ink-warm);
+}
+
+.notebook-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.settings-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.volume-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.volume-row input[type='range'] {
+  accent-color: var(--sus-blue);
+  cursor: pointer;
+}
+
+/* ============================================================================
+   9. ACESSIBILIDADE 1.0 (SV-028 — PRESERVADA & APRIMORADA)
+   ============================================================================ */
+
+body.a11y-clean-font,
+body.a11y-clean-font #app,
+body.a11y-clean-font button {
+  font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  letter-spacing: 0.15px;
+}
+
+body.a11y-clean-font .dialogue-text,
+body.a11y-clean-font .social-speech,
+body.a11y-clean-font .notebook-card p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+body.a11y-high-contrast .hud-panel,
+body.a11y-high-contrast .zone-plaque,
+body.a11y-high-contrast .quickbar,
+body.a11y-high-contrast .modal-card,
+body.a11y-high-contrast .dialogue-box {
+  border-color: var(--ink-deep);
+  box-shadow: 0 0 0 3px var(--sun-bright), 0 4px 0 var(--ink-deep);
+}
+
+body.a11y-high-contrast .pixel-btn,
+body.a11y-high-contrast .top-pill-btn {
+  border-color: var(--ink-deep);
+}
+
+body.a11y-reduced-motion * {
+  transition: none !important;
+  animation: none !important;
+}

@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "tablet-esus",
+      "namePtBr": "Tablet e-SUS",
+      "shortLabelPtBr": "Tablet",
+      "descriptionPtBr": "Registra visitas, vistorias e fichas da Microárea 04. Sincronize na UBS.",
+      "category": "essential",
+      "width": 1,
+      "height": 2,
+      "weightGrams": 450,
+      "maxCharges": 0,
+      "colorHex": "#3684bd",
+      "removable": false
+    },
+    {
+      "id": "garrafa-agua",
+      "namePtBr": "Garrafa d'Água 750ml",
+      "shortLabelPtBr": "Água",
+      "descriptionPtBr": "Recupera +28 de Hidratação em campo. Pode ser reabastecida na UBS.",
+      "category": "hydration",
+      "width": 1,
+      "height": 2,
+      "weightGrams": 600,
+      "maxCharges": 2,
+      "colorHex": "#5cb2e0",
+      "removable": true
+    },
+    {
+      "id": "protetor-solar",
+      "namePtBr": "Protetor Solar FPS 50",
+      "shortLabelPtBr": "Protetor",
+      "descriptionPtBr": "Reduz em 60% o desgaste solar por 4 horas de turno.",
+      "category": "protection",
+      "width": 1,
+      "height": 1,
+      "weightGrams": 200,
+      "maxCharges": 2,
+      "colorHex": "#f2a638",
+      "removable": true
+    },
+    {
+      "id": "kit-larvicida",
+      "namePtBr": "Kit Larvicida BTI",
+      "shortLabelPtBr": "Larvicida",
+      "descriptionPtBr": "Elimina focos em calhas, pneus e caixas d'água durante a vistoria de quintal.",
+      "category": "field_tool",
+      "width": 2,
+      "height": 1,
+      "weightGrams": 500,
+      "maxCharges": 3,
+      "colorHex": "#3fa382",
+      "removable": true
+    },
+    {
+      "id": "prancheta-papel",
+      "namePtBr": "Prancheta de Backup",
+      "shortLabelPtBr": "Prancheta",
+      "descriptionPtBr": "Salva suas anotações se a bateria do tablet ou o sinal 4G falharem.",
+      "category": "field_tool",
+      "width": 1,
+      "height": 2,
+      "weightGrams": 300,
+      "maxCharges": 0,
+      "colorHex": "#a86d48",
+      "removable": true
+    },
+    {
+      "id": "capa-chuva",
+      "namePtBr": "Capa de Chuva Dobrável",
+      "shortLabelPtBr": "Capa",
+      "descriptionPtBr": "Anula a perda de velocidade na rua durante chuvas leves e tempestades.",
+      "category": "protection",
+      "width": 2,
+      "height": 1,
+      "weightGrams": 350,
+      "maxCharges": 0,
+      "colorHex": "#ffd15c",
+      "removable": true
+    },
+    {
+      "id": "petisco-cao",
+      "namePtBr": "Petisco p/ Cachorros",
+      "shortLabelPtBr": "Petisco",
+      "descriptionPtBr": "Acalma cães territoriais como o Brutus e garante passagem tranquila.",
+      "category": "social",
+      "width": 1,
+      "height": 1,
+      "weightGrams": 150,
+      "maxCharges": 2,
+      "colorHex": "#c97449",
+      "removable": true
+    },
+    {
+      "id": "folheto-saude",
+      "namePtBr": "Folheto Ilustrado SUS",
+      "shortLabelPtBr": "Folheto",
+      "descriptionPtBr": "Ajuda a desconstruir boatos e fake news durante a Sintonia do Papo.",
+      "category": "social",
+      "width": 1,
+      "height": 1,
+      "weightGrams": 150,
+      "maxCharges": 2,
+      "colorHex": "#a85cb3",
+      "removable": true
+    }
+  ]
+}

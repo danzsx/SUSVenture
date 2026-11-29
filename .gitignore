@@ -1,0 +1,11 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+artifacts/tmp/
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+

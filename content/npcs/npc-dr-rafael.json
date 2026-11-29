@@ -1,0 +1,40 @@
+{
+  "id": "npc-dr-rafael",
+  "name": "Dr. Rafael",
+  "role": "ubs_staff",
+  "title": "Médico de Família — UBS Jardim Esperança",
+  "householdId": null,
+  "appearance": {
+    "body": "adult_m",
+    "skinTone": "clara_01",
+    "hair": "short_dark",
+    "outfit": "doctor_coat",
+    "accessory": "glasses",
+    "spriteKey": "char-npc-dr-rafael",
+    "portraitKey": "portrait-npc-dr-rafael"
+  },
+  "personalityTraits": ["earnest", "studious", "humble"],
+  "greetingPtBr": "Alex, ainda tô aprendendo o mapa das vielas — sem os ACS, o consultório não enxerga metade do que acontece na rua!",
+  "initialTrust": 2,
+  "initialAdherence": 95,
+  "socialLinks": [
+    { "targetNpcId": "npc-lucia", "relation": "coworker", "weight": 0.35 },
+    { "targetNpcId": "npc-dona-cleusa", "relation": "neighbor_friend", "weight": 0.25 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 780,
+      "zoneId": "ubs-jardim-esperanca",
+      "anchor": "ubs_doctor_corner",
+      "facing": "down"
+    },
+    {
+      "startMin": 780,
+      "endMin": 1410,
+      "zoneId": "parque-das-flores",
+      "anchor": "parque_doctor_spot",
+      "facing": "down"
+    }
+  ]
+}

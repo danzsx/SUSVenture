@@ -1,0 +1,32 @@
+{
+  "id": "npc-lucia",
+  "name": "Enfermeira Lúcia",
+  "role": "ubs_staff",
+  "title": "Enfermeira da Equipe",
+  "householdId": null,
+  "appearance": {
+    "body": "adult_f",
+    "skinTone": "parda_01",
+    "hair": "bob_brown",
+    "outfit": "nurse_white",
+    "accessory": "glasses",
+    "spriteKey": "char-npc-lucia",
+    "portraitKey": "portrait-npc-lucia"
+  },
+  "personalityTraits": ["organized", "demanding", "caring"],
+  "greetingPtBr": "Bom dia, Alex! O café já passou na copa. Antes de descer pra Rua das Acácias, confere o mural e passa protetor — hoje o sol vai castigar.",
+  "initialTrust": 1,
+  "initialAdherence": 100,
+  "socialLinks": [
+    { "targetNpcId": "npc-tereza", "relation": "coworker", "weight": 0.35 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1050,
+      "zoneId": "ubs-jardim-esperanca",
+      "anchor": "ubs_nurse_desk",
+      "facing": "down"
+    }
+  ]
+}

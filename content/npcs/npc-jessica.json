@@ -1,0 +1,33 @@
+{
+  "id": "npc-jessica",
+  "name": "Jéssica",
+  "role": "resident",
+  "title": "Influenciadora Local — Alto da Vista",
+  "householdId": null,
+  "appearance": {
+    "body": "adult_f",
+    "skinTone": "parda_01",
+    "hair": "ponytail_dark",
+    "outfit": "influencer_purple",
+    "accessory": "none",
+    "spriteKey": "char-npc-jessica",
+    "portraitKey": "portrait-npc-jessica"
+  },
+  "personalityTraits": ["expressive", "skeptical", "connected"],
+  "greetingPtBr": "Oi, você é o agente novo do posto? Espera só eu fechar esse vídeo pro grupo do bairro!",
+  "initialTrust": 1,
+  "initialAdherence": 25,
+  "socialLinks": [
+    { "targetNpcId": "npc-dona-neide", "relation": "neighbor_friend", "weight": 0.35 },
+    { "targetNpcId": "npc-dona-nair", "relation": "neighbor_friend", "weight": 0.2 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "alto-da-vista",
+      "anchor": "alto_jessica_porch",
+      "facing": "down"
+    }
+  ]
+}

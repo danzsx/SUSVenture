@@ -1,0 +1,33 @@
+{
+  "id": "npc-carla",
+  "name": "Carla",
+  "role": "ubs_staff",
+  "title": "Recepcionista da UBS",
+  "householdId": null,
+  "appearance": {
+    "body": "adult_f",
+    "skinTone": "parda_02",
+    "hair": "ponytail_dark",
+    "outfit": "reception_teal",
+    "accessory": "none",
+    "spriteKey": "char-npc-carla",
+    "portraitKey": "portrait-npc-carla"
+  },
+  "personalityTraits": ["sharp", "welcoming", "multitasking"],
+  "greetingPtBr": "Oi, Alex! Hoje a recepção já abriu animada. Se for sair pra Praça das Mangueiras, passa na Padaria do Seu Zeca — ele separou pão de queijo fresco!",
+  "initialTrust": 2,
+  "initialAdherence": 100,
+  "socialLinks": [
+    { "targetNpcId": "npc-lucia", "relation": "coworker", "weight": 0.3 },
+    { "targetNpcId": "npc-bruno", "relation": "coworker", "weight": 0.3 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1080,
+      "zoneId": "ubs-jardim-esperanca",
+      "anchor": "ubs_reception_desk",
+      "facing": "down"
+    }
+  ]
+}

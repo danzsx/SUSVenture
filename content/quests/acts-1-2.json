@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "quests": [
+    {
+      "id": "q-act1-01",
+      "act": 1,
+      "titlePtBr": "Primeiro Expediente na UBS",
+      "summaryPtBr": "Apresente-se na UBS Jardim Esperança, tome um café e conheça a equipe.",
+      "rewardProbationScore": 40,
+      "rewardMoney": 0,
+      "condition": {
+        "type": "visit_zone",
+        "zoneId": "ubs-jardim-esperanca"
+      }
+    },
+    {
+      "id": "q-act1-02",
+      "act": 1,
+      "titlePtBr": "Caça ao Primeiro Foco",
+      "summaryPtBr": "Vistorie um quintal completo na Rua das Acácias eliminando criadouros.",
+      "rewardProbationScore": 60,
+      "rewardMoney": 30,
+      "condition": {
+        "type": "min_yards_total",
+        "count": 1
+      }
+    },
+    {
+      "id": "q-act1-03",
+      "act": 1,
+      "titlePtBr": "Aprovado no Primeiro Mês",
+      "summaryPtBr": "Alcance 220 pontos acumulados no Período Probatório durante o Ato I.",
+      "rewardProbationScore": 80,
+      "rewardMoney": 50,
+      "condition": {
+        "type": "min_probation_score",
+        "score": 220
+      }
+    },
+    {
+      "id": "q-act2-01",
+      "act": 2,
+      "titlePtBr": "Subindo a Ladeira do Alto da Vista",
+      "summaryPtBr": "Explore a escadaria ao norte da Rua das Acácias e chegue ao Alto da Vista.",
+      "rewardProbationScore": 70,
+      "rewardMoney": 35,
+      "condition": {
+        "type": "visit_zone",
+        "zoneId": "alto-da-vista"
+      }
+    },
+    {
+      "id": "q-act2-02",
+      "act": 2,
+      "titlePtBr": "Desarmando o Boato Viral",
+      "summaryPtBr": "Converse com Jéssica no Alto da Vista com um Folheto Educativo e vença a Sintonia do Papo.",
+      "rewardProbationScore": 120,
+      "rewardMoney": 60,
+      "condition": {
+        "type": "flag_true",
+        "flag": "fake_news_resolved"
+      }
+    },
+    {
+      "id": "q-act2-03",
+      "act": 2,
+      "titlePtBr": "Rota da Avenida Brasilinha",
+      "summaryPtBr": "Siga ao sul da Praça das Mangueiras até a Avenida Brasilinha e conheça o campus noturno.",
+      "rewardProbationScore": 70,
+      "rewardMoney": 35,
+      "condition": {
+        "type": "visit_zone",
+        "zoneId": "av-brasilinha"
+      }
+    },
+    {
+      "id": "q-act2-04",
+      "act": 2,
+      "titlePtBr": "Referência da Microárea",
+      "summaryPtBr": "Atinja 500 pontos acumulados no Probatório fechando o Ato II com destaque.",
+      "rewardProbationScore": 150,
+      "rewardMoney": 100,
+      "condition": {
+        "type": "min_probation_score",
+        "score": 500
+      }
+    }
+  ]
+}

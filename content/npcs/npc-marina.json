@@ -1,0 +1,33 @@
+{
+  "id": "npc-marina",
+  "name": "Marina",
+  "role": "resident",
+  "title": "Colega de Faculdade — Campus Brasilinha",
+  "householdId": null,
+  "appearance": {
+    "body": "adult_f",
+    "skinTone": "clara_01",
+    "hair": "bob_brown",
+    "outfit": "student_jacket",
+    "accessory": "none",
+    "spriteKey": "char-npc-marina",
+    "portraitKey": "portrait-npc-marina"
+  },
+  "personalityTraits": ["focused", "friendly", "ironic"],
+  "greetingPtBr": "Alex! Sobreviveu ao expediente de hoje? Guarda fôlego porque tem seminário de Saúde Coletiva hoje à noite!",
+  "initialTrust": 2,
+  "initialAdherence": 85,
+  "socialLinks": [
+    { "targetNpcId": "npc-bruno", "relation": "neighbor_friend", "weight": 0.25 },
+    { "targetNpcId": "npc-carla", "relation": "neighbor_friend", "weight": 0.2 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "av-brasilinha",
+      "anchor": "av_faculdade_gate",
+      "facing": "down"
+    }
+  ]
+}

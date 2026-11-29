@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "modifiers": [
+    {
+      "id": "calor-41",
+      "namePtBr": "Calor de 41°C",
+      "descriptionPtBr": "Hidratação cai quase o dobro por ação; pontuação +25%.",
+      "scoreMultiplier": 1.25,
+      "difficultyWeight": 2
+    },
+    {
+      "id": "chuva-torrencial",
+      "namePtBr": "Chuva Torrencial",
+      "descriptionPtBr": "Ruas escorregadias, mas moradores atendem rápido; pontuação +20%.",
+      "scoreMultiplier": 1.2,
+      "difficultyWeight": 2
+    },
+    {
+      "id": "bairro-tagarelas",
+      "namePtBr": "Bairro dos Tagarelas",
+      "descriptionPtBr": "Moradores prendem conversa em todas as esquinas; pontuação +25%.",
+      "scoreMultiplier": 1.25,
+      "difficultyWeight": 2
+    },
+    {
+      "id": "wifi-instavel",
+      "namePtBr": "Sinal 4G Instável",
+      "descriptionPtBr": "Sincronização apertada no fim do turno; pontuação +15%.",
+      "scoreMultiplier": 1.15,
+      "difficultyWeight": 1
+    },
+    {
+      "id": "invasao-caramelos",
+      "namePtBr": "Invasão dos Caramelos",
+      "descriptionPtBr": "Cães curiosos por todo quarteirão; pontuação +20%.",
+      "scoreMultiplier": 1.2,
+      "difficultyWeight": 1
+    },
+    {
+      "id": "meta-dobrada",
+      "namePtBr": "Semana de Meta Dobrada",
+      "descriptionPtBr": "Demandas intensas da secretaria; pontuação +35%.",
+      "scoreMultiplier": 1.35,
+      "difficultyWeight": 3
+    }
+  ],
+  "perks": [
+    {
+      "id": "tenis-turbinado",
+      "namePtBr": "Tênis Turbinado",
+      "descriptionPtBr": "Reduz em 15% o tempo gasto em cada demanda do turno.",
+      "effectType": "speed_boost"
+    },
+    {
+      "id": "labia-ouro",
+      "namePtBr": "Lábia de Ouro",
+      "descriptionPtBr": "Melhora sintonia inicial em encontros sociais.",
+      "effectType": "extra_harmony"
+    },
+    {
+      "id": "mochila-leve",
+      "namePtBr": "Mochila Enxuta Pro",
+      "descriptionPtBr": "Reduz em 30% o custo de hidratação das ações.",
+      "effectType": "light_pack"
+    },
+    {
+      "id": "cafe-duplo",
+      "namePtBr": "Café Duplo na Térmica",
+      "descriptionPtBr": "Dobra o ganho de Ritmo em ações feitas com precisão.",
+      "effectType": "double_rhythm"
+    },
+    {
+      "id": "olho-aguia",
+      "namePtBr": "Olho Clínico Afiado",
+      "descriptionPtBr": "+90 pontos base extras em toda conferência de prontuário.",
+      "effectType": "chart_bonus"
+    },
+    {
+      "id": "turno-estendido",
+      "namePtBr": "Gestão de Tempo Ninja",
+      "descriptionPtBr": "Concede +15 segundos extras no relógio de cada dia da run.",
+      "effectType": "extra_time"
+    }
+  ],
+  "rankThresholds": {
+    "B": 1400,
+    "A": 2200,
+    "S": 3000,
+    "SPlus": 3800
+  }
+}

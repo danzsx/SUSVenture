@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "quests": [
+    {
+      "id": "q-act3-01",
+      "act": 3,
+      "titlePtBr": "Chegando à Vila do Córrego",
+      "summaryPtBr": "Siga a oeste da Rua das Acácias até a Vila do Córrego após as chuvas.",
+      "rewardProbationScore": 80,
+      "rewardMoney": 40,
+      "condition": {
+        "type": "visit_zone",
+        "zoneId": "vila-do-corrego"
+      }
+    },
+    {
+      "id": "q-act3-02",
+      "act": 3,
+      "titlePtBr": "Primeiro Mutirão no Terreno Baldio",
+      "summaryPtBr": "Inicie a transformação do terreno baldio na Vila do Córrego (Estágio 1 da Horta).",
+      "rewardProbationScore": 90,
+      "rewardMoney": 45,
+      "condition": {
+        "type": "horta_stage",
+        "minStage": 1
+      }
+    },
+    {
+      "id": "q-act3-03",
+      "act": 3,
+      "titlePtBr": "Linha de Frente na Crise Sanitária",
+      "summaryPtBr": "Alcance 720 pontos acumulados no Probatório durante o Ato III.",
+      "rewardProbationScore": 120,
+      "rewardMoney": 60,
+      "condition": {
+        "type": "min_probation_score",
+        "score": 720
+      }
+    },
+    {
+      "id": "q-act4-01",
+      "act": 4,
+      "titlePtBr": "Interfones do Parque das Flores",
+      "summaryPtBr": "Siga a leste da Av. Brasilinha e conheça o Conjunto Habitacional Parque das Flores.",
+      "rewardProbationScore": 80,
+      "rewardMoney": 40,
+      "condition": {
+        "type": "visit_zone",
+        "zoneId": "parque-das-flores"
+      }
+    },
+    {
+      "id": "q-act4-02",
+      "act": 4,
+      "titlePtBr": "Horta Comunitária Florida",
+      "summaryPtBr": "Complete os 3 estágios de mutirão da Horta Comunitária na Vila do Córrego.",
+      "rewardProbationScore": 150,
+      "rewardMoney": 80,
+      "condition": {
+        "type": "horta_stage",
+        "minStage": 3
+      }
+    },
+    {
+      "id": "q-act4-03",
+      "act": 4,
+      "titlePtBr": "Avaliação Final do Estágio Probatório",
+      "summaryPtBr": "Conclua a avaliação final dos 4 Atos no Tablet e-SUS e celebre a Feira da Primavera.",
+      "rewardProbationScore": 200,
+      "rewardMoney": 120,
+      "condition": {
+        "type": "flag_true",
+        "flag": "probation_final_evaluated"
+      }
+    }
+  ]
+}

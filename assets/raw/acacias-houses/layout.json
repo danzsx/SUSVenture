@@ -1,0 +1,20 @@
+{
+  "18": {
+    "lotX": 36,
+    "exterior": [["body",64,123],["wing",54,144]],
+    "room": [["bed",63,79],["stove",175,79],["table",128,95],["bookcase",19,118],["filter",56,175],["desk",216,143],["chair",249,175]],
+    "yard": [["bench",48,63],["tomato",120,63],["seedlings",184,63],["tomato",236,63],["seedlings",251,63],["bottles",88,110],["can",200,110],["tomato",56,142],["seedlings",232,157]]
+  },
+  "20": {
+    "lotX": 46,
+    "exterior": [["body",92,125],["wing",57,145]],
+    "room": [["fridge",63,79],["shelf",176,79],["table",128,95],["sofa",16,143],["water",56,175],["desk",216,143],["bed",254,175]],
+    "yard": [["washer",46,63],["hamper",120,62],["flowers",184,63],["flowers",241,63],["truck",104,110],["drum",216,95],["flowers",56,142]]
+  },
+  "22": {
+    "lotX": 55,
+    "exterior": [["body",61,129],["wing",103,144]],
+    "room": [["bench",63,79],["stove",175,79],["table",128,95],["chair",21,133],["filter",56,175],["desk",216,143],["bed",256,175]],
+    "yard": [["bench",48,63],["toolbox",120,63],["toolbox",184,63],["kennel",239,63],["tires",72,95],["engine",168,95],["bowl",216,143],["toolbox",56,143]]
+  }
+}

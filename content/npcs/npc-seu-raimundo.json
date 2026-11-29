@@ -1,0 +1,33 @@
+{
+  "id": "npc-seu-raimundo",
+  "name": "Seu Raimundo",
+  "role": "resident",
+  "title": "Articulador da Horta — Vila do Córrego",
+  "householdId": null,
+  "appearance": {
+    "body": "elder_m",
+    "skinTone": "parda_02",
+    "hair": "bald_gray",
+    "outfit": "horta_overalls",
+    "accessory": "cap_blue",
+    "spriteKey": "char-npc-seu-raimundo",
+    "portraitKey": "portrait-npc-seu-raimundo"
+  },
+  "personalityTraits": ["patient", "stubborn_optimist", "handy"],
+  "greetingPtBr": "Tira esse entulho daqui e joga terra boa que em duas semanas nasce cheiro-verde pro bairro inteiro, rapaz!",
+  "initialTrust": 2,
+  "initialAdherence": 80,
+  "socialLinks": [
+    { "targetNpcId": "npc-seu-valdir", "relation": "neighbor_friend", "weight": 0.35 },
+    { "targetNpcId": "npc-dona-neide", "relation": "neighbor_friend", "weight": 0.3 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "vila-do-corrego",
+      "anchor": "corrego_horta_guide",
+      "facing": "down"
+    }
+  ]
+}

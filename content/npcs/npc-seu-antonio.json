@@ -1,0 +1,32 @@
+{
+  "id": "npc-seu-antonio",
+  "name": "Seu Antônio",
+  "role": "resident",
+  "title": "Morador — Rua das Acácias, 18",
+  "householdId": "house-acacias-18",
+  "appearance": {
+    "body": "elder_m",
+    "skinTone": "clara_01",
+    "hair": "bald_gray",
+    "outfit": "casual_shirt_ochre",
+    "accessory": "glasses",
+    "spriteKey": "char-npc-seu-antonio",
+    "portraitKey": "portrait-npc-seu-antonio"
+  },
+  "personalityTraits": ["talkative", "lonely", "friendly"],
+  "greetingPtBr": "Ô rapaz, chega mais! Senta aí que vou te contar uma história de 1984!",
+  "initialTrust": 2,
+  "initialAdherence": 60,
+  "socialLinks": [
+    { "targetNpcId": "npc-dona-nair", "relation": "neighbor_friend", "weight": 0.25 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "int-house-acacias-18",
+      "anchor": "house18_living",
+      "facing": "down"
+    }
+  ]
+}

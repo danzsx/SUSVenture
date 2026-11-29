@@ -1,0 +1,41 @@
+{
+  "id": "npc-bruno",
+  "name": "Bruno",
+  "role": "ubs_staff",
+  "title": "Técnico de Enfermagem — Sala de Vacina",
+  "householdId": null,
+  "appearance": {
+    "body": "adult_m",
+    "skinTone": "clara_01",
+    "hair": "short_dark",
+    "outfit": "tech_scrubs_blue",
+    "accessory": "none",
+    "spriteKey": "char-npc-bruno",
+    "portraitKey": "portrait-npc-bruno"
+  },
+  "personalityTraits": ["funny", "loyal", "energetic"],
+  "greetingPtBr": "E aí, parceiro! Geladeira de vacinas cravada em 2,4°C. Se achar criança com dose atrasada na rua, carimba no Prontuário que eu separo vaga pro sábado!",
+  "initialTrust": 2,
+  "initialAdherence": 100,
+  "socialLinks": [
+    { "targetNpcId": "npc-carla", "relation": "coworker", "weight": 0.3 },
+    { "targetNpcId": "npc-lucia", "relation": "coworker", "weight": 0.25 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1020,
+      "zoneId": "ubs-jardim-esperanca",
+      "anchor": "ubs_vaccine_room",
+      "facing": "down"
+    },
+    {
+      "startMin": 1020,
+      "endMin": 1380,
+      "zoneId": "praca-das-mangueiras",
+      "anchor": "praca_coreto_bench",
+      "facing": "down",
+      "weatherExclude": ["heavy_rain"]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "paydayIntervalDays": 16,
+  "firstPaydayDay": 5,
+  "baseSalary": 1850,
+  "campaignBonus": 250,
+  "rentCost": 650,
+  "tuitionCost": 520,
+  "livingCost": 280,
+  "equipment": [
+    {
+      "id": "bone-uv",
+      "namePtBr": "Boné Aba Larga UV",
+      "descriptionPtBr": "Reduz em 35% a perda de hidratação sob o sol forte.",
+      "price": 110,
+      "effect": "uv_shield"
+    },
+    {
+      "id": "powerbank",
+      "namePtBr": "Powerbank 10.000mAh",
+      "descriptionPtBr": "Economiza bateria do Tablet e-SUS em turnos longos.",
+      "price": 140,
+      "effect": "battery_saver"
+    },
+    {
+      "id": "escrivaninha-pro",
+      "namePtBr": "Luminária & Estante da Faculdade",
+      "descriptionPtBr": "Aumenta em +50% o rendimento das sessões de estudo noturno.",
+      "price": 150,
+      "effect": "study_xp_boost"
+    },
+    {
+      "id": "cafeteira-kitnet",
+      "namePtBr": "Cafeteira da Kitnet",
+      "descriptionPtBr": "Acorda com mais disposição (+10 Fôlego após noite tarde e +8 Ânimo diário).",
+      "price": 160,
+      "effect": "morning_coffee_buff"
+    },
+    {
+      "id": "tenis-impermeavel",
+      "namePtBr": "Tênis Impermeável c/ Amortecimento",
+      "descriptionPtBr": "Reduz em 20% o gasto de Fôlego e ignora lentidão na chuva.",
+      "price": 190,
+      "effect": "rain_and_stamina"
+    },
+    {
+      "id": "mochila-5x3",
+      "namePtBr": "Mochila Ergonômica 5×3",
+      "descriptionPtBr": "Expande a grade da Mochila Tática para 5×3 e eleva o limite de peso para 3200g.",
+      "price": 240,
+      "effect": "backpack_5x3"
+    }
+  ]
+}

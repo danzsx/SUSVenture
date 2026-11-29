@@ -1,0 +1,41 @@
+{
+  "id": "npc-seu-geraldo",
+  "name": "Seu Geraldo",
+  "role": "resident",
+  "title": "Campeão de Dominó — Praça das Mangueiras",
+  "householdId": null,
+  "appearance": {
+    "body": "elder_m",
+    "skinTone": "negra_01",
+    "hair": "bald_gray",
+    "outfit": "casual_shirt_ochre",
+    "accessory": "cap_blue",
+    "spriteKey": "char-npc-seu-geraldo",
+    "portraitKey": "portrait-npc-seu-geraldo"
+  },
+  "personalityTraits": ["wise", "observant", "playful"],
+  "greetingPtBr": "Bateu na trave, agente! Quer dica boa da microárea? A Dona Nair só sai pro portão depois do meio-dia, e a sombra dessas mangueiras salva qualquer expediente!",
+  "initialTrust": 2,
+  "initialAdherence": 75,
+  "socialLinks": [
+    { "targetNpcId": "npc-seu-zeca", "relation": "neighbor_friend", "weight": 0.35 },
+    { "targetNpcId": "npc-seu-antonio", "relation": "neighbor_friend", "weight": 0.25 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 540,
+      "zoneId": "padaria-seu-zeca",
+      "anchor": "padaria_table",
+      "facing": "right"
+    },
+    {
+      "startMin": 540,
+      "endMin": 1320,
+      "zoneId": "praca-das-mangueiras",
+      "anchor": "praca_domino_table",
+      "facing": "down",
+      "weatherExclude": ["heavy_rain"]
+    }
+  ]
+}

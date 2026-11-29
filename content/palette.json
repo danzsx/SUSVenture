@@ -1,0 +1,83 @@
+{
+  "name": "Paleta Brasil Solar",
+  "version": 2,
+  "ramps": [
+    {
+      "id": "outline_shadow",
+      "label": "Contorno e Sombra Profunda",
+      "colors": ["#1b1624", "#261f33", "#382e47", "#4d415c", "#665878"]
+    },
+    {
+      "id": "earth_terracotta",
+      "label": "Terra e Telha Barro",
+      "colors": ["#4a251d", "#703828", "#853d27", "#9e5236", "#c97449", "#db8758", "#e69c6c", "#f2bc91"]
+    },
+    {
+      "id": "asphalt_concrete",
+      "label": "Asfalto e Concreto",
+      "colors": ["#292c38", "#353845", "#4d5263", "#6b7285", "#8f97ab", "#b8bfd1", "#d6dce8"]
+    },
+    {
+      "id": "tropical_foliage",
+      "label": "Grama e Folhagem Tropical",
+      "colors": ["#152e22", "#1e402c", "#2d5e39", "#356e3f", "#458546", "#56994d", "#6aab52", "#83bf5c", "#9cd169", "#bde384"]
+    },
+    {
+      "id": "ipe_sun",
+      "label": "Ipê e Sol Brasileiro",
+      "colors": ["#7a3214", "#9e471c", "#d47524", "#f2a638", "#ffd15c", "#ffe68a", "#fff0a6"]
+    },
+    {
+      "id": "plaster_walls",
+      "label": "Reboco, Calçada e Pergaminho",
+      "colors": ["#735648", "#8c6d5e", "#a88774", "#b89580", "#c9ab93", "#d9bca3", "#e6cfad", "#f0dcc5", "#f7efe1", "#faf4e8"]
+    },
+    {
+      "id": "wood_coffee",
+      "label": "Madeira, Café e Molduras RPG",
+      "colors": ["#2b1812", "#3d2419", "#4f2d1d", "#5c3724", "#6e4229", "#825033", "#945f3d", "#a86d48", "#bd8157", "#cc9266", "#deb085"]
+    },
+    {
+      "id": "sus_blue",
+      "label": "Azul SUS, Água e Céu",
+      "colors": ["#122a47", "#17385c", "#235a8c", "#2c71a6", "#3684bd", "#4ca0d4", "#5cb2e0", "#82ccf0", "#9ee0f7", "#c9f0fc"]
+    },
+    {
+      "id": "health_green",
+      "label": "Verde Saúde, Azulejo e Horta",
+      "colors": ["#133833", "#194d44", "#267361", "#338c74", "#3fa382", "#59ba94", "#72cf9f", "#a3e6c2"]
+    },
+    {
+      "id": "brazilian_facades",
+      "label": "Fachadas Brasileiras e Bougainvillea",
+      "colors": ["#8f3348", "#c43b6b", "#e86a92", "#f5a2bc", "#5a3275", "#8a52ad", "#b882d6", "#d97c66", "#f0a38e", "#529980", "#7ec4a8"]
+    },
+    {
+      "id": "skin_tones",
+      "label": "Peles Brasileiras",
+      "colors": [
+        "#3b1e17",
+        "#4d281d",
+        "#5c3224",
+        "#854f3c",
+        "#a1654e",
+        "#6e3e2c",
+        "#874f38",
+        "#9e6346",
+        "#ba7a58",
+        "#cf8e69",
+        "#e0a784",
+        "#965c4a",
+        "#b5775e",
+        "#db9d82",
+        "#f2c2a7",
+        "#fad7c0"
+      ]
+    },
+    {
+      "id": "ui_accents",
+      "label": "Acentos, Flores e UI",
+      "colors": ["#731d2b", "#b83242", "#eb5e65", "#ff8f94", "#6b3b75", "#a85cb3"]
+    }
+  ]
+}

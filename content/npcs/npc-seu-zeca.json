@@ -1,0 +1,32 @@
+{
+  "id": "npc-seu-zeca",
+  "name": "Seu Zeca",
+  "role": "merchant",
+  "title": "Dono da Padaria do Seu Zeca",
+  "householdId": null,
+  "appearance": {
+    "body": "elder_m",
+    "skinTone": "parda_01",
+    "hair": "bald_gray",
+    "outfit": "bakery_apron",
+    "accessory": "none",
+    "spriteKey": "char-npc-seu-zeca",
+    "portraitKey": "portrait-npc-seu-zeca"
+  },
+  "personalityTraits": ["jovial", "generous", "gossipy"],
+  "greetingPtBr": "Fala, meu consagrado! O café pingado e o pão de queijo acabaram de sair! E ó: o Seu Geraldo tá lá fora no dominó da Praça sabendo das novidades da rua.",
+  "initialTrust": 2,
+  "initialAdherence": 40,
+  "socialLinks": [
+    { "targetNpcId": "npc-seu-geraldo", "relation": "neighbor_friend", "weight": 0.35 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1260,
+      "zoneId": "padaria-seu-zeca",
+      "anchor": "padaria_counter",
+      "facing": "down"
+    }
+  ]
+}

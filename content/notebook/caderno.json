@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "nb-causo-concurso",
+      "category": "causo",
+      "titlePtBr": "O Código do Edital na Madrugada",
+      "authorPtBr": "Anotação do Alex (Dia 1)",
+      "bodyPtBr": "Eu só queria uma vaga de auxiliar administrativo com ar-condicionado. Confundi 042 com 024 às duas da manhã e virei Agente Comunitário de Saúde da Microárea 04. O aluguel não espera — bora pra rua!",
+      "trigger": { "type": "always" }
+    },
+    {
+      "id": "nb-receita-bolo-fuba",
+      "category": "receita",
+      "titlePtBr": "Bolo de Fubá Cremoso da Dona Nair",
+      "authorPtBr": "Dona Nair — Casa 14",
+      "bodyPtBr": "3 ovos, 2 xícaras de fubá mimoso, erva-doce a gosto e um pingo de paciência. Segredo dela: menos açúcar do que antigamente depois que aceitou ajustar a pressão na UBS.",
+      "trigger": { "type": "visit_zone", "zoneId": "int-house-acacias-14" }
+    },
+    {
+      "id": "nb-causo-pintado-1984",
+      "category": "causo",
+      "titlePtBr": "O Pintado de Onze Quilos (1984)",
+      "authorPtBr": "Seu Antônio — Casa 18",
+      "bodyPtBr": "Segundo Seu Antônio, o peixe puxou o barco inteiro e o compadre Zé perdeu a bota na lama. Cada vez que ele conta, o pintado cresce meio quilo — mas vale a pausa pra ouvir.",
+      "trigger": { "type": "visit_zone", "zoneId": "int-house-acacias-18" }
+    },
+    {
+      "id": "nb-polaroid-quintal-zerado",
+      "category": "polaroid",
+      "titlePtBr": "Polaroid: Primeiro Quintal Zerado",
+      "authorPtBr": "Registro do Tablet e-SUS",
+      "bodyPtBr": "Pratinhos secos, baldes virados e calha tratada com larvicida. O primeiro quintal entregue sem nenhum foco de Aedes na Microárea 04!",
+      "trigger": { "type": "min_yards_total", "count": 1 }
+    },
+    {
+      "id": "nb-selo-cafe-ubs",
+      "category": "selo",
+      "titlePtBr": "Selo da Copa — Café & Protetor",
+      "authorPtBr": "UBS Jardim Esperança",
+      "bodyPtBr": "Regra de ouro ensinada pela Dona Tereza: nunca saia pro sol das onze sem garrafinha cheia, protetor FPS 50 e um café passado na copa.",
+      "trigger": { "type": "visit_zone", "zoneId": "ubs-jardim-esperanca" }
+    },
+    {
+      "id": "nb-polaroid-mirante",
+      "category": "polaroid",
+      "titlePtBr": "Polaroid: Vista do Alto da Vista",
+      "authorPtBr": "Mirante da Ladeira",
+      "bodyPtBr": "Depois de subir três lances de escadaria no sol, o vento fresco no guarda-corpo do Mirante mostra Serra Clara inteira lá embaixo.",
+      "trigger": { "type": "visit_zone", "zoneId": "alto-da-vista" }
+    },
+    {
+      "id": "nb-selo-desarmou-boato",
+      "category": "selo",
+      "titlePtBr": "Selo: Verdade no Grupo do Bairro",
+      "authorPtBr": "Jéssica — Alto da Vista",
+      "bodyPtBr": "Em vez de brigar nos comentários, Alex mostrou o folheto com o lote e a cadeia de frio da UBS. Jéssica gravou o desmentido e puxou o bairro inteiro pro Dia D.",
+      "trigger": { "type": "flag_true", "flag": "fake_news_resolved" }
+    },
+    {
+      "id": "nb-receita-cha-cidreira",
+      "category": "receita",
+      "titlePtBr": "Chá de Capim-Cidreira da Horta",
+      "authorPtBr": "Seu Raimundo — Vila do Córrego",
+      "bodyPtBr": "Folhas frescas colhidas no canteiro comunitário após o mutirão, água quente sem ferver demais e cheiro de chuva passando. Não substitui remédio, mas acalma a alma.",
+      "trigger": { "type": "horta_stage", "minStage": 2 }
+    },
+    {
+      "id": "nb-polaroid-horta-florida",
+      "category": "polaroid",
+      "titlePtBr": "Polaroid: Antes & Depois da Horta",
+      "authorPtBr": "Vila do Córrego — Estágio 3",
+      "bodyPtBr": "Onde havia pneus velhos e água parada, hoje há canteiros de madeira, tomates maduros, flores de calêndula e vizinhos trocando mudas.",
+      "trigger": { "type": "horta_stage", "minStage": 3 }
+    },
+    {
+      "id": "nb-selo-efetivado",
+      "category": "selo",
+      "titlePtBr": "Selo Oficial: Aprovado no Probatório",
+      "authorPtBr": "Secretaria Municipal de Serra Clara",
+      "bodyPtBr": "64 dias de sol, chuva, mutirões, faculdade noturna e gente de verdade. Alex deixou de ser 'o novato do concurso errado' e virou referência da Microárea 04.",
+      "trigger": { "type": "post_game" }
+    }
+  ],
+  "achievements": [
+    {
+      "id": "ach-primeiro-expediente",
+      "icon": "☕",
+      "titlePtBr": "Primeiro Expediente",
+      "descriptionPtBr": "Chegue à UBS Jardim Esperança e conheça a equipe da Microárea 04.",
+      "trigger": { "type": "visit_zone", "zoneId": "ubs-jardim-esperanca" }
+    },
+    {
+      "id": "ach-caca-foco",
+      "icon": "🦟",
+      "titlePtBr": "Caçador de Focos",
+      "descriptionPtBr": "Conclua sua primeira vistoria completa de quintal (Caça ao Foco).",
+      "trigger": { "type": "min_yards_total", "count": 1 }
+    },
+    {
+      "id": "ach-escuta-ativa",
+      "icon": "💬",
+      "titlePtBr": "Ouvido de Ouro",
+      "descriptionPtBr": "Realize 3 ou mais visitas domiciliares registradas na comunidade.",
+      "trigger": { "type": "min_visits_total", "count": 3 }
+    },
+    {
+      "id": "ach-subiu-ladeira",
+      "icon": "⛰️",
+      "titlePtBr": "Fôlego de Ladeira",
+      "descriptionPtBr": "Suba a escadaria até o Alto da Vista.",
+      "trigger": { "type": "visit_zone", "zoneId": "alto-da-vista" }
+    },
+    {
+      "id": "ach-antifake",
+      "icon": "📱",
+      "titlePtBr": "Antídoto contra Boatos",
+      "descriptionPtBr": "Desarme a onda de fake news no Alto da Vista conversando com Jéssica.",
+      "trigger": { "type": "flag_true", "flag": "fake_news_resolved" }
+    },
+    {
+      "id": "ach-faculdade-noturna",
+      "icon": "🎓",
+      "titlePtBr": "Turno Duplo no Campus",
+      "descriptionPtBr": "Assista a uma aula noturna no Campus Serra Clara da Av. Brasilinha.",
+      "trigger": { "type": "flag_true", "flag": "attended_campus_class" }
+    },
+    {
+      "id": "ach-horta-viva",
+      "icon": "🌱",
+      "titlePtBr": "Raízes do Bairro",
+      "descriptionPtBr": "Transforme o terreno baldio da Vila do Córrego na Horta Comunitária (Estágio 3).",
+      "trigger": { "type": "horta_stage", "minStage": 3 }
+    },
+    {
+      "id": "ach-parque-flores",
+      "icon": "🏢",
+      "titlePtBr": "Mestre do Interfone",
+      "descriptionPtBr": "Chegue ao Conjunto Habitacional Parque das Flores.",
+      "trigger": { "type": "visit_zone", "zoneId": "parque-das-flores" }
+    },
+    {
+      "id": "ach-plantao-turbo",
+      "icon": "⚡",
+      "titlePtBr": "Plantão Turbo",
+      "descriptionPtBr": "Conclua pelo menos 1 run completa no Modo Arcade.",
+      "trigger": { "type": "arcade_runs", "count": 1 }
+    },
+    {
+      "id": "ach-efetivado",
+      "icon": "🏆",
+      "titlePtBr": "Agente Efetivado de Serra Clara",
+      "descriptionPtBr": "Conclua a Avaliação Final do Estágio Probatório e libere o Pós-Jogo Livre.",
+      "trigger": { "type": "post_game" }
+    }
+  ]
+}

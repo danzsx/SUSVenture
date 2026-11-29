@@ -1,0 +1,33 @@
+{
+  "id": "npc-dona-neide",
+  "name": "Dona Neide",
+  "role": "resident",
+  "title": "Líder Comunitária — Alto da Vista",
+  "householdId": null,
+  "appearance": {
+    "body": "elder_f",
+    "skinTone": "negra_01",
+    "hair": "bun_gray",
+    "outfit": "floral_dress_blue",
+    "accessory": "none",
+    "spriteKey": "char-npc-dona-neide",
+    "portraitKey": "portrait-npc-dona-neide"
+  },
+  "personalityTraits": ["warm", "observant", "community_leader"],
+  "greetingPtBr": "Subiu a escadaria toda nesse sol, meu filho? Puxa o fôlego lá no mirante que a brisa ajuda!",
+  "initialTrust": 2,
+  "initialAdherence": 75,
+  "socialLinks": [
+    { "targetNpcId": "npc-jessica", "relation": "neighbor_friend", "weight": 0.3 },
+    { "targetNpcId": "npc-tereza", "relation": "neighbor_friend", "weight": 0.25 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "alto-da-vista",
+      "anchor": "alto_neide_door",
+      "facing": "down"
+    }
+  ]
+}

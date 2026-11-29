@@ -1,0 +1,33 @@
+{
+  "id": "npc-lucas",
+  "name": "Lucas",
+  "role": "resident",
+  "title": "Jovem Morador — Vila do Córrego",
+  "householdId": null,
+  "appearance": {
+    "body": "adult_m",
+    "skinTone": "negra_01",
+    "hair": "curly_dark",
+    "outfit": "student_jacket",
+    "accessory": "none",
+    "spriteKey": "char-npc-lucas",
+    "portraitKey": "portrait-npc-lucas"
+  },
+  "personalityTraits": ["quiet", "observant", "sensitive"],
+  "greetingPtBr": "Minha mãe falou que você passou lá em cima... Valeu por não vir com aquele papo pronto de que é só 'pensar positivo'.",
+  "initialTrust": 1,
+  "initialAdherence": 55,
+  "socialLinks": [
+    { "targetNpcId": "npc-dona-neide", "relation": "family", "weight": 0.45 },
+    { "targetNpcId": "npc-marina", "relation": "neighbor_friend", "weight": 0.2 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "vila-do-corrego",
+      "anchor": "corrego_bridge_bench",
+      "facing": "down"
+    }
+  ]
+}

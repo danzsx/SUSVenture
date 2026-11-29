@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "charts": [
+    {
+      "id": "chart-dona-nair",
+      "householdId": "house-acacias-14",
+      "npcId": "npc-dona-nair",
+      "titlePtBr": "Prontuário e-SUS — Dona Nair (Casa 14)",
+      "contextPtBr": "Compare a ficha antiga com as evidências observadas na cozinha da Dona Nair.",
+      "fields": [
+        {
+          "fieldId": "nair_meds",
+          "labelPtBr": "Uso de Losartana (Hipertensão)",
+          "recordedValuePtBr": "Uso regular diário (manhã)",
+          "observedCluePtBr": "Cartela cheia em cima da geladeira + pote de chá de folha de chuchu.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Uso interrompido há 3 dias — orientar retorno à posologia."
+        },
+        {
+          "fieldId": "nair_residents",
+          "labelPtBr": "Moradores no domicílio",
+          "recordedValuePtBr": "1 moradora (idosa, mora sozinha)",
+          "observedCluePtBr": "Apenas 1 cama, 1 xícara no escorredor e porta-retrato da filha longe.",
+          "hasDiscrepancy": false,
+          "correctedValuePtBr": "1 moradora (confirmado)."
+        },
+        {
+          "fieldId": "nair_bp_check",
+          "labelPtBr": "Última aferição na UBS",
+          "recordedValuePtBr": "Há 2 semanas (12/8)",
+          "observedCluePtBr": "Cartão de acompanhamento na mesa mostra última marcação há 5 meses.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Sem aferição há 5 meses — agendar consulta com Enf. Lúcia."
+        }
+      ],
+      "referralNeeded": true,
+      "referralLabelPtBr": "Encaminhar p/ Enfermeira Lúcia (Hipertensão sem controle recente)"
+    },
+    {
+      "id": "chart-seu-antonio",
+      "householdId": "house-acacias-18",
+      "npcId": "npc-seu-antonio",
+      "titlePtBr": "Prontuário e-SUS — Seu Antônio (Casa 18)",
+      "contextPtBr": "Confira os dados cadastrais e o cartão de vacina deixado sobre a mesa.",
+      "fields": [
+        {
+          "fieldId": "antonio_phone",
+          "labelPtBr": "Contato de emergência",
+          "recordedValuePtBr": "Telefone fixo antigo (desativado)",
+          "observedCluePtBr": "Bilhete na parede com celular novo do sobrinho Carlos.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Atualizado para celular do sobrinho Carlos."
+        },
+        {
+          "fieldId": "antonio_vaccine",
+          "labelPtBr": "Vacina da Gripe (Influenza)",
+          "recordedValuePtBr": "Dose anual aplicada",
+          "observedCluePtBr": "Cartão de vacina carimbado com a campanha deste ano.",
+          "hasDiscrepancy": false,
+          "correctedValuePtBr": "Em dia (confirmado)."
+        },
+        {
+          "fieldId": "antonio_social",
+          "labelPtBr": "Rede de apoio comunitário",
+          "recordedValuePtBr": "Participa de atividades da praça",
+          "observedCluePtBr": "Relatou passar dias inteiros sem conversar com ninguém.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Isolamento social — convidar p/ grupo de caminhada/dominó."
+        }
+      ],
+      "referralNeeded": false,
+      "referralLabelPtBr": "Encaminhamento de urgência médica (não necessário hoje)"
+    },
+    {
+      "id": "chart-camila",
+      "householdId": "house-acacias-20",
+      "npcId": "npc-camila",
+      "titlePtBr": "Prontuário e-SUS — Camila & Enzo (Casa 20)",
+      "contextPtBr": "Verifique a caderneta infantil do Enzo e o turno de trabalho da família.",
+      "fields": [
+        {
+          "fieldId": "camila_vaccine",
+          "labelPtBr": "Caderneta vacinal do Enzo (6 anos)",
+          "recordedValuePtBr": "Esquema completo em dia",
+          "observedCluePtBr": "Caderneta aberta na mesa sem o carimbo do reforço de 5 anos.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Reforço atrasado — incluir na campanha de sábado na Praça."
+        },
+        {
+          "fieldId": "camila_shift",
+          "labelPtBr": "Melhor janela para visitas",
+          "recordedValuePtBr": "Manhã (09h–11h)",
+          "observedCluePtBr": "Escala colada na geladeira mostra dois turnos — só livre sábado ou após 18h.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Atualizado: sábado de manhã ou após 18h."
+        },
+        {
+          "fieldId": "camila_water",
+          "labelPtBr": "Abastecimento de água",
+          "recordedValuePtBr": "Rede pública encanada",
+          "observedCluePtBr": "Torneira normal e hidrômetro regular no muro.",
+          "hasDiscrepancy": false,
+          "correctedValuePtBr": "Rede pública encanada (confirmado)."
+        }
+      ],
+      "referralNeeded": true,
+      "referralLabelPtBr": "Sinalizar p/ Sala de Vacina do Bruno (Busca ativa sábado)"
+    },
+    {
+      "id": "chart-seu-valdir",
+      "householdId": "house-acacias-22",
+      "npcId": "npc-seu-valdir",
+      "titlePtBr": "Prontuário e-SUS — Seu Valdir (Casa 22)",
+      "contextPtBr": "Cruze o histórico ambiental do imóvel com os itens vistos na oficina.",
+      "fields": [
+        {
+          "fieldId": "valdir_dengue",
+          "labelPtBr": "Risco ambiental (Aedes aegypti)",
+          "recordedValuePtBr": "Baixo risco (quintal limpo)",
+          "observedCluePtBr": "Pneus empilhados com água escura e carcaça de motor no fundo.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Alto risco — aplicar BTI e solicitar mutirão de coleta."
+        },
+        {
+          "fieldId": "valdir_dog",
+          "labelPtBr": "Animal doméstico no imóvel",
+          "recordedValuePtBr": "Sem animais registrados",
+          "observedCluePtBr": "Brutus vigiando o portão + tigela d'água limpa no quintal.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "1 cão (Brutus) — anotar aviso amigável de petisco p/ equipe."
+        },
+        {
+          "fieldId": "valdir_smoke",
+          "labelPtBr": "Tabagismo",
+          "recordedValuePtBr": "Ex-fumante há 10 anos",
+          "observedCluePtBr": "Sem cinzeiros ou cheiro de cigarro na casa.",
+          "hasDiscrepancy": false,
+          "correctedValuePtBr": "Ex-fumante (confirmado)."
+        }
+      ],
+      "referralNeeded": true,
+      "referralLabelPtBr": "Acionar Vigilância Ambiental / Mutirão (Entulho pesado)"
+    }
+  ]
+}

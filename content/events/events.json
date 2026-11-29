@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "evt-surto-dengue",
+      "kind": "dengue_outbreak",
+      "titlePtBr": "Surto de Dengue no Jardim Esperança",
+      "bannerPtBr": "🦟 ALERTA DE SURTO: Dengue em alta! Quintais limpos rendem +35 pts Probatório.",
+      "descriptionPtBr": "As chuvas recentes aumentaram os criadouros na microárea. Vistoriar quintais dá bônus extra e contém o índice de risco.",
+      "startDay": 6,
+      "endDay": 12,
+      "socialHarmonyPenalty": 0,
+      "plazaScoreMultiplier": 1,
+      "yardPointsBonus": 35
+    },
+    {
+      "id": "evt-onda-calor",
+      "kind": "heatwave_alert",
+      "titlePtBr": "Onda de Calor em Serra Clara",
+      "bannerPtBr": "🔥 ONDA DE CALOR: Sol escaldante! Use sombra, protetor FPS 50 e hidrate-se.",
+      "descriptionPtBr": "Temperaturas extremas na cidade aceleram a insolação em campo. Planeje paradas nos filtros de barro e bebedouros.",
+      "startDay": 13,
+      "endDay": 15,
+      "forcedWeather": "heatwave",
+      "socialHarmonyPenalty": 0,
+      "plazaScoreMultiplier": 1,
+      "yardPointsBonus": 10
+    },
+    {
+      "id": "evt-fake-news-vacina",
+      "kind": "fake_news_wave",
+      "titlePtBr": "Onda de Boatos no Alto da Vista",
+      "bannerPtBr": "📱 ONDA DE BOATOS: Áudio viral derruba Sintonia (-12). Converse com Jéssica no Alto da Vista!",
+      "descriptionPtBr": "Um vídeo alarmista sobre a campanha de vacinação circulou nos grupos do bairro. Leve um folheto de saúde até Jéssica no Alto da Vista para desarmar o boato.",
+      "startDay": 17,
+      "endDay": 24,
+      "socialHarmonyPenalty": -12,
+      "plazaScoreMultiplier": 1,
+      "yardPointsBonus": 0,
+      "resolvedByFlag": "fake_news_resolved"
+    },
+    {
+      "id": "evt-escassez-ubs",
+      "kind": "ubs_shortage",
+      "titlePtBr": "Atraso na Entrega de Insumos",
+      "bannerPtBr": "📦 INSUMOS LIMITADOS: Atraso no almoxarifado deixa moradores mais impacientes (-6 Sintonia).",
+      "descriptionPtBr": "A remessa municipal atrasou e o estoque da UBS está apertado. Você também pode recorrer à Farmácia Popular na Av. Brasilinha.",
+      "startDay": 25,
+      "endDay": 27,
+      "socialHarmonyPenalty": -6,
+      "plazaScoreMultiplier": 1,
+      "yardPointsBonus": 15
+    },
+    {
+      "id": "evt-campanha-vacina",
+      "kind": "vaccine_campaign",
+      "titlePtBr": "Dia D — Campanha de Vacinação na Praça",
+      "bannerPtBr": "💉 DIA D DE VACINAÇÃO: Ação Coletiva na Praça das Mangueiras vale 2x pontos!",
+      "descriptionPtBr": "Mobilização comunitária no coreto da Praça das Mangueiras. Participe do Ritmo da Praça para multiplicar a pontuação do probatório.",
+      "startDay": 28,
+      "endDay": 30,
+      "socialHarmonyPenalty": 0,
+      "plazaScoreMultiplier": 2,
+      "yardPointsBonus": 0
+    },
+    {
+      "id": "evt-auditoria-metas",
+      "kind": "audit_pressure",
+      "titlePtBr": "Auditoria do Período Probatório",
+      "bannerPtBr": "📋 AUDITORIA DE METAS: Gerente Sílvio acompanha fechamento do mês (+25 pts por quintal).",
+      "descriptionPtBr": "Reta final da avaliação do Ato II. Sincronize suas visitas na UBS e feche as pendências da microárea.",
+      "startDay": 31,
+      "endDay": 32,
+      "socialHarmonyPenalty": -4,
+      "plazaScoreMultiplier": 1.25,
+      "yardPointsBonus": 25
+    },
+    {
+      "id": "evt-enchente-corrego",
+      "kind": "flood_alert",
+      "titlePtBr": "Cheia na Vila do Córrego",
+      "bannerPtBr": "🌧️ ALERTA DE CHEIA: Chuva forte alaga a Vila do Córrego! Priorize vistorias (+30 pts).",
+      "descriptionPtBr": "Tempestades de transição elevaram o nível do córrego. O terreno baldio acumula água e exige mutirão de limpeza urgente.",
+      "startDay": 33,
+      "endDay": 36,
+      "forcedWeather": "heavy_rain",
+      "socialHarmonyPenalty": -5,
+      "plazaScoreMultiplier": 1,
+      "yardPointsBonus": 30
+    },
+    {
+      "id": "evt-crise-respiratoria",
+      "kind": "respiratory_crisis",
+      "titlePtBr": "Crise Sanitária — Síndrome Respiratória & Dengue",
+      "bannerPtBr": "😷 CRISE SANITÁRIA (ATO III): Onda respiratória + Dengue! Proteja idosos (+40 pts/quintal).",
+      "descriptionPtBr": "O inverno trouxe uma onda respiratória aguda sobreposta ao surto de dengue. Equipe sobrecarregada, moradores apreensivos (-10 Sintonia) e rede solidária em ação.",
+      "startDay": 37,
+      "endDay": 46,
+      "socialHarmonyPenalty": -10,
+      "plazaScoreMultiplier": 1.5,
+      "yardPointsBonus": 40,
+      "requiresMaskForElders": true
+    },
+    {
+      "id": "evt-mutirao-horta",
+      "kind": "vaccine_campaign",
+      "titlePtBr": "Mutirão da Primavera na Vila do Córrego",
+      "bannerPtBr": "🌱 MUTIRÃO DA HORTA: Moradores unidos transformando o terreno baldio! (+25 pts quintais).",
+      "descriptionPtBr": "Com a crise controlada, a comunidade se reúne na Vila do Córrego para levantar os canteiros da Horta Comunitária.",
+      "startDay": 49,
+      "endDay": 56,
+      "socialHarmonyPenalty": 0,
+      "plazaScoreMultiplier": 1.5,
+      "yardPointsBonus": 25
+    },
+    {
+      "id": "evt-feira-primavera",
+      "kind": "vaccine_campaign",
+      "titlePtBr": "Feira de Saúde da Primavera & Avaliação Final",
+      "bannerPtBr": "🌸 FEIRA DA PRIMAVERA (ATO IV): Ações coletivas valem 2.25x! Encerre o Probatório no Tablet.",
+      "descriptionPtBr": "Reta final dos 64 dias do Estágio Probatório! Conclua a Horta, visite o Parque das Flores e faça sua Avaliação Final no Tablet e-SUS.",
+      "startDay": 57,
+      "endDay": 64,
+      "socialHarmonyPenalty": 0,
+      "plazaScoreMultiplier": 2.25,
+      "yardPointsBonus": 35
+    }
+  ]
+}

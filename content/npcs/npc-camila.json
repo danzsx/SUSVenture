@@ -1,0 +1,32 @@
+{
+  "id": "npc-camila",
+  "name": "Camila",
+  "role": "resident",
+  "title": "Moradora — Rua das Acácias, 20",
+  "householdId": "house-acacias-20",
+  "appearance": {
+    "body": "adult_f",
+    "skinTone": "parda_01",
+    "hair": "ponytail_dark",
+    "outfit": "work_apron_coral",
+    "accessory": "none",
+    "spriteKey": "char-npc-camila",
+    "portraitKey": "portrait-npc-camila"
+  },
+  "personalityTraits": ["rushed", "devoted", "overwhelmed"],
+  "greetingPtBr": "Oi! Se for rapidinho dá tempo antes do meu ônibus passar!",
+  "initialTrust": 1,
+  "initialAdherence": 45,
+  "socialLinks": [
+    { "targetNpcId": "npc-dona-nair", "relation": "neighbor_friend", "weight": 0.2 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "int-house-acacias-20",
+      "anchor": "house20_living",
+      "facing": "down"
+    }
+  ]
+}
