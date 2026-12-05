@@ -294,115 +294,8 @@ def build_kitnet_map() -> dict:
 
 
 def build_ubs_map() -> dict:
-    w, h = 30, 18
-    ground = make_grid(w, h, 26)
-    detail = make_grid(w, h, 0)
-    coll = make_grid(w, h, 0)
-    props = make_grid(w, h, 0)
-    ysort = make_grid(w, h, 0)
-    overhead = make_grid(w, h, 0)
-
-    for y in range(h):
-        for x in range(w):
-            if x < 2 or x > 27 or y < 4 or y > 15:
-                set_tile(coll, w, x, y, 96)
-
-    fill_rect(ground, w, 2, 1, 26, 1, 29)
-    for y in range(2, 16):
-        set_tile(ground, w, 1, y, 27)
-        set_tile(ground, w, 28, y, 28)
-
-    for y in range(4, 16):
-        for x in range(2, 28):
-            set_tile(ground, w, x, y, 13 if (x + y) % 2 == 0 else 14)
-
-    for y in range(5, 16):
-        set_tile(ground, w, 14, y, 15)
-        set_tile(ground, w, 15, y, 15)
-
-    for x in range(2, 28):
-        set_tile(ground, w, x, 2, 17)
-        set_tile(ground, w, x, 3, 18)
-        set_tile(coll, w, x, 2, 96)
-        set_tile(coll, w, x, 3, 96)
-
-    for wx in (4, 5, 22, 23):
-        set_tile(ground, w, wx, 2, 19)
-        set_tile(ground, w, wx, 3, 20)
-
-    set_tile(ground, w, 18, 2, 23)
-    set_tile(ground, w, 19, 2, 24)
-    set_tile(ground, w, 14, 2, 25)
-    set_tile(ground, w, 15, 2, 25)
-
-    for y in range(4, 9):
-        set_tile(ground, w, 16, y, 89)
-        set_tile(coll, w, 16, y, 96)
-
-    for ry in (8, 9):
-        set_tile(detail, w, 19, ry, 31)
-        set_tile(detail, w, 20, ry, 30)
-        set_tile(detail, w, 21, ry, 30)
-        set_tile(detail, w, 22, ry, 32)
-
-    set_tile(detail, w, 14, 15, 16)
-    set_tile(detail, w, 15, 15, 16)
-    set_tile(ground, w, 14, 16, 22)
-    set_tile(ground, w, 15, 16, 22)
-    set_tile(coll, w, 14, 16, 0)
-    set_tile(coll, w, 15, 16, 0)
-
-    set_tile(props, w, 4, 6, 33)
-    set_tile(props, w, 5, 6, 34)
-    set_tile(props, w, 6, 6, 34)
-    set_tile(props, w, 7, 6, 35)
-    for x in range(4, 8):
-        set_tile(coll, w, x, 6, 96)
-
-    set_tile(props, w, 10, 6, 46)
-    set_tile(props, w, 11, 6, 47)
-    set_tile(coll, w, 10, 6, 96)
-    set_tile(coll, w, 11, 6, 96)
-
-    for cx in (4, 5, 6, 7):
-        set_tile(props, w, cx, 11, 36)
-        set_tile(coll, w, cx, 11, 96)
-    for cx in (4, 5, 6):
-        set_tile(props, w, cx, 13, 36)
-        set_tile(coll, w, cx, 13, 96)
-
-    set_tile(props, w, 11, 13, 43)
-    set_tile(coll, w, 11, 13, 96)
-
-    set_tile(props, w, 20, 7, 38)
-    set_tile(props, w, 21, 7, 39)
-    set_tile(props, w, 20, 8, 40)
-    set_tile(props, w, 21, 8, 41)
-    for x in (20, 21):
-        for y in (7, 8):
-            set_tile(coll, w, x, y, 96)
-
-    set_tile(props, w, 24, 4, 42)
-    set_tile(coll, w, 24, 4, 96)
-    set_tile(props, w, 26, 4, 45)
-    set_tile(coll, w, 26, 4, 96)
-
-    for px_, py_ in [(2, 4), (13, 4), (17, 4), (27, 4), (2, 14), (27, 14)]:
-        set_tile(props, w, px_, py_, 44)
-        set_tile(coll, w, px_, py_, 96)
-    set_tile(props, w, 8, 6, 48)
-    set_tile(coll, w, 8, 6, 96)
-    set_tile(props, w, 25, 13, 48)
-    set_tile(coll, w, 25, 13, 96)
-
-    # Chairs around ACS room + Vaccine fridge (Sala de Vacina canto inferior direito)
-    set_tile(props, w, 18, 12, 37)
-    set_tile(props, w, 22, 12, 36)
-    set_tile(props, w, 26, 11, 113)  # Geladeira de Vacinas c/ termômetro!
-    set_tile(coll, w, 18, 12, 96)
-    set_tile(coll, w, 22, 12, 96)
-    set_tile(coll, w, 26, 11, 96)
-
+    from clinic_art import PLAN
+    w, h = PLAN["width"], PLAN["height"]
     objects = [
         {
             "id": 1,
@@ -591,15 +484,11 @@ def build_ubs_map() -> dict:
         h,
         False,
         "UBS Jardim Esperança",
-        {
-            "ground_base": ground,
-            "ground_detail": detail,
-            "collisions": coll,
-            "props_low": props,
-            "entities_y_sort": ysort,
-            "overhead": overhead,
-        },
+        {name: make_grid(w, h) for name in (
+            "ground_base", "ground_detail", "collisions", "props_low", "entities_y_sort", "overhead"
+        )},
         objects,
+        [tiled_prop("restoreFallbackSpawn", "from_street")],
     )
 
 
@@ -641,7 +530,9 @@ def build_acacias_map() -> dict:
 
     for x in range(w):
         set_tile(coll, w, x, 0, 96)
-        set_tile(coll, w, x, h - 1, 96)
+        if x not in (26, 27):
+            set_tile(coll, w, x, h - 1, 96)
+    fill_rect(ground, w, 26, 22, 2, 4, 9)  # passagem sul p/ Travessa do Ipê
     for y in range(h):
         if y < 12 or y > 19:
             set_tile(coll, w, 0, y, 96)
@@ -661,18 +552,6 @@ def build_acacias_map() -> dict:
     set_tile(coll, w, 5, 9, 0)
 
     # --- UBS JARDIM ESPERANÇA (x=11..23, y=3..9) ---
-    fill_rect(ground, w, 11, 3, 13, 2, 52)
-    fill_rect(ground, w, 11, 5, 13, 4, 56)
-    fill_rect(ground, w, 11, 9, 13, 1, 91)
-    set_tile(props, w, 16, 4, 53)
-    set_tile(props, w, 17, 4, 54)
-    set_tile(props, w, 18, 4, 55)
-    for wx in (12, 14, 20, 22):
-        set_tile(props, w, wx, 7, 59)
-    set_tile(overhead, w, 16, 8, 93)
-    set_tile(overhead, w, 17, 8, 94)
-    set_tile(overhead, w, 18, 8, 95)
-    set_tile(props, w, 17, 9, 61)
     fill_rect(coll, w, 11, 4, 13, 6, 96)
     set_tile(coll, w, 17, 9, 0)
 
@@ -716,8 +595,6 @@ def build_acacias_map() -> dict:
 
     place_tree(10, 10, is_ipe=True)
     place_tree(4, 22, is_ipe=False)
-    place_tree(35, 10, is_ipe=True)
-    place_tree(45, 10, is_ipe=False)
     place_tree(18, 22, is_ipe=False)
     place_tree(34, 22, is_ipe=False)
     place_tree(50, 22, is_ipe=True)
@@ -844,6 +721,31 @@ def build_acacias_map() -> dict:
             "width": 16,
             "height": 16,
             "properties": [tiled_prop("spawnId", "from_corrego")],
+        },
+        {
+            "id": 43,
+            "name": "from_travessa_ipe",
+            "type": "spawn",
+            "x": 26 * 16 + 8,
+            "y": 22 * 16,
+            "width": 16,
+            "height": 16,
+            "properties": [tiled_prop("spawnId", "from_travessa_ipe")],
+        },
+        {
+            "id": 44,
+            "name": "to_travessa_ipe",
+            "type": "portal",
+            "x": 26 * 16,
+            "y": 24 * 16,
+            "width": 32,
+            "height": 24,
+            "properties": [
+                tiled_prop("targetMap", "travessa-do-ipe"),
+                tiled_prop("targetSpawn", "from_acacias"),
+                tiled_prop("transitionType", "edge"),
+                tiled_prop("labelPtBr", "Seguir ao Sul para a Travessa do Ipê"),
+            ],
         },
         {
             "id": 18,
@@ -1021,7 +923,7 @@ def build_acacias_map() -> dict:
             "id": 30,
             "name": "shade_mango_1",
             "type": "shade_zone",
-            "x": 22 * 16,
+            "x": 33 * 16 + 8,
             "y": 9 * 16,
             "width": 4 * 16,
             "height": 3 * 16,
@@ -1119,7 +1021,11 @@ def build_house_interior(
     floor_gid: int,
     yard_map_id: str,
     street_spawn: str,
+    street_map_id: str = "rua-das-acacias",
+    street_label: str = "Rua das Acácias",
+    household_id: str | None = None,
 ) -> dict:
+    hid = household_id or f"house-acacias-{house_num}"
     w, h = 18, 14
     ground = make_grid(w, h, 26)
     detail = make_grid(w, h, 0)
@@ -1214,10 +1120,10 @@ def build_house_interior(
             "width": 16,
             "height": 20,
             "properties": [
-                tiled_prop("targetMap", "rua-das-acacias"),
+                tiled_prop("targetMap", street_map_id),
                 tiled_prop("targetSpawn", street_spawn),
                 tiled_prop("transitionType", "door"),
-                tiled_prop("labelPtBr", "Voltar para a Rua das Acácias"),
+                tiled_prop("labelPtBr", f"Voltar para a {street_label}"),
             ],
         },
         {
@@ -1267,7 +1173,7 @@ def build_house_interior(
             "width": 16,
             "height": 16,
             "properties": [
-                tiled_prop("actionId", f"audit_chart:house-acacias-{house_num}"),
+                tiled_prop("actionId", f"audit_chart:{hid}"),
                 tiled_prop("labelPtBr", f"Conferir Prontuário — Casa {house_num} (Detetive e-SUS)"),
             ],
         },
@@ -1434,12 +1340,13 @@ def build_praca_map() -> dict:
         set_tile(coll, w, x, 0, 96)
         set_tile(coll, w, x, h - 1, 96)
     for y in range(h):
-        set_tile(coll, w, w - 1, y, 96)
+        if y < 10 or y > 13:
+            set_tile(coll, w, w - 1, y, 96)
         if y < 9 or y > 14:
             set_tile(coll, w, 0, y, 96)
 
-    # Walkways (cruz de pedra portuguesa + contorno da praça + saída sul p/ Av. Brasilinha)
-    fill_rect(ground, w, 0, 10, w - 1, 4, 9)
+    # Walkways (cruz de pedra portuguesa + contorno da praça + saída sul p/ Av. Brasilinha + leste p/ Rua São Bento)
+    fill_rect(ground, w, 0, 10, w, 4, 9)
     fill_rect(ground, w, 15, 7, 6, 15, 9)
     for sx in range(16, 20):
         set_tile(coll, w, sx, h - 1, 0)
@@ -1549,6 +1456,31 @@ def build_praca_map() -> dict:
                 tiled_prop("targetSpawn", "from_praca"),
                 tiled_prop("transitionType", "edge"),
                 tiled_prop("labelPtBr", "Seguir ao Sul para a Av. Brasilinha"),
+            ],
+        },
+        {
+            "id": 27,
+            "name": "from_sao_bento",
+            "type": "spawn",
+            "x": 33 * 16,
+            "y": 11 * 16,
+            "width": 16,
+            "height": 16,
+            "properties": [tiled_prop("spawnId", "from_sao_bento")],
+        },
+        {
+            "id": 28,
+            "name": "to_sao_bento",
+            "type": "portal",
+            "x": 34 * 16 + 12,
+            "y": 10 * 16,
+            "width": 20,
+            "height": 64,
+            "properties": [
+                tiled_prop("targetMap", "rua-sao-bento"),
+                tiled_prop("targetSpawn", "from_praca"),
+                tiled_prop("transitionType", "edge"),
+                tiled_prop("labelPtBr", "Seguir a Leste para a Rua São Bento"),
             ],
         },
         {
@@ -2952,12 +2884,282 @@ def build_parque_das_flores_map() -> dict:
     )
 
 
+def build_residential_street_map(
+    display_name: str,
+    houses_spec: list[tuple[str, str, int, str, str | None]],
+    north_portal: tuple[str, str, str, str],
+    side_portal: tuple[str, str, str, str, str],
+) -> dict:
+    """Rua residencial densa de 48x24 tiles no padrão da Rua das Acácias (4 lotes + ipês + sombra)."""
+    w, h = 48, 24
+    ground = make_grid(w, h, 1)
+    detail = make_grid(w, h, 0)
+    coll = make_grid(w, h, 0)
+    props = make_grid(w, h, 0)
+    ysort = make_grid(w, h, 0)
+    overhead = make_grid(w, h, 0)
+
+    for y in range(h):
+        for x in range(w):
+            if (x * 7 + y * 13) % 11 == 0:
+                set_tile(ground, w, x, y, 2)
+            elif (x * 5 + y * 3) % 9 == 0:
+                set_tile(ground, w, x, y, 3)
+
+    # Calçada norte (y=10..12)
+    fill_rect(ground, w, 0, 10, w, 2, 9)
+    fill_rect(ground, w, 0, 12, w, 1, 10)
+
+    # Asfalto (y=13..18)
+    fill_rect(ground, w, 0, 13, w, 6, 5)
+    for x in range(1, w - 1, 3):
+        set_tile(detail, w, x, 15, 6)
+    for y in range(13, 19):
+        set_tile(detail, w, 23, y, 7)
+        set_tile(detail, w, 24, y, 7)
+    for dx, dy in [(9, 13), (31, 13), (15, 18), (37, 18)]:
+        set_tile(detail, w, dx, dy, 8)
+
+    # Calçada sul (y=19..21) + faixa arborizada sul (y=22..23)
+    fill_rect(ground, w, 0, 19, w, 1, 11)
+    fill_rect(ground, w, 0, 20, w, 2, 9)
+    fill_rect(ground, w, 18, 22, 12, 2, 12)  # pracinha de caco cerâmico no canteiro sul
+
+    # Travessa de pedestres ao norte (x=22..25, y=0..9)
+    fill_rect(ground, w, 22, 0, 4, 10, 9)
+    for y in range(1, 9, 2):
+        set_tile(detail, w, 22, y, 138)
+
+    # Bordas e aberturas
+    side_dir, side_target_map, side_target_spawn, side_spawn_here, side_label = side_portal
+    for x in range(w):
+        if x not in (22, 23, 24, 25):
+            set_tile(coll, w, x, 0, 96)
+        set_tile(coll, w, x, h - 1, 96)
+    for y in range(h):
+        if not (side_dir == "west" and 11 <= y <= 19):
+            set_tile(coll, w, 0, y, 96)
+        if not (side_dir == "east" and 11 <= y <= 19):
+            set_tile(coll, w, w - 1, y, 96)
+
+    # Colisão dos 4 lotes (8x6 tiles cada) com abertura exata no portão (lotX + 3, y=9)
+    for _, _, lot_x, _, _ in houses_spec:
+        fill_rect(coll, w, lot_x, 4, 8, 6, 96)
+        set_tile(coll, w, lot_x + 3, 9, 0)
+
+    def place_tree(tx: int, ty: int, is_ipe: bool = False) -> None:
+        set_tile(props, w, tx, ty, 65)
+        set_tile(coll, w, tx, ty, 96)
+        base_gid = 72 if is_ipe else 66
+        idx = 0
+        for cy in (ty - 2, ty - 1):
+            for cx in (tx - 1, tx, tx + 1):
+                set_tile(overhead, w, cx, cy, base_gid + idx)
+                idx += 1
+
+    # Árvores na calçada sul e nas pontas
+    place_tree(2, 10, is_ipe=True)
+    place_tree(6, 22, is_ipe=False)
+    place_tree(16, 22, is_ipe=True)
+    place_tree(32, 22, is_ipe=False)
+    place_tree(42, 22, is_ipe=True)
+
+    # Postes de iluminação noturna
+    for lx, ly in [(12, 11), (25, 11), (34, 11), (10, 20), (28, 20), (40, 20)]:
+        set_tile(overhead, w, lx, ly - 1, 78)
+        set_tile(props, w, lx, ly, 79)
+        set_tile(coll, w, lx, ly, 96)
+
+    # Bancos, vasos, lixeiras e arbustos (Regra dos 6 Tiles)
+    for bx in (20, 26):
+        set_tile(props, w, bx, 22, 80)
+        set_tile(props, w, bx + 1, 22, 81)
+        set_tile(coll, w, bx, 22, 96)
+        set_tile(coll, w, bx + 1, 22, 96)
+
+    for px_, py_, gid in [
+        (3, 11, 88), (22, 10, 82), (24, 22, 82),
+        (8, 22, 86), (9, 22, 87), (12, 22, 86),
+        (35, 22, 87), (36, 22, 86), (44, 22, 87),
+    ]:
+        set_tile(props, w, px_, py_, gid)
+        set_tile(coll, w, px_, py_, 96)
+
+    north_target_map, north_target_spawn, north_spawn_here, north_label = north_portal
+    objects: list[dict] = [
+        {
+            "id": 1,
+            "name": north_spawn_here,
+            "type": "spawn",
+            "x": 23 * 16 + 8,
+            "y": 3 * 16,
+            "width": 16,
+            "height": 16,
+            "properties": [tiled_prop("spawnId", north_spawn_here)],
+        },
+        {
+            "id": 2,
+            "name": "to_north_street",
+            "type": "portal",
+            "x": 22 * 16,
+            "y": 0,
+            "width": 64,
+            "height": 28,
+            "properties": [
+                tiled_prop("targetMap", north_target_map),
+                tiled_prop("targetSpawn", north_target_spawn),
+                tiled_prop("transitionType", "edge"),
+                tiled_prop("labelPtBr", north_label),
+            ],
+        },
+        {
+            "id": 3,
+            "name": side_spawn_here,
+            "type": "spawn",
+            "x": (2 if side_dir == "west" else w - 3) * 16,
+            "y": 14 * 16,
+            "width": 16,
+            "height": 16,
+            "properties": [tiled_prop("spawnId", side_spawn_here)],
+        },
+        {
+            "id": 4,
+            "name": "to_side_street",
+            "type": "portal",
+            "x": 0 if side_dir == "west" else (w - 2) * 16 + 12,
+            "y": 11 * 16,
+            "width": 20,
+            "height": 128,
+            "properties": [
+                tiled_prop("targetMap", side_target_map),
+                tiled_prop("targetSpawn", side_target_spawn),
+                tiled_prop("transitionType", "edge"),
+                tiled_prop("labelPtBr", side_label),
+            ],
+        },
+    ]
+
+    oid = 10
+    for house_num, resident_name, lot_x, interior_map_id, gate_anchor_id in houses_spec:
+        gate_x = lot_x + 3
+        objects.append({
+            "id": oid,
+            "name": f"from_house_{house_num}",
+            "type": "spawn",
+            "x": gate_x * 16,
+            "y": 11 * 16,
+            "width": 16,
+            "height": 16,
+            "properties": [tiled_prop("spawnId", f"from_house_{house_num}")],
+        })
+        oid += 1
+        objects.append({
+            "id": oid,
+            "name": f"enter_house_{house_num}",
+            "type": "portal",
+            "x": gate_x * 16,
+            "y": 9 * 16,
+            "width": 16,
+            "height": 20,
+            "properties": [
+                tiled_prop("targetMap", interior_map_id),
+                tiled_prop("targetSpawn", "from_street"),
+                tiled_prop("transitionType", "door"),
+                tiled_prop("labelPtBr", f"Entrar — Casa {house_num} ({resident_name})"),
+            ],
+        })
+        oid += 1
+        if gate_anchor_id:
+            objects.append({
+                "id": oid,
+                "name": gate_anchor_id,
+                "type": "npc_anchor",
+                "x": (lot_x + 1) * 16,
+                "y": 10 * 16 + 4,
+                "width": 16,
+                "height": 16,
+                "properties": [tiled_prop("anchorId", gate_anchor_id)],
+            })
+            oid += 1
+
+    # Zonas de sombra sob os ipês e mangueiras
+    for sx, sy in [(11, 9), (33, 9), (14, 20), (30, 20)]:
+        objects.append({
+            "id": oid,
+            "name": f"shade_{sx}_{sy}",
+            "type": "shade_zone",
+            "x": sx * 16,
+            "y": sy * 16,
+            "width": 4 * 16,
+            "height": 3 * 16,
+            "properties": [tiled_prop("coolingFactor", 0.85)],
+        })
+        oid += 1
+
+    # Postes noturnos
+    for lx, ly in [(12, 10), (25, 10), (34, 10)]:
+        objects.append({
+            "id": oid,
+            "name": f"lamp_{lx}",
+            "type": "light_source",
+            "x": lx * 16 + 12,
+            "y": ly * 16 + 8,
+            "width": 0,
+            "height": 0,
+            "properties": [
+                tiled_prop("colorHex", "#ffd15c"),
+                tiled_prop("radiusPx", 88),
+                tiled_prop("activeFromMin", 1080),
+                tiled_prop("activeToMin", 1440),
+            ],
+        })
+        oid += 1
+
+    return wrap_map(
+        w,
+        h,
+        True,
+        display_name,
+        {
+            "ground_base": ground,
+            "ground_detail": detail,
+            "collisions": coll,
+            "props_low": props,
+            "entities_y_sort": ysort,
+            "overhead": overhead,
+        },
+        objects,
+    )
+
+
 def main() -> None:
     MAPS_DIR.mkdir(parents=True, exist_ok=True)
     maps = {
         "kitnet-alex": build_kitnet_map(),
         "ubs-jardim-esperanca": build_ubs_map(),
         "rua-das-acacias": build_acacias_map(),
+        "travessa-do-ipe": build_residential_street_map(
+            "Travessa do Ipê — Jardim Esperança",
+            [
+                ("06", "Dona Marli", 4, "int-house-ipe-06", "ipe_house06_gate"),
+                ("10", "Seu Benedito", 14, "int-house-ipe-10", "ipe_house10_gate"),
+                ("15", "Tatiane", 26, "int-house-ipe-15", None),
+                ("19", "Seu Oswaldo", 36, "int-house-ipe-19", None),
+            ],
+            ("rua-das-acacias", "from_travessa_ipe", "from_acacias", "Voltar ao Norte para a Rua das Acácias"),
+            ("east", "rua-sao-bento", "from_travessa_ipe", "from_sao_bento", "Seguir a Leste para a Rua São Bento"),
+        ),
+        "rua-sao-bento": build_residential_street_map(
+            "Rua São Bento — Jardim Esperança",
+            [
+                ("05", "Dona Ivete", 4, "int-house-saobento-05", "sb_house05_gate"),
+                ("11", "Rogério", 14, "int-house-saobento-11", None),
+                ("17", "Dona Sônia", 26, "int-house-saobento-17", None),
+                ("23", "Renata", 36, "int-house-saobento-23", "sb_house23_gate"),
+            ],
+            ("praca-das-mangueiras", "from_sao_bento", "from_praca", "Seguir ao Norte para a Praça das Mangueiras"),
+            ("west", "travessa-do-ipe", "from_sao_bento", "from_travessa_ipe", "Voltar a Oeste para a Travessa do Ipê"),
+        ),
         "praca-das-mangueiras": build_praca_map(),
         "padaria-seu-zeca": build_padaria_map(),
         "alto-da-vista": build_alto_da_vista_map(),
@@ -2975,6 +3177,38 @@ def main() -> None:
         ),
         "int-house-acacias-22": build_house_interior(
             "22", "Seu Valdir", "house22_workshop", 12, "yard-acacias-22", "from_house_22"
+        ),
+        "int-house-ipe-06": build_house_interior(
+            "06", "Dona Marli", "ipe06_living", 109, "yard-ipe-06", "from_house_06",
+            "travessa-do-ipe", "Travessa do Ipê", "house-ipe-06",
+        ),
+        "int-house-ipe-10": build_house_interior(
+            "10", "Seu Benedito", "ipe10_living", 14, "yard-ipe-10", "from_house_10",
+            "travessa-do-ipe", "Travessa do Ipê", "house-ipe-10",
+        ),
+        "int-house-ipe-15": build_house_interior(
+            "15", "Tatiane", "ipe15_living", 13, "yard-ipe-15", "from_house_15",
+            "travessa-do-ipe", "Travessa do Ipê", "house-ipe-15",
+        ),
+        "int-house-ipe-19": build_house_interior(
+            "19", "Seu Oswaldo", "ipe19_living", 109, "yard-ipe-19", "from_house_19",
+            "travessa-do-ipe", "Travessa do Ipê", "house-ipe-19",
+        ),
+        "int-house-saobento-05": build_house_interior(
+            "05", "Dona Ivete", "sb05_living", 13, "yard-saobento-05", "from_house_05",
+            "rua-sao-bento", "Rua São Bento", "house-saobento-05",
+        ),
+        "int-house-saobento-11": build_house_interior(
+            "11", "Rogério", "sb11_living", 12, "yard-saobento-11", "from_house_11",
+            "rua-sao-bento", "Rua São Bento", "house-saobento-11",
+        ),
+        "int-house-saobento-17": build_house_interior(
+            "17", "Dona Sônia", "sb17_living", 109, "yard-saobento-17", "from_house_17",
+            "rua-sao-bento", "Rua São Bento", "house-saobento-17",
+        ),
+        "int-house-saobento-23": build_house_interior(
+            "23", "Renata", "sb23_living", 14, "yard-saobento-23", "from_house_23",
+            "rua-sao-bento", "Rua São Bento", "house-saobento-23",
         ),
         "yard-acacias-14": build_yard_map(
             "14",
@@ -3018,6 +3252,38 @@ def main() -> None:
                 ("valdir_pote_brutus", 13, 8, 106),
             ],
         ),
+        "yard-ipe-06": build_yard_map(
+            "06", "Dona Marli", "int-house-ipe-06", 1,
+            [("marli_latas", 5, 6, 111), ("marli_pratos", 11, 6, 105), ("marli_ralo", 14, 8, 8)],
+        ),
+        "yard-ipe-10": build_yard_map(
+            "10", "Seu Benedito", "int-house-ipe-10", 4,
+            [("benedito_balde", 5, 6, 84), ("benedito_tambor", 12, 5, 84), ("benedito_bacia_seca", 13, 8, 90)],
+        ),
+        "yard-ipe-15": build_yard_map(
+            "15", "Tatiane", "int-house-ipe-15", 1,
+            [("tatiane_banheira", 6, 6, 111), ("tatiane_ralo", 13, 6, 8)],
+        ),
+        "yard-ipe-19": build_yard_map(
+            "19", "Seu Oswaldo", "int-house-ipe-19", 4,
+            [("oswaldo_garrafoes", 5, 6, 111), ("oswaldo_calha", 11, 5, 8), ("oswaldo_regador", 13, 8, 90)],
+        ),
+        "yard-saobento-05": build_yard_map(
+            "05", "Dona Ivete", "int-house-saobento-05", 1,
+            [("ivete_baldes", 5, 6, 84), ("ivete_caixa", 12, 5, 84), ("ivete_pote_seco", 13, 8, 105)],
+        ),
+        "yard-saobento-11": build_yard_map(
+            "11", "Rogério", "int-house-saobento-11", 4,
+            [("rogerio_lona", 5, 6, 111), ("rogerio_galao", 11, 5, 84), ("rogerio_sucata_moto", 13, 8, 107)],
+        ),
+        "yard-saobento-17": build_yard_map(
+            "17", "Dona Sônia", "int-house-saobento-17", 1,
+            [("sonia_pratinhos", 5, 6, 105), ("sonia_ralo", 12, 6, 8)],
+        ),
+        "yard-saobento-23": build_yard_map(
+            "23", "Renata", "int-house-saobento-23", 1,
+            [("renata_balde", 5, 6, 84), ("renata_calha", 11, 5, 8), ("renata_vaso_seco", 13, 8, 105)],
+        ),
     }
 
     import sys
@@ -3027,11 +3293,18 @@ def main() -> None:
     from map_beautifier import beautify_map
     from acacias_14_art import dress_residence
     from acacias_houses import dress_houses
+    from acacias_passages import dress_passages
+    from clinic_art import dress_clinic
+    from jardim_houses import dress_jardim_houses
 
     for map_id, data in maps.items():
         beautified = beautify_map(map_id, data)
         dress_residence(map_id, beautified)
         dress_houses(map_id, beautified)
+        dress_jardim_houses(map_id, beautified)
+        dress_clinic(map_id, beautified)
+        if map_id == "rua-das-acacias":
+            dress_passages(beautified)
         (MAPS_DIR / f"{map_id}.tmj").write_text(
             json.dumps(beautified, indent=2, ensure_ascii=False), encoding="utf-8"
         )

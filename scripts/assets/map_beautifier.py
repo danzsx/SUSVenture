@@ -276,36 +276,6 @@ def _beautify_kitnet(map_data: dict[str, Any], protected: set[tuple[int, int]]) 
     _set(g, w, 7, 10, 109)
 
 
-def _beautify_ubs(map_data: dict[str, Any], protected: set[tuple[int, int]]) -> None:
-    w, h = map_data["width"], map_data["height"]
-    layers = _layers_by_name(map_data)
-    g, d = layers["ground_base"], layers["ground_detail"]
-
-    # Smooth out harsh full-room alternating checkerboard (keep warm cohesive cream tiles!)
-    for y in range(4, h - 1):
-        for x in range(1, w - 1):
-            if _get(g, w, x, y) == 14:
-                _set(g, w, x, y, 13 if _h(x, y, 501) > 70 else 14)
-
-    # Cozy area rug under waiting room chairs (left) & framed ACS area
-    for y in range(11, 14):
-        for x in range(3, 8):
-            if _get(d, w, x, y) == 0:
-                _set(d, w, x, y, 189)
-
-    # Health posters & framed diplomas on north wall (y=2)
-    for px_x, gid in [(3, 201), (8, 201), (12, 187), (26, 201)]:
-        if _get(g, w, px_x, 2) == 17 and _get(d, w, px_x, 2) == 0:
-            _set(d, w, px_x, 2, gid)
-
-    # Tall Espada-de-São-Jorge plants flanking reception & entrance + cozy bookshelf!
-    _safe_prop(layers, w, protected, 12, 14, 198, collide=True)
-    _safe_prop(layers, w, protected, 17, 14, 198, collide=True)
-    _safe_prop(layers, w, protected, 27, 8, 183, collide=True)
-    _safe_prop(layers, w, protected, 2, 8, 198, collide=True)
-    _safe_prop(layers, w, protected, 19, 13, 183, collide=True)
-
-
 def _beautify_padaria(map_data: dict[str, Any], protected: set[tuple[int, int]]) -> None:
     w, h = map_data["width"], map_data["height"]
     layers = _layers_by_name(map_data)
@@ -417,14 +387,11 @@ def _beautify_yard(map_id: str, map_data: dict[str, Any], protected: set[tuple[i
 def _beautify_rua_das_acacias(map_data: dict[str, Any], protected: set[tuple[int, int]]) -> None:
     w = map_data["width"]
     layers = _layers_by_name(map_data)
-    g, d, ov = layers["ground_base"], layers["ground_detail"], layers["overhead"]
+    g = layers["ground_base"]
 
     # Give EVERY building along Rua das Acácias its own authentic Brazilian architecture!
     # Kitnet do Alex (x=2..9): warm ochre stucco + laje roof + water tank + bougainvillea
     _recolor_house_facade(layers, w, 2, 9, 147, 148, roof_style="laje", arched_windows=True, add_vine_x=3, add_tank_x=8)
-    # UBS (x=12..22): keep signature blue/cream UBS identity, add AC & corner bougainvillea
-    _set(d, w, 13, 7, 160)
-    _set(d, w, 21, 6, 159)
     # Casa 14 — Dona Nair (x=26..33): warm salmon + clay colonial roof + arched windows + bougainvillea!
     _recolor_house_facade(layers, w, 26, 33, 57, 92, roof_style="clay", arched_windows=True, add_vine_x=27)
     # Casa 18 — Seu Antônio (x=36..43): mint-green stucco + corrugated roof + rooftop tank!
@@ -434,26 +401,16 @@ def _beautify_rua_das_acacias(map_data: dict[str, Any], protected: set[tuple[int
     # Casa 22 — Seu Valdir (x=55..62): warm terracotta/brick accent + laje roof + water tank!
     _recolor_house_facade(layers, w, 55, 62, 57, 92, roof_style="laje", arched_windows=False, add_ac_x=56, add_tank_x=60)
 
-    # Convert one street tree into vibrant Ipê Roxo for unmistakable Brazilian color!
-    for tx in (34, 45):
-        for ty in range(4, 12):
-            if 66 <= _get(ov, w, tx, ty) <= 77:
-                _convert_tree_to_ipe_roxo(layers, w, tx, ty)
-                break
-
     # Add vibrant street life along sidewalks (bikes, café table, flowerbeds, benches, banana plants!)
     _safe_prop(layers, w, protected, 10, 11, 177, collide=True)
     _safe_prop(layers, w, protected, 11, 11, 178, collide=True)
     _safe_prop(layers, w, protected, 23, 11, 197, collide=False)
     _safe_prop(layers, w, protected, 35, 11, 179, collide=True)
-    _safe_prop(layers, w, protected, 44, 11, 197, collide=False)
     _safe_prop(layers, w, protected, 10, 21, 206, collide=True)
     _safe_prop(layers, w, protected, 11, 21, 207, collide=True)
     _safe_prop(layers, w, protected, 38, 21, 197, collide=False)
     _safe_prop(layers, w, protected, 49, 21, 206, collide=True)
     _safe_prop(layers, w, protected, 50, 21, 207, collide=True)
-    _place_bananeira(layers, w, protected, 24, 7)
-    _place_bananeira(layers, w, protected, 44, 7)
 
     # Lantern pillars at key wall corners (breaks monotonous flat walls!)
     for wx in (26, 33, 36, 43, 46, 53, 55, 62):
@@ -642,8 +599,6 @@ def beautify_map(map_id: str, map_data: dict[str, Any]) -> dict[str, Any]:
     # 1. Bespoke per-map architectural & storytelling enrichment
     if map_id == "kitnet-alex":
         _beautify_kitnet(map_data, protected)
-    elif map_id == "ubs-jardim-esperanca":
-        _beautify_ubs(map_data, protected)
     elif map_id == "padaria-seu-zeca":
         _beautify_padaria(map_data, protected)
     elif map_id.startswith("int-house-acacias-"):

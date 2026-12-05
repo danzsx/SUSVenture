@@ -1,0 +1,33 @@
+{
+  "id": "npc-rogerio",
+  "name": "Rogério",
+  "role": "resident",
+  "title": "Motoboy em Recuperação — Rua São Bento, 11",
+  "householdId": "house-saobento-11",
+  "appearance": {
+    "body": "adult_m",
+    "skinTone": "parda_01",
+    "hair": "short_dark",
+    "outfit": "student_jacket",
+    "accessory": "cap_blue",
+    "spriteKey": "char-npc-rogerio",
+    "portraitKey": "portrait-npc-rogerio"
+  },
+  "personalityTraits": ["restless", "proud", "direct"],
+  "greetingPtBr": "Ficar parado em casa com essa perna engessada tá me deixando doido, irmão. Boleto não tira licença médica.",
+  "initialTrust": 1,
+  "initialAdherence": 28,
+  "socialLinks": [
+    { "targetNpcId": "npc-seu-valdir", "relation": "neighbor_friend", "weight": 0.3 },
+    { "targetNpcId": "npc-bruno", "relation": "neighbor_friend", "weight": 0.25 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "int-house-saobento-11",
+      "anchor": "sb11_living",
+      "facing": "down"
+    }
+  ]
+}

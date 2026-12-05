@@ -12,6 +12,8 @@ test.describe('Fase 1 — Fluxo Base (UBS -> Rua das Acácias -> Lúcia -> Save)
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
     await page.goto('/');
+
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     await page.evaluate(() => {
@@ -54,6 +56,7 @@ test.describe('Fase 1 — Fluxo Base (UBS -> Rua das Acácias -> Lúcia -> Save)
 
     await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.saveGame());
     await page.reload();
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     const reloaded = await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.getStateSnapshot());

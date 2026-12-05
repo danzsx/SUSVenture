@@ -12,6 +12,7 @@
       "priorityLabelPtBr": "Hipertensão • Retorno",
       "clinicalFlags": ["hypertension_followup"],
       "hasGuardDog": false,
+      "visitIntervalDays": 16,
       "yardBreedingSlots": [
         {
           "slotId": "nair_pratinho",
@@ -47,6 +48,7 @@
       "priorityLabelPtBr": "Idoso Sozinho • Cadastro",
       "clinicalFlags": ["elderly_isolation"],
       "hasGuardDog": false,
+      "visitIntervalDays": 16,
       "yardBreedingSlots": [
         {
           "slotId": "antonio_garrafas",
@@ -72,9 +74,11 @@
       "yardMapId": "yard-acacias-20",
       "primaryNpcId": "npc-camila",
       "residentIds": ["npc-camila"],
+      "urgent": true,
       "priorityLabelPtBr": "Vacinação Infantil • Urgente",
       "clinicalFlags": ["pediatric_vaccine_delay"],
       "hasGuardDog": false,
+      "visitIntervalDays": 16,
       "yardBreedingSlots": [
         {
           "slotId": "camila_brinquedo",
@@ -100,9 +104,11 @@
       "yardMapId": "yard-acacias-22",
       "primaryNpcId": "npc-seu-valdir",
       "residentIds": ["npc-seu-valdir"],
+      "urgent": true,
       "priorityLabelPtBr": "Alerta Dengue • Brutus no Portão",
       "clinicalFlags": ["dengue_hotspot"],
       "hasGuardDog": true,
+      "visitIntervalDays": 16,
       "yardBreedingSlots": [
         {
           "slotId": "valdir_pneus",
@@ -122,6 +128,282 @@
           "slotId": "valdir_pote_brutus",
           "labelPtBr": "Tigela de água fresca do Brutus (recém-trocada)",
           "hintPtBr": "Água limpa do cachorro — nunca aplique larvicida aqui!",
+          "correctAction": "safe_ignore",
+          "isHazard": false
+        }
+      ]
+    },
+    {
+      "id": "house-ipe-06",
+      "address": "Travessa do Ipê, 06",
+      "zoneId": "travessa-do-ipe",
+      "interiorMapId": "int-house-ipe-06",
+      "yardMapId": "yard-ipe-06",
+      "primaryNpcId": "npc-dona-marli",
+      "residentIds": ["npc-dona-marli"],
+      "priorityLabelPtBr": "Diabetes • Cuidado com os Pés",
+      "clinicalFlags": ["diabetes_followup", "foot_care"],
+      "hasGuardDog": false,
+      "visitIntervalDays": 16,
+      "yardBreedingSlots": [
+        {
+          "slotId": "marli_latas",
+          "labelPtBr": "Latas de azeite com água parada no canteiro",
+          "hintPtBr": "Água rasa acumulada nas latas — vire e escorra com cuidado.",
+          "correctAction": "flip",
+          "isHazard": true
+        },
+        {
+          "slotId": "marli_pratos",
+          "labelPtBr": "Pratinhos de vasos de ervas encharcados",
+          "hintPtBr": "Retire a água parada virando os pratinhos.",
+          "correctAction": "flip",
+          "isHazard": true
+        },
+        {
+          "slotId": "marli_ralo",
+          "labelPtBr": "Ralo baixo do tanque com água estagnada",
+          "hintPtBr": "Não dá para esvaziar à mão — aplique Larvicida BTI.",
+          "correctAction": "larvicide",
+          "isHazard": true
+        }
+      ]
+    },
+    {
+      "id": "house-ipe-10",
+      "address": "Travessa do Ipê, 10",
+      "zoneId": "travessa-do-ipe",
+      "interiorMapId": "int-house-ipe-10",
+      "yardMapId": "yard-ipe-10",
+      "primaryNpcId": "npc-seu-benedito",
+      "residentIds": ["npc-seu-benedito"],
+      "priorityLabelPtBr": "Hipertensão • Colesterol",
+      "clinicalFlags": ["hypertension_followup", "water_storage"],
+      "hasGuardDog": false,
+      "visitIntervalDays": 16,
+      "yardBreedingSlots": [
+        {
+          "slotId": "benedito_balde",
+          "labelPtBr": "Balde azul esquecido sob a goteira do beiral",
+          "hintPtBr": "Água de chuva solta — vire direto no ralo.",
+          "correctAction": "flip",
+          "isHazard": true
+        },
+        {
+          "slotId": "benedito_tambor",
+          "labelPtBr": "Tambor de água de reuso sem tela de vedação",
+          "hintPtBr": "Reservatório usado no quintal — aplique Larvicida BTI.",
+          "correctAction": "larvicide",
+          "isHazard": true
+        },
+        {
+          "slotId": "benedito_bacia_seca",
+          "labelPtBr": "Bacia limpa emborcada sobre a bancada",
+          "hintPtBr": "Já está seca e guardada de boca pra baixo — não precisa mexer.",
+          "correctAction": "safe_ignore",
+          "isHazard": false
+        }
+      ]
+    },
+    {
+      "id": "house-ipe-15",
+      "address": "Travessa do Ipê, 15",
+      "zoneId": "travessa-do-ipe",
+      "interiorMapId": "int-house-ipe-15",
+      "yardMapId": "yard-ipe-15",
+      "primaryNpcId": "npc-tatiane",
+      "residentIds": ["npc-tatiane"],
+      "urgent": true,
+      "priorityLabelPtBr": "Puerpério • Vacina do Bebê",
+      "clinicalFlags": ["postpartum_support", "infant_vaccine"],
+      "hasGuardDog": false,
+      "visitIntervalDays": 16,
+      "yardBreedingSlots": [
+        {
+          "slotId": "tatiane_banheira",
+          "labelPtBr": "Banheirinha plástica do bebê com água de chuva",
+          "hintPtBr": "Esvazie virando de cabeça pra baixo sob a cobertura.",
+          "correctAction": "flip",
+          "isHazard": true
+        },
+        {
+          "slotId": "tatiane_ralo",
+          "labelPtBr": "Ralo da área de serviço entupido com folhas",
+          "hintPtBr": "Água parada no cano — aplique Larvicida BTI.",
+          "correctAction": "larvicide",
+          "isHazard": true
+        }
+      ]
+    },
+    {
+      "id": "house-ipe-19",
+      "address": "Travessa do Ipê, 19",
+      "zoneId": "travessa-do-ipe",
+      "interiorMapId": "int-house-ipe-19",
+      "yardMapId": "yard-ipe-19",
+      "primaryNpcId": "npc-seu-oswaldo",
+      "residentIds": ["npc-seu-oswaldo"],
+      "priorityLabelPtBr": "DPOC • Bombinha Vencida",
+      "clinicalFlags": ["respiratory_chronic", "elderly_followup"],
+      "hasGuardDog": false,
+      "visitIntervalDays": 16,
+      "yardBreedingSlots": [
+        {
+          "slotId": "oswaldo_garrafoes",
+          "labelPtBr": "Garrafões de vidro destampados ao lado do muro",
+          "hintPtBr": "Esvazie e deixe de boca para baixo.",
+          "correctAction": "flip",
+          "isHazard": true
+        },
+        {
+          "slotId": "oswaldo_calha",
+          "labelPtBr": "Canaleta rasa do pergolado retendo água escura",
+          "hintPtBr": "Difícil de drenar — trate com Larvicida BTI.",
+          "correctAction": "larvicide",
+          "isHazard": true
+        },
+        {
+          "slotId": "oswaldo_regador",
+          "labelPtBr": "Regador metálico seco pendurado no gancho",
+          "hintPtBr": "Está seco e guardado corretamente — não mexa à toa.",
+          "correctAction": "safe_ignore",
+          "isHazard": false
+        }
+      ]
+    },
+    {
+      "id": "house-saobento-05",
+      "address": "Rua São Bento, 05",
+      "zoneId": "rua-sao-bento",
+      "interiorMapId": "int-house-saobento-05",
+      "yardMapId": "yard-saobento-05",
+      "primaryNpcId": "npc-dona-ivete",
+      "residentIds": ["npc-dona-ivete"],
+      "priorityLabelPtBr": "Pré-Diabetes • Caixa d'Água",
+      "clinicalFlags": ["prediabetes_diet", "water_tank_cover"],
+      "hasGuardDog": false,
+      "visitIntervalDays": 16,
+      "yardBreedingSlots": [
+        {
+          "slotId": "ivete_baldes",
+          "labelPtBr": "Baldes sob a jabuticabeira cheios de água",
+          "hintPtBr": "Água solta nos baldes — vire com calma.",
+          "correctAction": "flip",
+          "isHazard": true
+        },
+        {
+          "slotId": "ivete_caixa",
+          "labelPtBr": "Reservatório baixo com tampa frouxa nos fundos",
+          "hintPtBr": "Água armazenada para rega — aplique Larvicida BTI.",
+          "correctAction": "larvicide",
+          "isHazard": true
+        },
+        {
+          "slotId": "ivete_pote_seco",
+          "labelPtBr": "Vaso com areia grossa no pratinho",
+          "hintPtBr": "A areia já bloqueia água parada — está seguro!",
+          "correctAction": "safe_ignore",
+          "isHazard": false
+        }
+      ]
+    },
+    {
+      "id": "house-saobento-11",
+      "address": "Rua São Bento, 11",
+      "zoneId": "rua-sao-bento",
+      "interiorMapId": "int-house-saobento-11",
+      "yardMapId": "yard-saobento-11",
+      "primaryNpcId": "npc-rogerio",
+      "residentIds": ["npc-rogerio"],
+      "urgent": true,
+      "priorityLabelPtBr": "Pós-Operatório • Automedicação",
+      "clinicalFlags": ["postop_recovery", "self_medication"],
+      "hasGuardDog": false,
+      "visitIntervalDays": 16,
+      "yardBreedingSlots": [
+        {
+          "slotId": "rogerio_lona",
+          "labelPtBr": "Lona azul sobre peças de moto formando poça",
+          "hintPtBr": "Puxe e vire a lona para escorrer toda a água acumulada.",
+          "correctAction": "flip",
+          "isHazard": true
+        },
+        {
+          "slotId": "rogerio_galao",
+          "labelPtBr": "Galão cortado com água oleosa perto da oficina",
+          "hintPtBr": "Recipiente fixo com água turva — aplique Larvicida BTI.",
+          "correctAction": "larvicide",
+          "isHazard": true
+        },
+        {
+          "slotId": "rogerio_sucata_moto",
+          "labelPtBr": "Chassi pesado e escapamentos velhos no canto",
+          "hintPtBr": "Pesado demais para retirar sozinho — sinalize para o Mutirão!",
+          "correctAction": "flag_mutirao",
+          "isHazard": true
+        }
+      ]
+    },
+    {
+      "id": "house-saobento-17",
+      "address": "Rua São Bento, 17",
+      "zoneId": "rua-sao-bento",
+      "interiorMapId": "int-house-saobento-17",
+      "yardMapId": "yard-saobento-17",
+      "primaryNpcId": "npc-dona-sonia",
+      "residentIds": ["npc-dona-sonia"],
+      "priorityLabelPtBr": "Casal Idoso • Sobrecarga",
+      "clinicalFlags": ["elderly_memory", "caregiver_burnout"],
+      "hasGuardDog": false,
+      "visitIntervalDays": 16,
+      "yardBreedingSlots": [
+        {
+          "slotId": "sonia_pratinhos",
+          "labelPtBr": "Pratinhos das samambaias acumulando água",
+          "hintPtBr": "Vire os pratinhos para secar sem danificar os vasos.",
+          "correctAction": "flip",
+          "isHazard": true
+        },
+        {
+          "slotId": "sonia_ralo",
+          "labelPtBr": "Ralo do corredor lateral entupido de pétalas",
+          "hintPtBr": "Aplique Larvicida BTI para neutralizar o ralo.",
+          "correctAction": "larvicide",
+          "isHazard": true
+        }
+      ]
+    },
+    {
+      "id": "house-saobento-23",
+      "address": "Rua São Bento, 23",
+      "zoneId": "rua-sao-bento",
+      "interiorMapId": "int-house-saobento-23",
+      "yardMapId": "yard-saobento-23",
+      "primaryNpcId": "npc-renata",
+      "residentIds": ["npc-renata"],
+      "priorityLabelPtBr": "Saúde da Mulher • Exames",
+      "clinicalFlags": ["preventive_exam_delay", "chronic_stress"],
+      "hasGuardDog": false,
+      "visitIntervalDays": 16,
+      "yardBreedingSlots": [
+        {
+          "slotId": "renata_balde",
+          "labelPtBr": "Balde de lavagem esquecido aberto no quintal",
+          "hintPtBr": "Vire no ralo e deixe emborcado.",
+          "correctAction": "flip",
+          "isHazard": true
+        },
+        {
+          "slotId": "renata_calha",
+          "labelPtBr": "Calha baixa da área de serviço represando chuva",
+          "hintPtBr": "Aplique Larvicida BTI no ponto de acúmulo.",
+          "correctAction": "larvicide",
+          "isHazard": true
+        },
+        {
+          "slotId": "renata_vaso_seco",
+          "labelPtBr": "Vaso de espada-de-são-jorge com pratinho seco",
+          "hintPtBr": "Terra seca e sem água parada — não precisa intervir.",
           "correctAction": "safe_ignore",
           "isHazard": false
         }

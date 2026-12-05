@@ -12,6 +12,8 @@ test.describe('Fase 6 — Versão Beta (Vila do Córrego, Horta 3 Estágios, Par
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
     await page.goto('/');
+
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     // 1. Ato III (Dia 40) -> Banner da Crise Sanitária visível!
@@ -76,6 +78,7 @@ test.describe('Fase 6 — Versão Beta (Vila do Córrego, Horta 3 Estágios, Par
 
     // 5. Abre Tablet e-SUS e aciona Avaliação Final do Estágio Probatório -> Epílogo Ramificado!
     await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.openTablet());
+    await page.getByTestId('tablet-missions-btn').click();
     await expect(page.getByTestId('tablet-final-eval-btn')).toBeVisible();
     await page.getByTestId('tablet-final-eval-btn').click();
     await expect(page.getByTestId('ending-modal')).toBeVisible();
@@ -86,6 +89,7 @@ test.describe('Fase 6 — Versão Beta (Vila do Córrego, Horta 3 Estágios, Par
     // 6. Salva (Save v6) e recarrega validando persistência total!
     await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.saveGame());
     await page.reload();
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     const reloaded = await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.getStateSnapshot());

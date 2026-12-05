@@ -140,6 +140,286 @@
       ],
       "referralNeeded": true,
       "referralLabelPtBr": "Acionar Vigilância Ambiental / Mutirão (Entulho pesado)"
+    },
+    {
+      "id": "chart-dona-marli",
+      "householdId": "house-ipe-06",
+      "npcId": "npc-dona-marli",
+      "titlePtBr": "Prontuário e-SUS — Dona Marli (Travessa do Ipê, 06)",
+      "contextPtBr": "Compare o registro de diabetes com o que está na mesa de costura e no aparador.",
+      "fields": [
+        {
+          "fieldId": "marli_glicemia",
+          "labelPtBr": "Controle glicêmico (Diabetes tipo 2)",
+          "recordedValuePtBr": "Exame de rotina atualizado no último mês",
+          "observedCluePtBr": "Pedido de hemoglobina glicada dobrado embaixo do porta-alfinetes, vencido há 4 meses.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Exame atrasado há 4 meses — agendar coleta matinal na UBS."
+        },
+        {
+          "fieldId": "marli_feet",
+          "labelPtBr": "Avaliação de pé diabético",
+          "recordedValuePtBr": "Sem queixas; usa calçado fechado",
+          "observedCluePtBr": "Ela costura descalça e reclamou de formigamento no calcanhar direito.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Formigamento relatado — encaminhar para exame dos pés com Enf. Lúcia."
+        },
+        {
+          "fieldId": "marli_meds",
+          "labelPtBr": "Retirada de Metformina na Farmácia Básica",
+          "recordedValuePtBr": "Retirada mensal regular",
+          "observedCluePtBr": "Receita carimbada deste mês e caixa na metade sobre a mesa.",
+          "hasDiscrepancy": false,
+          "correctedValuePtBr": "Retirada regular confirmada."
+        }
+      ],
+      "referralNeeded": true,
+      "referralLabelPtBr": "Agendar avaliação de pé diabético com Enfermeira Lúcia"
+    },
+    {
+      "id": "chart-seu-benedito",
+      "householdId": "house-ipe-10",
+      "npcId": "npc-seu-benedito",
+      "titlePtBr": "Prontuário e-SUS — Seu Benedito (Travessa do Ipê, 10)",
+      "contextPtBr": "Cruze o prontuário de hipertensão com a rotina da barbearia de garagem.",
+      "fields": [
+        {
+          "fieldId": "benedito_bp",
+          "labelPtBr": "Adesão ao anti-hipertensivo",
+          "recordedValuePtBr": "Toma 1 comprimido toda manhã",
+          "observedCluePtBr": "Só toma quando sente dor na nuca; cartela quase intacta atrás do rádio.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Uso irregular apenas por sintoma — orientar uso contínuo e retorno."
+        },
+        {
+          "fieldId": "benedito_cholesterol",
+          "labelPtBr": "Exames laboratoriais anuais",
+          "recordedValuePtBr": "Colesterol conferido este ano",
+          "observedCluePtBr": "Último exame guardado na gaveta é de dois anos atrás.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Sem exames há 2 anos — solicitar atualização com Dr. Rafael."
+        },
+        {
+          "fieldId": "benedito_work",
+          "labelPtBr": "Ocupação / trabalho domiciliar",
+          "recordedValuePtBr": "Barbeiro autônomo na residência",
+          "observedCluePtBr": "Cadeira de barbeiro, espelho e navalhas organizadas no canto da sala.",
+          "hasDiscrepancy": false,
+          "correctedValuePtBr": "Confirmado (barbearia domiciliar)."
+        }
+      ],
+      "referralNeeded": true,
+      "referralLabelPtBr": "Agendar consulta de hipertensão/exames com Dr. Rafael"
+    },
+    {
+      "id": "chart-tatiane",
+      "householdId": "house-ipe-15",
+      "npcId": "npc-tatiane",
+      "titlePtBr": "Prontuário e-SUS — Tatiane & Gael (Travessa do Ipê, 15)",
+      "contextPtBr": "Confira a caderneta do bebê Gael e o acompanhamento de puerpério de Tatiane.",
+      "fields": [
+        {
+          "fieldId": "tatiane_vaccine",
+          "labelPtBr": "Vacinação do Gael (8 meses)",
+          "recordedValuePtBr": "Doses dos 6 meses em dia",
+          "observedCluePtBr": "Caderneta aberta no trocador mostra a 3ª dose da pentavalente ainda em aberto.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Pentavalente pendente — encaixar na Sala de Vacina com Bruno."
+        },
+        {
+          "fieldId": "tatiane_postpartum",
+          "labelPtBr": "Rede de apoio no puerpério",
+          "recordedValuePtBr": "Apoio familiar diário em casa",
+          "observedCluePtBr": "Marido viaja a semana inteira; Tatiane relata noites seguidas sem dormir.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Sobrecarga materna — oferecer grupo de apoio e consulta de puerpério."
+        },
+        {
+          "fieldId": "tatiane_breastfeeding",
+          "labelPtBr": "Acompanhamento de peso do bebê",
+          "recordedValuePtBr": "Curva de crescimento adequada",
+          "observedCluePtBr": "Gráfico da caderneta mostra ganho de peso constante nas últimas consultas.",
+          "hasDiscrepancy": false,
+          "correctedValuePtBr": "Ganho de peso adequado (confirmado)."
+        }
+      ],
+      "referralNeeded": true,
+      "referralLabelPtBr": "Sinalizar Sala de Vacina (Bruno) + acolhimento de puerpério (Lúcia)"
+    },
+    {
+      "id": "chart-seu-oswaldo",
+      "householdId": "house-ipe-19",
+      "npcId": "npc-seu-oswaldo",
+      "titlePtBr": "Prontuário e-SUS — Seu Oswaldo (Travessa do Ipê, 19)",
+      "contextPtBr": "Verifique os itens respiratórios e o histórico de saúde sobre a escrivaninha.",
+      "fields": [
+        {
+          "fieldId": "oswaldo_inhaler",
+          "labelPtBr": "Uso de broncodilatador (DPOC)",
+          "recordedValuePtBr": "Bombinha renovada recentemente",
+          "observedCluePtBr": "Frasco na mesa está vencido há três meses e quase vazio.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Bombinha vencida — providenciar renovação de receita na UBS."
+        },
+        {
+          "fieldId": "oswaldo_smoking",
+          "labelPtBr": "Histórico de tabagismo",
+          "recordedValuePtBr": "Ex-fumante há 12 anos",
+          "observedCluePtBr": "Sem cinzeiros ou cheiro de fumaça; confirmou que parou ao se aposentar.",
+          "hasDiscrepancy": false,
+          "correctedValuePtBr": "Ex-fumante confirmado."
+        },
+        {
+          "fieldId": "oswaldo_dyspnea",
+          "labelPtBr": "Falta de ar ao esforço",
+          "recordedValuePtBr": "Estável sem cansaço recente",
+          "observedCluePtBr": "Relatou parar duas vezes só para ir até o portão esta semana.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Piora de cansaço — prioridade para reavaliação respiratória."
+        }
+      ],
+      "referralNeeded": true,
+      "referralLabelPtBr": "Priorizar renovação de bombinha e consulta respiratória com Dr. Rafael"
+    },
+    {
+      "id": "chart-dona-ivete",
+      "householdId": "house-saobento-05",
+      "npcId": "npc-dona-ivete",
+      "titlePtBr": "Prontuário e-SUS — Dona Ivete (Rua São Bento, 05)",
+      "contextPtBr": "Compare o cadastro da Dona Ivete com as pistas na cozinha e no quintal.",
+      "fields": [
+        {
+          "fieldId": "ivete_sugar",
+          "labelPtBr": "Orientação alimentar (Pré-diabetes)",
+          "recordedValuePtBr": "Dieta com baixo açúcar estabilizada",
+          "observedCluePtBr": "Vários potes de geleia caseira abertos e glicemia capilar sem checar há meses.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Necessita revisão alimentar leve + nova glicemia de jejum."
+        },
+        {
+          "fieldId": "ivete_grandson",
+          "labelPtBr": "Composição da rotina domiciliar",
+          "recordedValuePtBr": "Mora sozinha sem dependentes",
+          "observedCluePtBr": "Mochila infantil no sofá — cuida do neto toda tarde enquanto a filha trabalha.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Cuida do neto à tarde — anotar rede familiar no cadastro."
+        },
+        {
+          "fieldId": "ivete_vaccine",
+          "labelPtBr": "Vacina da Gripe (Idosos)",
+          "recordedValuePtBr": "Dose anual aplicada na Praça",
+          "observedCluePtBr": "Cartão na geladeira carimbado na última campanha.",
+          "hasDiscrepancy": false,
+          "correctedValuePtBr": "Vacinação confirmada."
+        }
+      ],
+      "referralNeeded": false,
+      "referralLabelPtBr": "Encaminhamento de urgência (não necessário hoje — manter rotina)"
+    },
+    {
+      "id": "chart-rogerio",
+      "householdId": "house-saobento-11",
+      "npcId": "npc-rogerio",
+      "titlePtBr": "Prontuário e-SUS — Rogério (Rua São Bento, 11)",
+      "contextPtBr": "Observe os remédios na mesa e a situação do pós-operatório do Rogério.",
+      "fields": [
+        {
+          "fieldId": "rogerio_meds",
+          "labelPtBr": "Uso de analgésicos pós-fratura",
+          "recordedValuePtBr": "Apenas medicação prescrita no hospital",
+          "observedCluePtBr": "Três cartelas de anti-inflamatório compradas sem receita ao lado do copo.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Automedicação excessiva (risco gástrico) — revisar prescrição na UBS."
+        },
+        {
+          "fieldId": "rogerio_dressing",
+          "labelPtBr": "Acompanhamento de curativo e retorno",
+          "recordedValuePtBr": "Retorno ortopédico já agendado",
+          "observedCluePtBr": "Guia de encaminhamento ainda não foi entregue na recepção da UBS.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Guia parada em casa — orientar protocolo com Carla na recepção."
+        },
+        {
+          "fieldId": "rogerio_mobility",
+          "labelPtBr": "Mobilidade temporária",
+          "recordedValuePtBr": "Em uso de imobilização e muletas",
+          "observedCluePtBr": "Muletas encostadas perto do sofá e gesso seco sem sinais de infecção.",
+          "hasDiscrepancy": false,
+          "correctedValuePtBr": "Imobilização íntegra (confirmado)."
+        }
+      ],
+      "referralNeeded": true,
+      "referralLabelPtBr": "Sinalizar Enf. Lúcia e Recepção (Carla) para revisão de analgesia e guia"
+    },
+    {
+      "id": "chart-dona-sonia",
+      "householdId": "house-saobento-17",
+      "npcId": "npc-dona-sonia",
+      "titlePtBr": "Prontuário e-SUS — Dona Sônia & Seu Hélio (Rua São Bento, 17)",
+      "contextPtBr": "Confira os registros do casal e o organizador de remédios sobre a mesa.",
+      "fields": [
+        {
+          "fieldId": "sonia_helio_memory",
+          "labelPtBr": "Avaliação cognitiva do Seu Hélio",
+          "recordedValuePtBr": "Sem alterações de memória registradas",
+          "observedCluePtBr": "Bilhetes colados no fogão e na porta lembrando horários; Sônia relata esquecimentos frequentes.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Sinais de perda de memória recente — solicitar avaliação com Dr. Rafael."
+        },
+        {
+          "fieldId": "sonia_burnout",
+          "labelPtBr": "Saúde da cuidadora (Dona Sônia)",
+          "recordedValuePtBr": "Sem queixas de desgaste",
+          "observedCluePtBr": "Não sai de casa há semanas por medo de deixar Hélio só e pulou própria consulta.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Sobrecarga da cuidadora — incluir no acolhimento da equipe e rede de apoio."
+        },
+        {
+          "fieldId": "sonia_pillbox",
+          "labelPtBr": "Organização dos medicamentos do casal",
+          "recordedValuePtBr": "Uso de caixa organizadora semanal",
+          "observedCluePtBr": "Caixa organizadora colorida separada por manhã/noite sobre o aparador.",
+          "hasDiscrepancy": false,
+          "correctedValuePtBr": "Organização diária confirmada."
+        }
+      ],
+      "referralNeeded": true,
+      "referralLabelPtBr": "Agendar visita conjunta (Dr. Rafael + Enf. Lúcia) para avaliação do casal"
+    },
+    {
+      "id": "chart-renata",
+      "householdId": "house-saobento-23",
+      "npcId": "npc-renata",
+      "titlePtBr": "Prontuário e-SUS — Renata (Rua São Bento, 23)",
+      "contextPtBr": "Verifique os dados de saúde preventiva e o ritmo de trabalho do salão.",
+      "fields": [
+        {
+          "fieldId": "renata_preventive",
+          "labelPtBr": "Exame preventivo (Saúde da Mulher)",
+          "recordedValuePtBr": "Coleta realizada há menos de 1 ano",
+          "observedCluePtBr": "Cartão de marcação preso no espelho mostra última coleta há mais de 3 anos.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Preventivo atrasado há 3 anos — agendar horário flexível com Enf. Lúcia."
+        },
+        {
+          "fieldId": "renata_migraine",
+          "labelPtBr": "Episódios de enxaqueca / estresse",
+          "recordedValuePtBr": "Sem queixas de cefaleia frequente",
+          "observedCluePtBr": "Relatou crises semanais de dor de cabeça no fim do expediente sem pausa.",
+          "hasDiscrepancy": true,
+          "correctedValuePtBr": "Cefaleia recorrente — orientar avaliação clínica e pausa de hidratação."
+        },
+        {
+          "fieldId": "renata_water",
+          "labelPtBr": "Saneamento do imóvel",
+          "recordedValuePtBr": "Água encanada e esgoto regular",
+          "observedCluePtBr": "Lavatório do salão ligado corretamente à rede interna.",
+          "hasDiscrepancy": false,
+          "correctedValuePtBr": "Saneamento regular confirmado."
+        }
+      ],
+      "referralNeeded": true,
+      "referralLabelPtBr": "Agendar preventivo em horário alternativo com Enfermeira Lúcia"
     }
   ]
 }

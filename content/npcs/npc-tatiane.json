@@ -1,0 +1,33 @@
+{
+  "id": "npc-tatiane",
+  "name": "Tatiane",
+  "role": "resident",
+  "title": "Mãe do Bebê Gael — Travessa do Ipê, 15",
+  "householdId": "house-ipe-15",
+  "appearance": {
+    "body": "adult_f",
+    "skinTone": "clara_01",
+    "hair": "ponytail_dark",
+    "outfit": "work_apron_coral",
+    "accessory": "none",
+    "spriteKey": "char-npc-tatiane",
+    "portraitKey": "portrait-npc-tatiane"
+  },
+  "personalityTraits": ["tired", "protective", "sensitive"],
+  "greetingPtBr": "Fala baixinho, por favor — o Gael acabou de pegar no sono depois de três horas de cólica.",
+  "initialTrust": 1,
+  "initialAdherence": 50,
+  "socialLinks": [
+    { "targetNpcId": "npc-camila", "relation": "neighbor_friend", "weight": 0.35 },
+    { "targetNpcId": "npc-dona-marli", "relation": "neighbor_friend", "weight": 0.25 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "int-house-ipe-15",
+      "anchor": "ipe15_living",
+      "facing": "down"
+    }
+  ]
+}

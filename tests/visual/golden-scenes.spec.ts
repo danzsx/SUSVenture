@@ -12,6 +12,7 @@ test.describe('Golden Scenes — Fase 3 Vertical Slice (Suíte Completa GS-01 a 
   test('captura todas as 8 Golden Scenes determinísticas da Fase 3', async ({ page }) => {
     test.setTimeout(90_000);
     await page.goto('/');
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     // GS-01: UBS Completa (08:15 — Carla, Lúcia, Bruno, Tereza e Geladeira de Vacinas)
@@ -86,7 +87,7 @@ test.describe('Golden Scenes — Fase 3 Vertical Slice (Suíte Completa GS-01 a 
     await page.waitForTimeout(250);
     await page.screenshot({ path: join(OUT_DIR, 'GS-04-praca-noite.png') });
 
-    // GS-05: Casa 14 + Sintonia do Papo (retrato expressivo grumpy da Dona Nair!)
+    // GS-05: Casa 14 + Nova Interface de Diálogo Inferior com Dona Nair (momento do print!)
     await page.evaluate(() => {
       const dbg = window.__SUSVENTURE_DEBUG__!;
       dbg.setPaused(false);
@@ -96,7 +97,9 @@ test.describe('Golden Scenes — Fase 3 Vertical Slice (Suíte Completa GS-01 a 
     await page.waitForTimeout(150);
     await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.triggerNearestInteraction());
     await expect(page.getByTestId('social-modal')).toBeVisible();
-    await page.waitForTimeout(200);
+    await page.getByTestId('dialogue-choice-v1_open_daughter').click();
+    await page.keyboard.press('ArrowDown');
+    await page.waitForTimeout(260);
     await page.screenshot({ path: join(OUT_DIR, 'GS-05-sintonia-papo.png') });
     await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.closeModals());
 

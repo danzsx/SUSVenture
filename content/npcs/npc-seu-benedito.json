@@ -1,0 +1,48 @@
+{
+  "id": "npc-seu-benedito",
+  "name": "Seu Benedito",
+  "role": "resident",
+  "title": "Barbeiro da Garagem — Travessa do Ipê, 10",
+  "householdId": "house-ipe-10",
+  "appearance": {
+    "body": "adult_m",
+    "skinTone": "negra_01",
+    "hair": "bald_gray",
+    "outfit": "casual_shirt_ochre",
+    "accessory": "none",
+    "spriteKey": "char-npc-seu-benedito",
+    "portraitKey": "portrait-npc-seu-benedito"
+  },
+  "personalityTraits": ["jovial", "skeptical", "community_minded"],
+  "greetingPtBr": "Ôpa, agente! Se quiser aparar o pezinho enquanto a gente prosa, a cadeira tá vazia!",
+  "initialTrust": 1,
+  "initialAdherence": 35,
+  "socialLinks": [
+    { "targetNpcId": "npc-seu-zeca", "relation": "neighbor_friend", "weight": 0.3 },
+    { "targetNpcId": "npc-seu-antonio", "relation": "customer", "weight": 0.25 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 720,
+      "zoneId": "int-house-ipe-10",
+      "anchor": "ipe10_living",
+      "facing": "down"
+    },
+    {
+      "startMin": 720,
+      "endMin": 900,
+      "zoneId": "travessa-do-ipe",
+      "anchor": "ipe_house10_gate",
+      "facing": "down",
+      "weatherExclude": ["heavy_rain"]
+    },
+    {
+      "startMin": 900,
+      "endMin": 1410,
+      "zoneId": "int-house-ipe-10",
+      "anchor": "ipe10_living",
+      "facing": "down"
+    }
+  ]
+}

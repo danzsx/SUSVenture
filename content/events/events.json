@@ -27,6 +27,20 @@
       "yardPointsBonus": 10
     },
     {
+      "id": "evt-tempestade-ato1",
+      "kind": "flood_alert",
+      "titlePtBr": "Tempestade de Fim de Verão & 1ª Avaliação",
+      "bannerPtBr": "⛈️ DIA 16 — TEMPESTADE & FECHAMENTO DO ATO I: Faça sua 1ª Avaliação do Probatório na UBS, no Tablet ou ao dormir!",
+      "descriptionPtBr": "Uma tempestade pesada fecha o Verão das Chuvas e alaga parte da Vila do Córrego. Enfermeira Lúcia e Sílvio aguardam você para a 1ª Avaliação do Estágio Probatório.",
+      "startDay": 16,
+      "endDay": 16,
+      "forcedWeather": "heavy_rain",
+      "socialHarmonyPenalty": 0,
+      "plazaScoreMultiplier": 1.25,
+      "yardPointsBonus": 25,
+      "resolvedByFlag": "act1_completed"
+    },
+    {
       "id": "evt-fake-news-vacina",
       "kind": "fake_news_wave",
       "titlePtBr": "Onda de Boatos no Alto da Vista",

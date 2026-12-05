@@ -474,8 +474,324 @@ describe('Caderno de Campo, Conquistas, 3 Perfis de Dificuldade & Acessibilidade
   });
 });
 
-describe('SaveManager v7 & Migrações Encadeadas (v1 -> v2 -> v3 -> v4 -> v5 -> v6 -> v7)', () => {
-  it('migra um save legado schemaVersion v1 diretamente até v7 preservando todos os dados', () => {
+describe('Diálogo Ramificado da Dona Nair — Primeira Visita e Retorno Jogável', () => {
+  it('muda falas e opções conforme o que Alex disse, permite mal-entendido + reparo e persiste memória no retorno', () => {
+    const sim = new GameSimulation(
+      createInitialGameState('nair-branch-repair', SAMPLE_NPCS, HOUSEHOLDS),
+      { npcs: SAMPLE_NPCS, households: HOUSEHOLDS, items: ITEM_CATALOG, encounters: ENCOUNTERS },
+    );
+
+    // Primeira visita: Alex se precipita mencionando a filha -> entra no momento do print com opção contextual da filha
+    const start = sim.beginSocialEncounter('npc-dona-nair');
+    expect(start?.encounter.id).toBe('enc-dona-nair');
+    expect(start?.view?.expression).toBe('happy');
+    expect(start?.view?.options.map((o) => o.id)).toContain('v1_open_daughter');
+
+    sim.playDialogueChoice('v1_open_daughter');
+    const pushbackWithDaughter = sim.getActiveDialogueView();
+    expect(pushbackWithDaughter?.nodeId).toBe('nair_v1_pushback');
+    expect(pushbackWithDaughter?.expression).toBe('worried');
+    // Como Alex mencionou a filha, aparece a pergunta contextual sobre a filha
+    expect(pushbackWithDaughter?.options.map((o) => o.id)).toEqual([
+      'v1_push_ask_daughter',
+      'v1_push_who_reads',
+      'v1_push_put_tablet_away',
+    ]);
+
+    // Alex tenta reparar guardando o tablet -> Dona Nair relaxa e fala do tablet
+    sim.playDialogueChoice('v1_push_put_tablet_away');
+    const repairView = sim.getActiveDialogueView();
+    expect(repairView?.nodeId).toBe('nair_v1_repair_tablet');
+    expect(repairView?.expression).toBe('neutral');
+    expect(repairView?.textPtBr).toContain('minha filha');
+
+    // Fecha respeitando o espaço dela -> abre caminho para retorno acolhedor
+    sim.playDialogueChoice('v1_rep_leave_door_open');
+    const endingView = sim.getActiveDialogueView();
+    expect(endingView?.isEnding).toBe(true);
+    expect(endingView?.expression).toBe('happy');
+    const fin = sim.playDialogueChoice('__finish__');
+    expect(fin?.state.finished).toBe(true);
+    expect(fin?.state.succeeded).toBe(true);
+
+    const memAfterV1 = sim.getNpcDialogueMemory('npc-dona-nair');
+    expect(memAfterV1.visitCount).toBe(1);
+    expect(memAfterV1.lastOutcome).toBe('refusal_respected');
+    expect(memAfterV1.flags).toContain('nair_v1_refusal_respected');
+
+    // Mesmo dia: conversa rápida reflete o desfecho da primeira visita
+    const sameDay = sim.interactWithNpc('npc-dona-nair');
+    expect(sameDay?.messagePtBr).toContain('próxima visita');
+    expect(sameDay?.expression).toBe('happy');
+
+    // Dia seguinte (Dia 2): NÃO pode repetir visita em curto intervalo nem antes de dar a volta na microárea!
+    sim.sleepToNextDay();
+    expect(sim.beginSocialEncounter('npc-dona-nair')).toBeNull();
+
+    // Dá a volta na microárea (visita as demais residências) e chega ao próximo ciclo mensal (Dia 17)
+    for (const h of HOUSEHOLDS) {
+      if (h.id === 'house-acacias-14') continue;
+      sim.beginSocialEncounter(h.primaryNpcId);
+      sim.playSocialMove('validate');
+      sim.playSocialMove('present_fact');
+      sim.playSocialMove('close_warmly');
+    }
+    sim.setTime(17, 9 * 60 + 30);
+
+    const returnStart = sim.beginSocialEncounter('npc-dona-nair');
+    expect(returnStart?.encounter.id).toBe('enc-dona-nair-return');
+    expect(returnStart?.view?.nodeId).toBe('nair_v2_start_from_refusal');
+    expect(returnStart?.view?.textPtBr).toContain('guardou a pressa');
+
+    // No retorno, ela finalmente confessa o chá de folha de chuchu e combina a UBS
+    sim.playDialogueChoice('v2_ref_tablet_check');
+    expect(sim.getActiveDialogueView()?.nodeId).toBe('nair_v2_tea_confession');
+    sim.playDialogueChoice('v2_tea_validate_adjust');
+    expect(sim.getActiveDialogueView()?.nodeId).toBe('nair_v2_care_plan');
+    sim.playDialogueChoice('v2_plan_confirm');
+    expect(sim.getActiveDialogueView()?.isEnding).toBe(true);
+    const finReturn = sim.playDialogueChoice('__finish__');
+    expect(finReturn?.state.succeeded).toBe(true);
+    expect(sim.getNpcDialogueMemory('npc-dona-nair').visitCount).toBe(2);
+    expect(sim.getNpcDialogueMemory('npc-dona-nair').lastOutcome).toBe('return_partnership');
+  });
+
+  it('mostra opções diferentes quando Alex começa pelo tablet (sem citar a filha) e permite reparar uma primeira visita tensa no retorno', () => {
+    const sim = new GameSimulation(
+      createInitialGameState('nair-strained-to-repair', SAMPLE_NPCS, HOUSEHOLDS),
+      { npcs: SAMPLE_NPCS, households: HOUSEHOLDS, items: ITEM_CATALOG, encounters: ENCOUNTERS },
+    );
+
+    sim.beginSocialEncounter('npc-dona-nair');
+    sim.playDialogueChoice('v1_open_protocol');
+    const pushbackProtocol = sim.getActiveDialogueView();
+    expect(pushbackProtocol?.nodeId).toBe('nair_v1_pushback');
+    expect(pushbackProtocol?.expression).toBe('grumpy');
+    // Não citou a filha, então NÃO aparece "quando falei da sua filha"
+    expect(pushbackProtocol?.options.map((o) => o.id)).toEqual([
+      'v1_push_ask_daughter_clumsy',
+      'v1_push_who_reads',
+      'v1_push_put_tablet_away',
+    ]);
+
+    // Causa mal-entendido e dobra a aposta -> saída atravessada
+    sim.playDialogueChoice('v1_push_ask_daughter_clumsy');
+    expect(sim.getActiveDialogueView()?.nodeId).toBe('nair_v1_misunderstanding');
+    expect(sim.getActiveDialogueView()?.expression).toBe('grumpy');
+    sim.playDialogueChoice('v1_mis_double_down');
+    expect(sim.getActiveDialogueView()?.isEnding).toBe(true);
+    sim.playDialogueChoice('__finish__');
+    expect(sim.getNpcDialogueMemory('npc-dona-nair').lastOutcome).toBe('strained_exit');
+
+    // Completa a volta na microárea e avança para o mês seguinte (Dia 17)
+    for (const h of HOUSEHOLDS) {
+      if (h.id === 'house-acacias-14') continue;
+      sim.beginSocialEncounter(h.primaryNpcId);
+      sim.playSocialMove('validate');
+      sim.playSocialMove('present_fact');
+      sim.playSocialMove('close_warmly');
+    }
+    sim.sleepToNextDay();
+    sim.setTime(17, 9 * 60 + 30);
+    const returnStrained = sim.beginSocialEncounter('npc-dona-nair');
+    expect(returnStrained?.view?.nodeId).toBe('nair_v2_start_from_strained');
+    expect(returnStrained?.view?.expression).toBe('grumpy');
+
+    sim.playDialogueChoice('v2_str_apologize');
+    expect(sim.getActiveDialogueView()?.nodeId).toBe('nair_v2_strained_repair');
+    sim.playDialogueChoice('v2_strrep_privacy_plan');
+    const endRes = sim.playDialogueChoice('__finish__');
+    expect(endRes?.state.succeeded).toBe(true);
+    expect(sim.getNpcDialogueMemory('npc-dona-nair').lastOutcome).toBe('return_partnership');
+  });
+});
+
+describe('Visitas Mensais (16 dias) & Volta na Microárea', () => {
+  it('bloqueia repetição antes de completar a volta na microárea e antes do intervalo mensal de 16 dias', () => {
+    const sim = new GameSimulation(createInitialGameState('monthly-round', SAMPLE_NPCS, HOUSEHOLDS), {
+      npcs: SAMPLE_NPCS,
+      households: HOUSEHOLDS,
+      items: ITEM_CATALOG,
+      encounters: ENCOUNTERS,
+      charts: CHARTS,
+      economy: ECONOMY,
+      events: WORLD_EVENTS,
+      quests: QUESTS,
+      notebook: NOTEBOOK,
+    });
+    sim.setTime(1, 9 * 60 + 30);
+
+    // Dia 1: visita Dona Nair (Casa 14) + faz quintal e prontuário no mesmo dia!
+    sim.beginSocialEncounter('npc-dona-nair');
+    sim.playDialogueChoice('v1_open_warm');
+    sim.playDialogueChoice('v1_coffee_who_reads');
+    sim.playDialogueChoice('v1_priv_clarify_and_pace');
+    sim.playDialogueChoice('v1_openup_practical_no_lecture');
+    sim.playDialogueChoice('__finish__');
+
+    // No mesmo dia (Dia 1), ainda pode finalizar o quintal e o prontuário da mesma visita
+    expect(sim.getHouseholdVisitEligibility('house-acacias-14').allowed).toBe(true);
+    expect(sim.resolveYardSpot('house-acacias-14', 'nair_pratinho', 'flip').correct).toBe(true);
+    expect(sim.getMicroareaRoundProgress().completedCount).toBe(1);
+    expect(sim.getMicroareaRoundProgress().totalCount).toBe(12);
+    expect(sim.getMicroareaRoundProgress().remainingHouseholdIds).toEqual(
+      HOUSEHOLDS.filter((h) => h.id !== 'house-acacias-14').map((h) => h.id),
+    );
+
+    // Dia 2: bloqueado no portão e na visita por ainda faltar a volta na microárea
+    sim.sleepToNextDay();
+    const eligDay2 = sim.getHouseholdVisitEligibility('house-acacias-14');
+    expect(eligDay2.allowed).toBe(false);
+    if (!eligDay2.allowed) {
+      expect(eligDay2.reason).toBe('microarea_round_incomplete');
+      expect(eligDay2.nextAvailableDay).toBe(17);
+    }
+    expect(sim.knockAtHouseholdGate('house-acacias-14').status).toBe('visit_cooldown');
+    expect(sim.beginSocialEncounter('npc-dona-nair')).toBeNull();
+
+    // Mesmo no Dia 20 (passou 1 mês), ainda bloqueia se não deu a volta nas demais casas!
+    sim.setTime(20, 9 * 60 + 30);
+    const eligDay20NoRound = sim.getHouseholdVisitEligibility('house-acacias-14');
+    expect(eligDay20NoRound.allowed).toBe(false);
+    if (!eligDay20NoRound.allowed) {
+      expect(eligDay20NoRound.reason).toBe('microarea_round_incomplete');
+    }
+
+    // Volta para o Dia 3 e conclui o giro completo da microárea (todas as 11 residências restantes)
+    sim.setTime(3, 9 * 60 + 30);
+    const scoreBeforeRound = sim.getState().daily.probationScore;
+    for (const h of HOUSEHOLDS) {
+      if (h.id === 'house-acacias-14') continue;
+      expect(sim.beginSocialEncounter(h.primaryNpcId)).not.toBeNull();
+      sim.playSocialMove('validate');
+      sim.playSocialMove('present_fact');
+      sim.playSocialMove('close_warmly');
+    }
+    expect(sim.getMicroareaRoundProgress().roundsCompleted).toBe(1);
+    expect(sim.getMicroareaRoundProgress().completedCount).toBe(0);
+    expect(sim.getState().daily.probationScore).toBeGreaterThanOrEqual(scoreBeforeRound + 120);
+
+    // Dia 10: volta foi concluída, mas ainda faltam dias para completar 1 mês (16 dias) desde o Dia 1!
+    sim.setTime(10, 9 * 60 + 30);
+    const eligDay10 = sim.getHouseholdVisitEligibility('house-acacias-14');
+    expect(eligDay10.allowed).toBe(false);
+    if (!eligDay10.allowed) {
+      expect(eligDay10.reason).toBe('cooldown_active');
+      expect(eligDay10.daysRemaining).toBe(7);
+      expect(eligDay10.nextAvailableDay).toBe(17);
+    }
+
+    // Dia 17 (Mês 2): intervalo mensal cumprido + volta concluída -> Casa 14 liberada novamente!
+    sim.setTime(17, 9 * 60 + 30);
+    expect(sim.getHouseholdVisitEligibility('house-acacias-14')).toEqual({
+      allowed: true,
+      reason: 'eligible',
+    });
+    expect(sim.knockAtHouseholdGate('house-acacias-14').status).toBe('answered');
+  });
+});
+
+describe('Portão das Residências — Bater Palmas, Confiança e Convite', () => {
+  it('impede entrada direta, recusa quando Alex pressiona, permite reparo na 2ª palma e convida após conquistar confiança sem consumir a visita interna', () => {
+    const sim = new GameSimulation(createInitialGameState('gate-test', SAMPLE_NPCS, HOUSEHOLDS), {
+      npcs: SAMPLE_NPCS,
+      households: HOUSEHOLDS,
+      items: ITEM_CATALOG,
+      encounters: ENCOUNTERS,
+      charts: CHARTS,
+      economy: ECONOMY,
+      events: WORLD_EVENTS,
+      quests: QUESTS,
+      notebook: NOTEBOOK,
+    });
+    sim.setTime(1, 9 * 60 + 30);
+
+    // Antes de bater palmas, não pode entrar
+    expect(sim.canEnterHousehold('house-acacias-14')).toBe(false);
+    const trustBefore = sim.getState().npcs['npc-dona-nair']?.trust ?? 0;
+
+    // 1ª palma: Alex é incisivo demais -> Dona Nair recusa entrada
+    const knock1 = sim.knockAtHouseholdGate('house-acacias-14');
+    expect(knock1.status).toBe('answered');
+    if (knock1.status !== 'answered') throw new Error('expected answered');
+    expect(knock1.view?.encounterKind).toBe('gate');
+    expect(knock1.view?.nodeId).toBe('nair_gate_first');
+
+    sim.playDialogueChoice('nair_gate_pushy');
+    expect(sim.getActiveDialogueView()?.nodeId).toBe('nair_gate_guarded');
+    sim.playDialogueChoice('nair_gate_insist');
+    expect(sim.getActiveDialogueView()?.nodeId).toBe('nair_gate_refused');
+    expect(sim.getActiveDialogueView()?.grantsHouseEntry).toBe(false);
+    const refusedRes = sim.playDialogueChoice('__finish__');
+    expect(refusedRes?.state.grantsHouseEntry).toBe(false);
+    expect(sim.canEnterHousehold('house-acacias-14')).toBe(false);
+    expect(sim.getState().households['house-acacias-14']?.gateRefusalsToday).toBe(1);
+
+    // 2ª palma: Dona Nair lembra da abordagem anterior, Alex pede desculpa e conquista convite!
+    const knock2 = sim.knockAtHouseholdGate('house-acacias-14');
+    expect(knock2.status).toBe('answered');
+    if (knock2.status !== 'answered') throw new Error('expected answered');
+    expect(knock2.view?.nodeId).toBe('nair_gate_retry');
+
+    sim.playDialogueChoice('nair_gate_retry_humble');
+    const inviteView = sim.getActiveDialogueView();
+    expect(inviteView?.nodeId).toBe('nair_gate_invited');
+    expect(inviteView?.grantsHouseEntry).toBe(true);
+    expect(inviteView?.options.map((o) => o.id)).toEqual(['__finish_enter__', '__finish_stay__']);
+
+    const invitedRes = sim.playDialogueChoice('__finish_enter__');
+    expect(invitedRes?.state.grantsHouseEntry).toBe(true);
+    expect(sim.canEnterHousehold('house-acacias-14')).toBe(true);
+    expect(sim.getState().households['house-acacias-14']?.everInvited).toBe(true);
+    expect(sim.getState().npcs['npc-dona-nair']?.trust).toBe(trustBefore + 1);
+
+    // Bater palmas no portão NÃO consome a visita interna da Dona Nair!
+    expect(sim.getState().npcs['npc-dona-nair']?.talkedToday).toBe(false);
+    expect(sim.getState().households['house-acacias-14']?.visitedToday).toBe(false);
+    expect(sim.findSocialEncounterForNpc('npc-dona-nair')?.id).toBe('enc-dona-nair');
+
+    // No Dia 2, precisa bater palmas de novo, mas com confiança já conquistada é recebido com carinho!
+    sim.sleepToNextDay();
+    sim.setTime(2, 9 * 60 + 30);
+    expect(sim.canEnterHousehold('house-acacias-14')).toBe(false);
+    const knockDay2 = sim.knockAtHouseholdGate('house-acacias-14');
+    expect(knockDay2.status).toBe('answered');
+    if (knockDay2.status !== 'answered') throw new Error('expected answered');
+    expect(knockDay2.view?.nodeId).toBe('nair_gate_warm_return');
+    expect(knockDay2.view?.grantsHouseEntry).toBe(true);
+  });
+
+  it('bloqueia novas tentativas no mesmo dia após 2 recusas no portão', () => {
+    const sim = new GameSimulation(createInitialGameState('gate-lockout', SAMPLE_NPCS, HOUSEHOLDS), {
+      npcs: SAMPLE_NPCS,
+      households: HOUSEHOLDS,
+      items: ITEM_CATALOG,
+      encounters: ENCOUNTERS,
+      charts: CHARTS,
+      economy: ECONOMY,
+      events: WORLD_EVENTS,
+      quests: QUESTS,
+      notebook: NOTEBOOK,
+    });
+    sim.setTime(1, 9 * 60 + 30);
+
+    sim.knockAtHouseholdGate('house-acacias-14');
+    sim.playDialogueChoice('nair_gate_pushy');
+    sim.playDialogueChoice('nair_gate_insist');
+    sim.playDialogueChoice('__finish__');
+
+    sim.knockAtHouseholdGate('house-acacias-14');
+    sim.playDialogueChoice('nair_gate_retry_push');
+    sim.playDialogueChoice('__finish__');
+
+    const thirdKnock = sim.knockAtHouseholdGate('house-acacias-14');
+    expect(thirdKnock.status).toBe('refused_today');
+    expect(sim.canEnterHousehold('house-acacias-14')).toBe(false);
+  });
+});
+
+describe('SaveManager v10 & Migrações Encadeadas (v1 -> ... -> v10)', () => {
+  it('migra um save legado schemaVersion v1 diretamente até v10 preservando todos os dados', () => {
     const legacyV1 = {
       schemaVersion: 1,
       savedAtDay: 4,
@@ -505,7 +821,7 @@ describe('SaveManager v7 & Migrações Encadeadas (v1 -> v2 -> v3 -> v4 -> v5 ->
     };
 
     const migrated = deserializeSave(JSON.stringify(legacyV1));
-    expect(migrated.schemaVersion).toBe(7);
+    expect(migrated.schemaVersion).toBe(10);
     expect(migrated.state.clock.day).toBe(4);
     expect(migrated.state.player.money).toBe(450);
     expect(migrated.state.economy.collegeStanding).toBe(65);
@@ -514,16 +830,53 @@ describe('SaveManager v7 & Migrações Encadeadas (v1 -> v2 -> v3 -> v4 -> v5 ->
     expect(migrated.state.campaign.currentAct).toBe(1);
     expect(migrated.state.campaign.dengueRiskLevel).toBe(20);
     expect(migrated.state.campaign.hortaStage).toBe(0);
+    expect(migrated.state.campaign.microareaRoundsCompleted).toBe(0);
     expect(migrated.state.campaign.endingAchieved).toBe('none');
     expect(migrated.state.settings.difficulty).toBe('padrao');
     expect(migrated.state.notebook.unlockedEntryIds).toContain('nb-causo-concurso');
+    expect(migrated.state.dialogueMemory).toEqual({});
     expect(migrated.state.npcs['npc-lucia']?.trust).toBe(3);
   });
 
-  it('salva, serializa e recarrega estado v7 completo sem perda', () => {
+  it('migra um save v8 preservando residências e inicializando convites e ciclo mensal em v10', () => {
+    const baseState = createInitialGameState('save-v8-migrate', SAMPLE_NPCS, HOUSEHOLDS);
+    const v8Households: Record<string, Record<string, unknown>> = {};
+    for (const [id, h] of Object.entries(baseState.households)) {
+      v8Households[id] = {
+        visitedToday: id === 'house-acacias-14',
+        yardInspectedToday: h.yardInspectedToday,
+        yardClearedPerfectly: h.yardClearedPerfectly,
+        chartAuditedToday: h.chartAuditedToday,
+        syncedToday: h.syncedToday,
+        pendingSync: h.pendingSync,
+        resolvedSlotIds: h.resolvedSlotIds,
+      };
+    }
+    const v8Envelope = {
+      schemaVersion: 8,
+      savedAtDay: 3,
+      savedAtMinute: 600,
+      state: {
+        ...baseState,
+        clock: { ...baseState.clock, day: 3 },
+        households: v8Households,
+      },
+    };
+    const migrated = deserializeSave(JSON.stringify(v8Envelope));
+    expect(migrated.schemaVersion).toBe(10);
+    expect(migrated.state.households['house-acacias-14']?.invitedToday).toBe(true);
+    expect(migrated.state.households['house-acacias-14']?.everInvited).toBe(true);
+    expect(migrated.state.households['house-acacias-14']?.lastVisitDay).toBe(3);
+    expect(migrated.state.households['house-acacias-14']?.visitedInCurrentRound).toBe(true);
+    expect(migrated.state.households['house-acacias-18']?.invitedToday).toBe(false);
+    expect(migrated.state.households['house-acacias-18']?.lastVisitDay).toBe(0);
+    expect(migrated.state.households['house-acacias-18']?.gateRefusalsToday).toBe(0);
+  });
+
+  it('salva, serializa e recarrega estado v10 completo (incluindo convites, ciclo mensal e memória de diálogo) sem perda', () => {
     const storage = new MemoryStorageAdapter();
     const manager = new SaveManager(storage);
-    const sim = new GameSimulation(createInitialGameState('save-v7', SAMPLE_NPCS, HOUSEHOLDS), {
+    const sim = new GameSimulation(createInitialGameState('save-v10', SAMPLE_NPCS, HOUSEHOLDS), {
       npcs: SAMPLE_NPCS,
       households: HOUSEHOLDS,
       items: ITEM_CATALOG,
@@ -540,14 +893,25 @@ describe('SaveManager v7 & Migrações Encadeadas (v1 -> v2 -> v3 -> v4 -> v5 ->
     sim.updateAccessibility({ cleanFont: true });
     sim.advanceHortaMutirao();
     sim.purchaseEquipment('bone-uv');
+    sim.grantHouseEntry('house-acacias-14');
+    sim.beginSocialEncounter('npc-dona-nair');
+    sim.playDialogueChoice('v1_open_daughter');
+    sim.playDialogueChoice('v1_push_put_tablet_away');
+    sim.playDialogueChoice('v1_rep_leave_door_open');
+    sim.playDialogueChoice('__finish__');
     manager.save(sim.getState());
     const loaded = manager.load();
-    expect(loaded?.schemaVersion).toBe(7);
+    expect(loaded?.schemaVersion).toBe(10);
     expect(loaded?.state.settings.difficulty).toBe('plantao_pesado');
     expect(loaded?.state.settings.accessibility.cleanFont).toBe(true);
     expect(loaded?.state.campaign.currentAct).toBe(3);
     expect(loaded?.state.campaign.hortaStage).toBe(1);
     expect(loaded?.state.economy.ownedEquipment).toContain('bone-uv');
+    expect(loaded?.state.households['house-acacias-14']?.invitedToday).toBe(true);
+    expect(loaded?.state.households['house-acacias-14']?.everInvited).toBe(true);
+    expect(loaded?.state.households['house-acacias-14']?.lastVisitDay).toBe(40);
+    expect(loaded?.state.households['house-acacias-14']?.visitedInCurrentRound).toBe(true);
+    expect(loaded?.state.dialogueMemory['npc-dona-nair']?.lastOutcome).toBe('refusal_respected');
     expect(deserializeSave(serializeSave(sim.getState())).state).toEqual(sim.getState());
   });
 });

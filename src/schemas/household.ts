@@ -19,9 +19,11 @@ export const HouseholdSchema = z.object({
   yardMapId: z.string().min(1),
   primaryNpcId: z.string().min(1),
   residentIds: z.array(z.string().min(1)).min(1),
+  urgent: z.boolean().optional(),
   priorityLabelPtBr: z.string().min(1),
   clinicalFlags: z.array(z.string().min(1)),
   hasGuardDog: z.boolean().default(false),
+  visitIntervalDays: z.number().int().min(1).max(64).default(16),
   yardBreedingSlots: z.array(YardBreedingSlotSchema).min(1),
 });
 

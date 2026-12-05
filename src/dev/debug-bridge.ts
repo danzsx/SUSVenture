@@ -1,5 +1,6 @@
-import type { GameSimulation } from '@core/simulation';
+import type { DayEndSummary, GameSimulation } from '@core/simulation';
 import type { SaveManager } from '@core/state/save-manager';
+import type { GuardDogState } from '@core/world/guard-dog';
 import type { ActiveInteractable, MapScene } from '@game/scenes/MapScene';
 import type { WeatherType } from '@schemas/npc';
 import type { FacingDirection, GameState, PlayerState } from '@schemas/save';
@@ -21,7 +22,9 @@ export interface SusventureDebugBridge {
     >,
   ): void;
   teleport(zoneId: string, tileX: number, tileY: number, facing?: FacingDirection): void;
+  grantHouseEntry(householdId: string): void;
   listInteractables(): ActiveInteractable[];
+  getDogStatus(): GuardDogState | null;
   triggerNearestInteraction(): boolean;
   openBackpack(): void;
   openTablet(): void;
@@ -30,6 +33,9 @@ export interface SusventureDebugBridge {
   openStudyShop(): void;
   openPlazaRhythm(): void;
   openArcadeHub(): void;
+  openPrologue(): void;
+  openAct1Climax(): void;
+  openAct1Closing(): void;
   openEndingEvaluation(): void;
   openNotebook(): void;
   openSettings(): void;
@@ -37,6 +43,7 @@ export interface SusventureDebugBridge {
   closeDialogue(): void;
   saveGame(): void;
   loadGame(): boolean;
+  sleepToNextDay(): DayEndSummary;
   toggleInspector(force?: boolean): boolean;
 }
 
@@ -60,6 +67,8 @@ export function installDebugBridge(
     getStateSnapshot: () => sim.getState(),
     setSeed: (seed) => sim.setSeed(seed),
     setTime: (day, minuteOfDay) => {
+      overlays.dismissNarrativeIfOpen();
+      sim.markPrologueSeenSilently();
       sim.setTime(day, minuteOfDay);
       getMapScene()?.refreshNpcsInZone();
       hud.updateState(sim.getState());
@@ -75,11 +84,18 @@ export function installDebugBridge(
       hud.updateState(sim.getState());
     },
     teleport: (zoneId, tileX, tileY, facing = 'down') => {
+      overlays.dismissNarrativeIfOpen();
+      sim.markPrologueSeenSilently();
       sim.travelToZone(zoneId, tileX, tileY, facing);
       getMapScene()?.loadZone(zoneId, tileX, tileY, facing);
       hud.updateState(sim.getState());
     },
+    grantHouseEntry: (householdId) => {
+      sim.grantHouseEntry(householdId);
+      hud.updateState(sim.getState());
+    },
     listInteractables: () => getMapScene()?.getInteractables() ?? [],
+    getDogStatus: () => getMapScene()?.getDogStatus() ?? null,
     triggerNearestInteraction: () => getMapScene()?.triggerNearestInteraction() ?? false,
     openBackpack: () => overlays.openBackpack(),
     openTablet: () => overlays.openTablet(),
@@ -88,6 +104,12 @@ export function installDebugBridge(
     openStudyShop: () => phase4Modals.openStudyShop(),
     openPlazaRhythm: () => phase4Modals.openPlazaRhythm(),
     openArcadeHub: () => phase4Modals.openArcadeHub(),
+    openPrologue: () => overlays.openPrologue(),
+    openAct1Climax: () => overlays.openAct1Climax(),
+    openAct1Closing: () => {
+      const report = sim.evaluateAct1Closing(false);
+      overlays.openAct1Closing(report, true);
+    },
     openEndingEvaluation: () => {
       const report = sim.evaluateFinalProbationEnding();
       overlays.openEndingReport(report);
@@ -107,14 +129,15 @@ export function installDebugBridge(
       const loaded = saveManager.load();
       if (!loaded) return false;
       sim.loadState(loaded.state);
-      getMapScene()?.loadZone(
-        loaded.state.player.zoneId,
-        loaded.state.player.tileX,
-        loaded.state.player.tileY,
-        loaded.state.player.facing,
-      );
+      getMapScene()?.restorePlayerZone();
       hud.updateState(sim.getState());
       return true;
+    },
+    sleepToNextDay: () => {
+      const summary = sim.sleepToNextDay();
+      getMapScene()?.refreshNpcsInZone();
+      hud.updateState(sim.getState());
+      return summary;
     },
     toggleInspector: (force) => getMapScene()?.toggleInspector(force) ?? false,
   };

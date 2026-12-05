@@ -1,0 +1,48 @@
+{
+  "id": "npc-dona-ivete",
+  "name": "Dona Ivete",
+  "role": "resident",
+  "title": "Ex-Merendeira Escolar — Rua São Bento, 05",
+  "householdId": "house-saobento-05",
+  "appearance": {
+    "body": "elder_f",
+    "skinTone": "negra_01",
+    "hair": "bun_gray",
+    "outfit": "bakery_apron",
+    "accessory": "none",
+    "spriteKey": "char-npc-dona-ivete",
+    "portraitKey": "portrait-npc-dona-ivete"
+  },
+  "personalityTraits": ["generous", "energetic", "family_first"],
+  "greetingPtBr": "Você tá com cara de quem não almoçou direito! Pega uma colherada dessa geleia de jabuticaba sem açúcar — quase sem açúcar.",
+  "initialTrust": 1,
+  "initialAdherence": 48,
+  "socialLinks": [
+    { "targetNpcId": "npc-dona-nair", "relation": "neighbor_friend", "weight": 0.3 },
+    { "targetNpcId": "npc-dona-sonia", "relation": "neighbor_friend", "weight": 0.3 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 810,
+      "zoneId": "int-house-saobento-05",
+      "anchor": "sb05_living",
+      "facing": "down"
+    },
+    {
+      "startMin": 810,
+      "endMin": 960,
+      "zoneId": "rua-sao-bento",
+      "anchor": "sb_house05_gate",
+      "facing": "down",
+      "weatherExclude": ["heavy_rain"]
+    },
+    {
+      "startMin": 960,
+      "endMin": 1410,
+      "zoneId": "int-house-saobento-05",
+      "anchor": "sb05_living",
+      "facing": "down"
+    }
+  ]
+}

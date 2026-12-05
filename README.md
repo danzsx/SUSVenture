@@ -95,6 +95,8 @@ Serra Clara é dividida em **6 núcleos vivos**, modelados via Tiled (`.tmj`) co
 
 ## 🎮 Como Jogar & Controles
 
+Na tela inicial, escolha **História** para começar ou continuar o expediente, ou **Arcade** para abrir o Plantão Turbo. Durante a exploração, **Esc** abre a pausa com a faculdade, o caderno, o som e as configurações. No Tablet, use **Tab** e **Shift + Tab** para percorrer abas, moradores e ações, **Enter** para confirmar e **Esc** para voltar ao mapa.
+
 | Ação | Teclado & Mouse | Gamepad |
 | :--- | :--- | :--- |
 | **Mover Alex** | `W`, `A`, `S`, `D` ou Setas | Direcional Analógico / D-Pad |

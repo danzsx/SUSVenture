@@ -52,6 +52,14 @@ export class BootScene extends Phaser.Scene {
         repeat: -1,
       });
     }
+    if (!this.anims.exists('pet-brutus-run')) {
+      this.anims.create({
+        key: 'pet-brutus-run',
+        frames: this.anims.generateFrameNumbers('pet-brutus', { start: 0, end: 1 }),
+        frameRate: 12,
+        repeat: -1,
+      });
+    }
     this.scene.start('MapScene');
   }
 

@@ -79,14 +79,22 @@ function simulateFull64DayYear(seed: string, profile: 'diligent' | 'minimalist')
     sim.refillSuppliesAtUbs();
 
     if (profile === 'diligent') {
-      sim.resolveYardSpot('house-acacias-14', 'nair_pratinho', 'flip');
-      sim.resolveYardSpot('house-acacias-14', 'nair_balde', 'flip');
-      sim.resolveYardSpot('house-acacias-14', 'nair_calha', 'larvicide');
-      sim.submitChartAudit('house-acacias-14', {
-        flaggedFieldIds: ['nair_meds', 'nair_bp_check'],
-        referralChecked: true,
-      });
-      sim.syncTabletAtUbs();
+      // Giro mensal realista pela microárea: 1 das 12 residências por dia útil (Dias 1–12 de cada ciclo de 16 dias!)
+      const dayInMonth = ((day - 1) % 16) + 1;
+      const targetHouse = HOUSEHOLDS[dayInMonth - 1];
+      if (targetHouse) {
+        for (const slot of targetHouse.yardBreedingSlots) {
+          sim.resolveYardSpot(targetHouse.id, slot.slotId, slot.correctAction);
+        }
+        const chart = CHARTS.find((c) => c.householdId === targetHouse.id);
+        if (chart) {
+          sim.submitChartAudit(targetHouse.id, {
+            flaggedFieldIds: chart.fields.filter((f) => f.hasDiscrepancy).map((f) => f.fieldId),
+            referralChecked: chart.referralNeeded,
+          });
+        }
+        sim.syncTabletAtUbs();
+      }
 
       if (day === 18) {
         sim.travelToZone('alto-da-vista', 16, 9, 'up');

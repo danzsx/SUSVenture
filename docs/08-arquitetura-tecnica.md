@@ -165,6 +165,7 @@ Suporta tanto falas narrativas quanto rodadas de *Sintonia do Papo*:
 - Campos por nó: `id`, `speakerNpcId`, `emotion` (mapeia para expressão do retrato), `text` (pt-BR), `socialCue` (`neutral | vent | rambling | fake_news | resistance | clinical_hint`), `conditions[]` (flags, vínculo mínimo, clima, item na mochila), `choices[]` (cada escolha declara `requiredSocialMove`, `effects[]`, `nextNodeId`).
 
 ### 5.4 Contrato de Mapa Tiled (`.tmj`)
+- Na UBS, a propriedade opcional `restoreFallbackSpawn` indica a entrada usada quando uma reforma do mapa deixa a posição salva dentro de uma colisão. Nas áreas livres, a carga preserva a posição dos pés de Alex.
 - Camadas obrigatórias verificadas no boot/linter: `ground_base`, `ground_detail`, `collisions`, `props_low`, `entities_y_sort`, `overhead`, `objects`.
 - Objetos tipados em `objects`:
   - `spawn`: `{ spawnId }`
@@ -186,3 +187,7 @@ Suporta tanto falas narrativas quanto rodadas de *Sintonia do Papo*:
   - **Texture Atlases** agrupados (UI, Personagens Base, Jardim Esperança, Comércio/UBS) para minimizar *draw calls* no WebGL (`<= 30 draw calls` em cena típica).
   - **Object Pooling** para gotas de chuva, folhas de ipê, mosquitos e números flutuantes de feedback.
   - Carregamento sob demanda de mapas distantes ao trocar de núcleo regional, mantendo apenas a zona atual e buffers compartilhados em cache.
+
+### Prioridade no Tablet de campo
+
+O campo opcional `urgent` dos domicílios em `content/households/households.json` sinaliza uma pendência urgente na lista até a visita ser registrada. O texto de `priorityLabelPtBr` descreve o motivo da visita.

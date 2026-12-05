@@ -19,6 +19,7 @@ export function createInitialCampaignState(): CampaignProgressState {
     visitedZones: ['kitnet-alex'],
     totalVisitsCompleted: 0,
     totalYardsCleared: 0,
+    microareaRoundsCompleted: 0,
     completedQuestIds: [],
     activeEventIds: [],
   };
@@ -41,7 +42,7 @@ export function computeNextDayDengueRisk(
   yesterdayWeather: WeatherType,
   yardsClearedYesterday: number,
 ): number {
-  const rainBoost = yesterdayWeather === 'heavy_rain' ? 18 : yesterdayWeather === 'light_rain' ? 10 : 4;
+  const rainBoost = yesterdayWeather === 'heavy_rain' ? 10 : yesterdayWeather === 'light_rain' ? 6 : 2;
   const mitigation = yardsClearedYesterday * 14;
   return Math.max(0, Math.min(100, currentRisk + rainBoost - mitigation));
 }

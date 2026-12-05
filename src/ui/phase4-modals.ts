@@ -375,7 +375,7 @@ export class Phase4ModalManager {
         <div class="modal-card wide scrollable-modal" data-testid="arcade-modal">
           <header class="modal-header">
             <div>
-              <h3>Modo Arcade — Plantão Turbo (4 Submodos)</h3>
+              <h3>Plantão Turbo</h3>
               <span class="badge">Melhor Score: ${records.bestScore} • Melhor Rank: ${records.bestRank} • Runs: ${records.runsCompleted} • Arenas: ${records.unlockedArenas.length}/4</span>
             </div>
             <button type="button" class="pixel-btn" data-testid="phase4-close">Voltar à Campanha [Esc]</button>
@@ -384,7 +384,7 @@ export class Phase4ModalManager {
           <p class="modal-hint">Sessões táticas de alta intensidade com modificadores, combos x3.0, draft roguelite, ondas de mutirão e cosméticos cruzados!</p>
 
           <div class="route-grid">
-            <button type="button" class="route-card selected" data-start-arcade="lightning" data-testid="arcade-start-lightning">
+            <button type="button" class="route-card" data-start-arcade="lightning" data-testid="arcade-start-lightning">
               <strong>⚡ Expediente Relâmpago</strong>
               <span>1 turno veloz com demandas dinâmicas, gestão de tempo/hidratação e medalhas.</span>
             </button>

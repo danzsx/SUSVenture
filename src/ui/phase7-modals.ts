@@ -149,7 +149,7 @@ export class Phase7ModalManager {
           <button
             type="button"
             class="route-card ${active ? 'selected' : ''}"
-            data-set-diff="${prof}"
+            aria-pressed="${active}" data-set-diff="${prof}"
             data-testid="diff-${prof}"
           >
             <strong>${active ? '✓ ' : ''}${info.labelPtBr}</strong>
@@ -167,7 +167,7 @@ export class Phase7ModalManager {
       <div class="modal-card wide scrollable-modal" data-testid="settings-modal">
         <header class="modal-header">
           <div>
-            <h3>Opções — Dificuldade, Acessibilidade & Áudio (v1.0)</h3>
+            <h3>Configurações</h3>
             <span class="badge">Ajustável a qualquer momento sem perder progresso</span>
           </div>
           <button type="button" class="pixel-btn" data-testid="phase7-close">Fechar [Esc]</button>

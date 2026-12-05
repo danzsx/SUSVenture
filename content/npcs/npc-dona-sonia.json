@@ -1,0 +1,33 @@
+{
+  "id": "npc-dona-sonia",
+  "name": "Dona Sônia",
+  "role": "resident",
+  "title": "Moradora — Rua São Bento, 17",
+  "householdId": "house-saobento-17",
+  "appearance": {
+    "body": "elder_f",
+    "skinTone": "clara_01",
+    "hair": "bun_gray",
+    "outfit": "syndic_blazer",
+    "accessory": "glasses",
+    "spriteKey": "char-npc-dona-sonia",
+    "portraitKey": "portrait-npc-dona-sonia"
+  },
+  "personalityTraits": ["devoted", "exhausted", "proud"],
+  "greetingPtBr": "Pode entrar, Alex... só não repara se o Hélio perguntar duas vezes o seu nome. Ele tá num dia mais quietinho.",
+  "initialTrust": 1,
+  "initialAdherence": 52,
+  "socialLinks": [
+    { "targetNpcId": "npc-dona-ivete", "relation": "neighbor_friend", "weight": 0.3 },
+    { "targetNpcId": "npc-tereza", "relation": "neighbor_friend", "weight": 0.3 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "int-house-saobento-17",
+      "anchor": "sb17_living",
+      "facing": "down"
+    }
+  ]
+}

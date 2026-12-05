@@ -1,6 +1,8 @@
 import kitnetMapRaw from '@content/maps/kitnet-alex.tmj';
 import ubsMapRaw from '@content/maps/ubs-jardim-esperanca.tmj';
 import acaciasMapRaw from '@content/maps/rua-das-acacias.tmj';
+import travessaIpeMapRaw from '@content/maps/travessa-do-ipe.tmj';
+import ruaSaoBentoMapRaw from '@content/maps/rua-sao-bento.tmj';
 import pracaMapRaw from '@content/maps/praca-das-mangueiras.tmj';
 import padariaMapRaw from '@content/maps/padaria-seu-zeca.tmj';
 import altoDaVistaRaw from '@content/maps/alto-da-vista.tmj';
@@ -11,10 +13,26 @@ import int14Raw from '@content/maps/int-house-acacias-14.tmj';
 import int18Raw from '@content/maps/int-house-acacias-18.tmj';
 import int20Raw from '@content/maps/int-house-acacias-20.tmj';
 import int22Raw from '@content/maps/int-house-acacias-22.tmj';
+import intIpe06Raw from '@content/maps/int-house-ipe-06.tmj';
+import intIpe10Raw from '@content/maps/int-house-ipe-10.tmj';
+import intIpe15Raw from '@content/maps/int-house-ipe-15.tmj';
+import intIpe19Raw from '@content/maps/int-house-ipe-19.tmj';
+import intSb05Raw from '@content/maps/int-house-saobento-05.tmj';
+import intSb11Raw from '@content/maps/int-house-saobento-11.tmj';
+import intSb17Raw from '@content/maps/int-house-saobento-17.tmj';
+import intSb23Raw from '@content/maps/int-house-saobento-23.tmj';
 import yard14Raw from '@content/maps/yard-acacias-14.tmj';
 import yard18Raw from '@content/maps/yard-acacias-18.tmj';
 import yard20Raw from '@content/maps/yard-acacias-20.tmj';
 import yard22Raw from '@content/maps/yard-acacias-22.tmj';
+import yardIpe06Raw from '@content/maps/yard-ipe-06.tmj';
+import yardIpe10Raw from '@content/maps/yard-ipe-10.tmj';
+import yardIpe15Raw from '@content/maps/yard-ipe-15.tmj';
+import yardIpe19Raw from '@content/maps/yard-ipe-19.tmj';
+import yardSb05Raw from '@content/maps/yard-saobento-05.tmj';
+import yardSb11Raw from '@content/maps/yard-saobento-11.tmj';
+import yardSb17Raw from '@content/maps/yard-saobento-17.tmj';
+import yardSb23Raw from '@content/maps/yard-saobento-23.tmj';
 
 import luciaRaw from '@content/npcs/npc-lucia.json';
 import terezaRaw from '@content/npcs/npc-tereza.json';
@@ -34,6 +52,14 @@ import drRafaelRaw from '@content/npcs/npc-dr-rafael.json';
 import seuRaimundoRaw from '@content/npcs/npc-seu-raimundo.json';
 import lucasRaw from '@content/npcs/npc-lucas.json';
 import donaCleusaRaw from '@content/npcs/npc-dona-cleusa.json';
+import donaMarliRaw from '@content/npcs/npc-dona-marli.json';
+import seuBeneditoRaw from '@content/npcs/npc-seu-benedito.json';
+import tatianeRaw from '@content/npcs/npc-tatiane.json';
+import seuOswaldoRaw from '@content/npcs/npc-seu-oswaldo.json';
+import donaIveteRaw from '@content/npcs/npc-dona-ivete.json';
+import rogerioRaw from '@content/npcs/npc-rogerio.json';
+import donaSoniaRaw from '@content/npcs/npc-dona-sonia.json';
+import renataRaw from '@content/npcs/npc-renata.json';
 
 import itemsRaw from '@content/items/items.json';
 import householdsRaw from '@content/households/households.json';
@@ -46,7 +72,9 @@ import questsRaw from '@content/quests/acts-1-2.json';
 import quests34Raw from '@content/quests/acts-3-4.json';
 import notebookRaw from '@content/notebook/caderno.json';
 import paletteRaw from '@content/palette.json';
+import ambientLifeRaw from '@content/npcs/ambient-life.json';
 
+import { AmbientLifeCatalogSchema, type AmbientLifeCatalog } from '@schemas/ambient-life';
 import { ArcadeConfigSchema, type ArcadeConfig } from '@schemas/arcade';
 import { ChartCatalogSchema, type ClinicalChartCase } from '@schemas/chart';
 import { DialogueCatalogSchema, type SocialEncounterData } from '@schemas/dialogue';
@@ -77,6 +105,7 @@ export interface ContentRegistry {
   events: WorldEventData[];
   quests: QuestDefinition[];
   notebook: NotebookCatalog;
+  ambientLife: AmbientLifeCatalog;
 }
 
 let cachedRegistry: ContentRegistry | null = null;
@@ -89,6 +118,8 @@ export function getContentRegistry(): ContentRegistry {
     'kitnet-alex': TiledMapSchema.parse(kitnetMapRaw),
     'ubs-jardim-esperanca': TiledMapSchema.parse(ubsMapRaw),
     'rua-das-acacias': TiledMapSchema.parse(acaciasMapRaw),
+    'travessa-do-ipe': TiledMapSchema.parse(travessaIpeMapRaw),
+    'rua-sao-bento': TiledMapSchema.parse(ruaSaoBentoMapRaw),
     'praca-das-mangueiras': TiledMapSchema.parse(pracaMapRaw),
     'padaria-seu-zeca': TiledMapSchema.parse(padariaMapRaw),
     'alto-da-vista': TiledMapSchema.parse(altoDaVistaRaw),
@@ -99,10 +130,26 @@ export function getContentRegistry(): ContentRegistry {
     'int-house-acacias-18': TiledMapSchema.parse(int18Raw),
     'int-house-acacias-20': TiledMapSchema.parse(int20Raw),
     'int-house-acacias-22': TiledMapSchema.parse(int22Raw),
+    'int-house-ipe-06': TiledMapSchema.parse(intIpe06Raw),
+    'int-house-ipe-10': TiledMapSchema.parse(intIpe10Raw),
+    'int-house-ipe-15': TiledMapSchema.parse(intIpe15Raw),
+    'int-house-ipe-19': TiledMapSchema.parse(intIpe19Raw),
+    'int-house-saobento-05': TiledMapSchema.parse(intSb05Raw),
+    'int-house-saobento-11': TiledMapSchema.parse(intSb11Raw),
+    'int-house-saobento-17': TiledMapSchema.parse(intSb17Raw),
+    'int-house-saobento-23': TiledMapSchema.parse(intSb23Raw),
     'yard-acacias-14': TiledMapSchema.parse(yard14Raw),
     'yard-acacias-18': TiledMapSchema.parse(yard18Raw),
     'yard-acacias-20': TiledMapSchema.parse(yard20Raw),
     'yard-acacias-22': TiledMapSchema.parse(yard22Raw),
+    'yard-ipe-06': TiledMapSchema.parse(yardIpe06Raw),
+    'yard-ipe-10': TiledMapSchema.parse(yardIpe10Raw),
+    'yard-ipe-15': TiledMapSchema.parse(yardIpe15Raw),
+    'yard-ipe-19': TiledMapSchema.parse(yardIpe19Raw),
+    'yard-saobento-05': TiledMapSchema.parse(yardSb05Raw),
+    'yard-saobento-11': TiledMapSchema.parse(yardSb11Raw),
+    'yard-saobento-17': TiledMapSchema.parse(yardSb17Raw),
+    'yard-saobento-23': TiledMapSchema.parse(yardSb23Raw),
   };
 
   const npcs = [
@@ -124,6 +171,14 @@ export function getContentRegistry(): ContentRegistry {
     NpcSchema.parse(seuRaimundoRaw),
     NpcSchema.parse(lucasRaw),
     NpcSchema.parse(donaCleusaRaw),
+    NpcSchema.parse(donaMarliRaw),
+    NpcSchema.parse(seuBeneditoRaw),
+    NpcSchema.parse(tatianeRaw),
+    NpcSchema.parse(seuOswaldoRaw),
+    NpcSchema.parse(donaIveteRaw),
+    NpcSchema.parse(rogerioRaw),
+    NpcSchema.parse(donaSoniaRaw),
+    NpcSchema.parse(renataRaw),
   ];
   const npcsById: Record<string, NpcData> = {};
   for (const npc of npcs) npcsById[npc.id] = npc;
@@ -146,6 +201,7 @@ export function getContentRegistry(): ContentRegistry {
   const questsCatalog12 = QuestCatalogSchema.parse(questsRaw);
   const questsCatalog34 = QuestCatalogSchema.parse(quests34Raw);
   const notebook = NotebookCatalogSchema.parse(notebookRaw);
+  const ambientLife = AmbientLifeCatalogSchema.parse(ambientLifeRaw);
 
   cachedRegistry = {
     palette,
@@ -164,6 +220,7 @@ export function getContentRegistry(): ContentRegistry {
     events: eventsCatalog.events,
     quests: [...questsCatalog12.quests, ...questsCatalog34.quests],
     notebook,
+    ambientLife,
   };
   return cachedRegistry;
 }

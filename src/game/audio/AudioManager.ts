@@ -62,7 +62,7 @@ export class AudioManager {
   }
 
   public playSfx(
-    kind: 'click' | 'stamp' | 'success' | 'error' | 'door' | 'bark' | 'water',
+    kind: 'click' | 'stamp' | 'success' | 'error' | 'door' | 'bark' | 'water' | 'clap',
   ): void {
     if (this.muted || this.sfxVolume <= 0.01) return;
     const ctx = this.ensureContext();
@@ -91,7 +91,39 @@ export class AudioManager {
     } else if (kind === 'water') {
       this.tone(ctx, 600, 'sine', 0.06, 0.05 * v, now);
       this.tone(ctx, 780, 'sine', 0.07, 0.04 * v, now + 0.05);
+    } else if (kind === 'clap') {
+      this.clapBurst(ctx, 0.09 * v, now);
+      this.clapBurst(ctx, 0.095 * v, now + 0.13);
+      this.clapBurst(ctx, 0.085 * v, now + 0.26);
     }
+  }
+
+  private clapBurst(ctx: AudioContext, gainLevel: number, startTime: number): void {
+    const duration = 0.065;
+    const sampleCount = Math.max(1, Math.floor(ctx.sampleRate * duration));
+    const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < sampleCount; i += 1) {
+      const env = Math.pow(1 - i / sampleCount, 2.6);
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1150, startTime);
+    filter.Q.setValueAtTime(1.4, startTime);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(gainLevel, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    source.start(startTime);
+    source.stop(startTime + duration + 0.01);
   }
 
   private playMusicBeat(): void {

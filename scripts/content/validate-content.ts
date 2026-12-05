@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { PaletteSchema, extractPaletteColors } from '../../src/schemas/palette';
+import { AmbientLifeCatalogSchema } from '../../src/schemas/ambient-life';
 import { NpcSchema, type NpcData } from '../../src/schemas/npc';
 import { ItemCatalogSchema } from '../../src/schemas/item';
 import { HouseholdCatalogSchema } from '../../src/schemas/household';
@@ -174,7 +175,7 @@ export function validateAllContent(): ValidationReport {
   const npcs: NpcData[] = [];
   const npcIds = new Set<string>();
   if (existsSync(npcsDir)) {
-    for (const file of readdirSync(npcsDir).filter((f) => f.endsWith('.json'))) {
+    for (const file of readdirSync(npcsDir).filter((f) => f.startsWith('npc-') && f.endsWith('.json'))) {
       const parsed = NpcSchema.safeParse(JSON.parse(readFileSync(join(npcsDir, file), 'utf-8')));
       if (!parsed.success) {
         errors.push(`NPC ${file} inválido: ${parsed.error.message}`);
@@ -183,6 +184,49 @@ export function validateAllContent(): ValidationReport {
       npcsValidated += 1;
       npcs.push(parsed.data);
       npcIds.add(parsed.data.id);
+    }
+  }
+
+  // 5b. Vida Ambiental dos NPCs (barks, tópicos interativos e conversas em dupla)
+  const ambientLifePath = join(npcsDir, 'ambient-life.json');
+  if (existsSync(ambientLifePath)) {
+    const parsedAmbient = AmbientLifeCatalogSchema.safeParse(
+      JSON.parse(readFileSync(ambientLifePath, 'utf-8')),
+    );
+    if (!parsedAmbient.success) {
+      errors.push(`ambient-life.json inválido: ${parsedAmbient.error.message}`);
+    } else {
+      const ambient = parsedAmbient.data;
+      for (const npcId of Object.keys(ambient.profiles)) {
+        if (!npcIds.has(npcId)) errors.push(`ambient-life.json: profile para NPC inexistente '${npcId}'`);
+      }
+      for (const npcId of Object.keys(ambient.barksByNpcId)) {
+        if (!npcIds.has(npcId)) errors.push(`ambient-life.json: barks para NPC inexistente '${npcId}'`);
+      }
+      for (const npcId of Object.keys(ambient.topicsByNpcId)) {
+        if (!npcIds.has(npcId)) errors.push(`ambient-life.json: topics para NPC inexistente '${npcId}'`);
+      }
+      for (const npc of npcs) {
+        if (!ambient.barksByNpcId[npc.id]?.length) {
+          errors.push(`ambient-life.json: NPC '${npc.id}' sem falas espontâneas (barks)`);
+        }
+        if (!ambient.topicsByNpcId[npc.id]?.length) {
+          errors.push(`ambient-life.json: NPC '${npc.id}' sem tópicos de conversa`);
+        }
+      }
+      for (const pair of ambient.ambientPairs) {
+        if (!mapsById.has(pair.zoneId)) {
+          errors.push(`ambient-life.json: par '${pair.id}' referencia zona inexistente '${pair.zoneId}'`);
+        }
+        if (!npcIds.has(pair.npcA) || !npcIds.has(pair.npcB)) {
+          errors.push(`ambient-life.json: par '${pair.id}' referencia NPC inexistente`);
+        }
+        for (const turn of pair.turns) {
+          if (turn.npcId !== pair.npcA && turn.npcId !== pair.npcB) {
+            errors.push(`ambient-life.json: turno do par '${pair.id}' usa NPC fora da dupla ('${turn.npcId}')`);
+          }
+        }
+      }
     }
   }
 
@@ -247,6 +291,7 @@ export function validateAllContent(): ValidationReport {
       errors.push(`dialogues.json inválido: ${parsed.error.message}`);
     } else {
       encountersValidated = parsed.data.encounters.length;
+      const gateHouseholdsCovered = new Set<string>();
       for (const enc of parsed.data.encounters) {
         if (!npcIds.has(enc.npcId)) {
           errors.push(`Encontro ${enc.id}: npcId inexistente '${enc.npcId}'`);
@@ -254,10 +299,62 @@ export function validateAllContent(): ValidationReport {
         if (enc.householdId && !householdIds.has(enc.householdId)) {
           errors.push(`Encontro ${enc.id}: householdId inexistente '${enc.householdId}'`);
         }
+        if (enc.encounterKind === 'gate') {
+          if (enc.householdId) gateHouseholdsCovered.add(enc.householdId);
+          const hasInviteEnding = (enc.nodes ?? []).some((n) => n.isEnding && n.grantsHouseEntry === true);
+          if (!hasInviteEnding) {
+            errors.push(`Encontro de portão ${enc.id}: precisa de ao menos um nó final com grantsHouseEntry: true`);
+          }
+        }
         for (const beat of enc.beats) {
           if (beat.requiresItemId && !itemIds.has(beat.requiresItemId)) {
             errors.push(`Encontro ${enc.id} (${beat.id}): requiresItemId inexistente '${beat.requiresItemId}'`);
           }
+        }
+        if (enc.nodes && enc.nodes.length > 0) {
+          const nodeIds = new Set(enc.nodes.map((n) => n.id));
+          if (!enc.startNodeId || !nodeIds.has(enc.startNodeId)) {
+            errors.push(`Encontro ${enc.id}: startNodeId inexistente '${enc.startNodeId ?? ''}'`);
+          }
+          for (const route of enc.startRoutes ?? []) {
+            if (!nodeIds.has(route.nextNodeId)) {
+              errors.push(`Encontro ${enc.id}: startRoute aponta para nó inexistente '${route.nextNodeId}'`);
+            }
+          }
+          for (const node of enc.nodes) {
+            if (!node.isEnding && node.choices.length === 0) {
+              errors.push(`Encontro ${enc.id} (${node.id}): nó não terminal sem opções de fala`);
+            }
+            for (const choice of node.choices) {
+              if (choice.nextNodeId && !nodeIds.has(choice.nextNodeId)) {
+                errors.push(
+                  `Encontro ${enc.id} (${node.id}/${choice.id}): nextNodeId inexistente '${choice.nextNodeId}'`,
+                );
+              }
+              for (const r of choice.nextRoutes ?? []) {
+                if (!nodeIds.has(r.nextNodeId)) {
+                  errors.push(
+                    `Encontro ${enc.id} (${node.id}/${choice.id}): nextRoute aponta para nó inexistente '${r.nextNodeId}'`,
+                  );
+                }
+              }
+              if (choice.consumesItemId && !itemIds.has(choice.consumesItemId)) {
+                errors.push(
+                  `Encontro ${enc.id} (${node.id}/${choice.id}): consumesItemId inexistente '${choice.consumesItemId}'`,
+                );
+              }
+              if (choice.when?.requireItemId && !itemIds.has(choice.when.requireItemId)) {
+                errors.push(
+                  `Encontro ${enc.id} (${node.id}/${choice.id}): requireItemId inexistente '${choice.when.requireItemId}'`,
+                );
+              }
+            }
+          }
+        }
+      }
+      for (const hId of householdIds) {
+        if (!gateHouseholdsCovered.has(hId)) {
+          errors.push(`Residência ${hId}: sem encontro de portão (encounterKind: 'gate') em dialogues.json`);
         }
       }
     }

@@ -12,6 +12,8 @@ test.describe('Fase 2 — Expediente Completo Determinístico (SV-012)', () => {
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
     await page.goto('/');
+
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     // 1. Acorda na Kitnet do Alex (07:15)
@@ -34,19 +36,22 @@ test.describe('Fase 2 — Expediente Completo Determinístico (SV-012)', () => {
     await page.getByTestId('modal-close').click();
     await expect(page.getByTestId('backpack-modal')).toBeHidden();
 
-    // 3. Vai para Casa 14 (Dona Nair) e completa Sintonia do Papo (3 beats)
+    // 3. Vai para Casa 14 (Dona Nair) e completa a primeira visita na nova interface inferior
     await page.evaluate(() => {
       window.__SUSVENTURE_DEBUG__!.teleport('int-house-acacias-14', 7.5, 7.6, 'up');
     });
     await page.waitForTimeout(150);
     await page.keyboard.press('KeyE');
     await expect(page.getByTestId('social-modal')).toBeVisible();
+    await expect(page.getByTestId('social-speaker')).toHaveText('Dona Nair');
 
-    await page.getByTestId('move-validate').click();
-    await page.getByTestId('move-present_fact').click();
-    await page.getByTestId('move-close_warmly').click();
-    await expect(page.getByTestId('social-result')).toContainText('Dona Nair');
+    await page.getByTestId('dialogue-choice-v1_open_warm').click();
+    await page.getByTestId('dialogue-choice-v1_coffee_who_reads').click();
+    await page.getByTestId('dialogue-choice-v1_priv_clarify_and_pace').click();
+    await page.getByTestId('dialogue-choice-v1_openup_show_leaflet').click();
+    await expect(page.getByTestId('social-result')).toContainText('quintal');
     await page.getByTestId('social-finish-btn').click();
+    await expect(page.getByTestId('social-modal')).toBeHidden();
 
     // 4. Entra no Quintal da Casa 14 e completa Caça ao Foco (3/3 perfeito!)
     await page.evaluate(() => {
@@ -107,6 +112,8 @@ test.describe('Fase 2 — Expediente Completo Determinístico (SV-012)', () => {
     await expect(page.getByTestId('day-summary-modal')).toBeHidden();
 
     await page.reload();
+
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     const day2 = await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.getStateSnapshot());

@@ -34,6 +34,11 @@ export function createInitialGameState(
   const households: GameState['households'] = {};
   for (const h of householdCatalog) {
     households[h.id] = {
+      invitedToday: false,
+      everInvited: false,
+      gateRefusalsToday: 0,
+      lastVisitDay: 0,
+      visitedInCurrentRound: false,
       visitedToday: false,
       yardInspectedToday: false,
       yardClearedPerfectly: false,
@@ -105,6 +110,7 @@ export function createInitialGameState(
       unlockedEntryIds: ['nb-causo-concurso'],
       unlockedAchievementIds: [],
     },
+    dialogueMemory: {},
     flags: {
       probation_started: true,
     },

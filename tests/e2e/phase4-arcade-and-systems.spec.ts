@@ -12,9 +12,12 @@ test.describe('Fase 4 — Sistemas Centrais & Modo Arcade Plantão Turbo (SV-019
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
     await page.goto('/');
+
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     // 1. Faculdade & Loja: estuda Olho Clínico e compra Mochila Ergonômica 5x3!
+    await page.getByTestId('hud-menu').click();
     await page.getByTestId('hud-life-btn').click();
     await expect(page.getByTestId('study-shop-modal')).toBeVisible();
     await page.getByTestId('study-clinicalEye').click();
@@ -42,6 +45,7 @@ test.describe('Fase 4 — Sistemas Centrais & Modo Arcade Plantão Turbo (SV-019
     expect(afterPlaza.gossipLog.length).toBeGreaterThanOrEqual(1);
 
     // 3. Modo Arcade — Plantão Turbo (Expediente Relâmpago completo + gravação de recorde!)
+    await page.getByTestId('hud-menu').click();
     await page.getByTestId('hud-arcade-btn').click();
     await expect(page.getByTestId('arcade-modal')).toBeVisible();
     await page.getByTestId('arcade-start-lightning').click();
@@ -59,6 +63,7 @@ test.describe('Fase 4 — Sistemas Centrais & Modo Arcade Plantão Turbo (SV-019
     await page.getByTestId('phase4-close').click();
     await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.saveGame());
     await page.reload();
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     const reloaded = await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.getStateSnapshot());

@@ -1,0 +1,38 @@
+{
+  "width": 40,
+  "height": 20,
+  "northRooms": [
+    {"left":1,"right":7,"door":4,"label":"CLÍNICA","tone":"blue","windows":[[30,43]]},
+    {"left":9,"right":14,"door":10,"label":"ENFERMAGEM","tone":"green","windows":[[164,44]]},
+    {"left":16,"right":22,"door":17,"label":"ACS","tone":"wood","windows":[[264,23]]},
+    {"left":24,"right":29,"door":26,"label":"COPA","tone":"clay","windows":[[451,20]]},
+    {"left":31,"right":38,"door":34,"label":"EQUIPE","tone":"green","windows":[[505,45],[572,32]]}
+  ],
+  "southRooms": [
+    {"left":1,"right":6,"door":5,"label":"RECEPÇÃO","tone":"wood"},
+    {"left":7,"right":13,"door":12,"label":"ESPERA","tone":"clay"},
+    {"left":17,"right":22,"door":21,"label":"FARMÁCIA","tone":"green"},
+    {"left":24,"right":30,"door":27,"label":"VACINA","tone":"blue"},
+    {"left":32,"right":38,"door":33,"label":"WC","tone":"blue"}
+  ],
+  "furniture": [
+    ["sink",95,79,1],["couch",41,112,2],["journal",87,127,1],
+    ["sink",211,79,1],["couch",154,95,2],["fern",232,126,1],
+    ["lockers",351,79,1],["field-desk",335,127,1],
+    ["pantry",404,79,1],["lockers",439,79,1],["chair",461,119,1],
+    ["meeting",556,110,2],["fern",606,78,1],
+    ["reception",67,255,1],["fern",31,206,1],
+    ["waiting",132,236,1],["waiting",132,271,1],["filter",184,224,1],
+    ["shelves",300,218,1],["sink",349,250,1],
+    ["fridge",410,223,1],["sink",457,223,1],["chair",467,273,1],
+    ["dispensary",302,269,1],["cold-cart",430,271,1],
+    ["screen",32,79,1],["chair",200,112,1],["scale",232,79,1],
+    ["files",275,79,1],
+    ["toilet",525,235,1],["toilet",605,235,1],["sink",600,286,1]
+  ],
+  "anchors": {
+    "ubs_doctor_corner":[4.8,5.3],"ubs_reception_desk":[3.6,13.5],
+    "ubs_manager_corner":[36.7,7.0],"ubs_vaccine_room":[25.2,14.5],
+    "ubs_acs_table":[22.0,5.9]
+  }
+}

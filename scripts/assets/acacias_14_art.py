@@ -159,7 +159,7 @@ def build_art(extra_frames=None):
     atlas_dir = PUBLIC / "atlases"
     atlas_dir.mkdir(parents=True, exist_ok=True)
     # As caixas do atlas guardam o tamanho real; o empacotamento usa células de 16px.
-    atlas_width = 384
+    atlas_width = 512
     frames = {}
     x = y = row_height = 0
     decor = {name for placements in PLACEMENTS.values() for name, _, _ in placements}

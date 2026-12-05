@@ -1,4 +1,4 @@
-import type { GameState, SaveEnvelopeV7 } from '@schemas/save';
+import type { GameState, SaveEnvelopeV10 } from '@schemas/save';
 import { CURRENT_SCHEMA_VERSION, migrateAndValidateSave } from './migrations';
 
 export interface StorageAdapter {
@@ -26,7 +26,7 @@ export class MemoryStorageAdapter implements StorageAdapter {
 export const DEFAULT_SAVE_KEY = 'susventure_save_slot_1';
 
 export function serializeSave(state: GameState): string {
-  const envelope: SaveEnvelopeV7 = {
+  const envelope: SaveEnvelopeV10 = {
     schemaVersion: CURRENT_SCHEMA_VERSION,
     savedAtDay: state.clock.day,
     savedAtMinute: Math.floor(state.clock.minuteOfDay),
@@ -35,7 +35,7 @@ export function serializeSave(state: GameState): string {
   return JSON.stringify(envelope, null, 2);
 }
 
-export function deserializeSave(rawJson: string): SaveEnvelopeV7 {
+export function deserializeSave(rawJson: string): SaveEnvelopeV10 {
   const parsed: unknown = JSON.parse(rawJson);
   return migrateAndValidateSave(parsed);
 }
@@ -49,13 +49,13 @@ export class SaveManager {
     this.key = key;
   }
 
-  public save(state: GameState): SaveEnvelopeV7 {
+  public save(state: GameState): SaveEnvelopeV10 {
     const json = serializeSave(state);
     this.storage.setItem(this.key, json);
     return deserializeSave(json);
   }
 
-  public load(): SaveEnvelopeV7 | null {
+  public load(): SaveEnvelopeV10 | null {
     const raw = this.storage.getItem(this.key);
     if (!raw) return null;
     return deserializeSave(raw);

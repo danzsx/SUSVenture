@@ -12,6 +12,8 @@ test.describe('Fase 3 — Vertical Slice E2E (Rota + Detetive e-SUS + Praça + P
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
     await page.goto('/');
+
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     // 1. UBS completa: planeja Rota no Mural (Casa 14 -> Casa 18)
@@ -83,8 +85,9 @@ test.describe('Fase 3 — Vertical Slice E2E (Rota + Detetive e-SUS + Praça + P
     expect(moneyAfter).toBe(moneyBefore - 12);
 
     // 6. Toggle de áudio no HUD
+    await page.getByTestId('hud-menu').click();
     await page.getByTestId('hud-audio-toggle').click();
-    await expect(page.getByTestId('hud-audio-toggle')).toHaveText('Som: OFF');
+    await expect(page.getByTestId('hud-audio-toggle')).toHaveText('Som desligado');
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);

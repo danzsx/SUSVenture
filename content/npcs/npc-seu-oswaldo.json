@@ -1,0 +1,33 @@
+{
+  "id": "npc-seu-oswaldo",
+  "name": "Seu Oswaldo",
+  "role": "resident",
+  "title": "Ferroviário Aposentado — Travessa do Ipê, 19",
+  "householdId": "house-ipe-19",
+  "appearance": {
+    "body": "elder_m",
+    "skinTone": "parda_02",
+    "hair": "bald_gray",
+    "outfit": "horta_overalls",
+    "accessory": "glasses",
+    "spriteKey": "char-npc-seu-oswaldo",
+    "portraitKey": "portrait-npc-seu-oswaldo"
+  },
+  "personalityTraits": ["reserved", "nostalgic", "observant"],
+  "greetingPtBr": "Se chegou no horário, já ganha meio ponto comigo. Na ferrovia ninguém atrasava cinco minutos.",
+  "initialTrust": 1,
+  "initialAdherence": 32,
+  "socialLinks": [
+    { "targetNpcId": "npc-seu-antonio", "relation": "neighbor_friend", "weight": 0.3 },
+    { "targetNpcId": "npc-seu-geraldo", "relation": "neighbor_friend", "weight": 0.3 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 1410,
+      "zoneId": "int-house-ipe-19",
+      "anchor": "ipe19_living",
+      "facing": "down"
+    }
+  ]
+}

@@ -73,15 +73,35 @@ function run32DayCampaign(profile: 'diligent' | 'minimalist') {
     sim.refillSuppliesAtUbs();
 
     if (profile === 'diligent') {
-      // Visita e limpa quintal da Casa 14 periodicamente
-      sim.resolveYardSpot('house-acacias-14', 'nair_pratinho', 'flip');
-      sim.resolveYardSpot('house-acacias-14', 'nair_balde', 'flip');
-      sim.resolveYardSpot('house-acacias-14', 'nair_calha', 'larvicide');
-      sim.submitChartAudit('house-acacias-14', {
-        flaggedFieldIds: ['nair_meds', 'nair_bp_check'],
-        referralChecked: true,
-      });
-      sim.syncTabletAtUbs();
+      // Dá a volta mensal na microárea: 1 casa diferente por janela dentro de cada ciclo de 16 dias
+      const dayInMonth = ((day - 1) % 16) + 1;
+      if (dayInMonth === 1) {
+        sim.resolveYardSpot('house-acacias-14', 'nair_pratinho', 'flip');
+        sim.resolveYardSpot('house-acacias-14', 'nair_balde', 'flip');
+        sim.resolveYardSpot('house-acacias-14', 'nair_calha', 'larvicide');
+        sim.submitChartAudit('house-acacias-14', {
+          flaggedFieldIds: ['nair_meds', 'nair_bp_check'],
+          referralChecked: true,
+        });
+        sim.syncTabletAtUbs();
+      } else if (dayInMonth === 4) {
+        sim.resolveYardSpot('house-acacias-18', 'antonio_garrafas', 'flip');
+        sim.resolveYardSpot('house-acacias-18', 'antonio_regador', 'safe_ignore');
+        sim.submitChartAudit('house-acacias-18', {
+          flaggedFieldIds: ['antonio_phone', 'antonio_social'],
+          referralChecked: false,
+        });
+        sim.syncTabletAtUbs();
+      } else if (dayInMonth === 8) {
+        sim.resolveYardSpot('house-acacias-20', 'camila_brinquedo', 'flip');
+        sim.resolveYardSpot('house-acacias-20', 'camila_caixa', 'larvicide');
+        sim.syncTabletAtUbs();
+      } else if (dayInMonth === 12) {
+        sim.resolveYardSpot('house-acacias-22', 'valdir_pneus', 'larvicide');
+        sim.resolveYardSpot('house-acacias-22', 'valdir_sucata', 'flag_mutirao');
+        sim.resolveYardSpot('house-acacias-22', 'valdir_pote_brutus', 'safe_ignore');
+        sim.syncTabletAtUbs();
+      }
 
       // No Ato II (Dia 18), sobe o Alto da Vista e resolve a onda de boatos com Jéssica
       if (day === 18) {

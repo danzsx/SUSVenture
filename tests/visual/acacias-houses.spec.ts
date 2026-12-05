@@ -3,9 +3,24 @@ import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 
 const houses = [
-  { number: 18, gate: 39, spots: [[5, 6, 'flip'], [12, 6, 'safe_ignore']] },
-  { number: 20, gate: 49, spots: [[6, 6, 'flip'], [13, 5, 'larvicide']] },
-  { number: 22, gate: 58, spots: [[4, 5, 'larvicide'], [10, 5, 'flag_mutirao'], [13, 8, 'safe_ignore']] },
+  {
+    number: 18,
+    gate: 39,
+    gateChoices: ['antonio_gate_warm', 'antonio_gate_patient'],
+    spots: [[5, 6, 'flip'], [12, 6, 'safe_ignore']],
+  },
+  {
+    number: 20,
+    gate: 49,
+    gateChoices: ['camila_gate_empathy', 'camila_gate_respect_time'],
+    spots: [[6, 6, 'flip'], [13, 5, 'larvicide']],
+  },
+  {
+    number: 22,
+    gate: 58,
+    gateChoices: ['valdir_gate_respect_workshop', 'valdir_gate_promise_respect'],
+    spots: [[4, 5, 'larvicide'], [10, 5, 'flag_mutirao'], [13, 8, 'safe_ignore']],
+  },
 ] as const;
 
 for (const house of houses) {
@@ -19,6 +34,8 @@ for (const house of houses) {
     });
 
     await page.goto('/');
+
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => window.__SUSVENTURE_DEBUG__?.isReady());
     await page.evaluate(() => {
       const debug = window.__SUSVENTURE_DEBUG__!;
@@ -41,7 +58,13 @@ for (const house of houses) {
     await page.waitForTimeout(800);
     await capture('fachada');
     await teleport(street, house.gate, 9.4);
-    await enter(new RegExp('Casa ' + house.number), interior);
+    await expect(page.getByTestId('interact-prompt')).toContainText('Bater palmas');
+    await page.keyboard.press('KeyE');
+    for (const choiceId of house.gateChoices) {
+      await page.getByTestId('dialogue-choice-' + choiceId).click();
+    }
+    await page.getByTestId('social-finish-btn').click();
+    await expect.poll(() => page.evaluate(() => window.__SUSVENTURE_DEBUG__!.getStateSnapshot().player.zoneId)).toBe(interior);
     await teleport(interior, 9, 8);
     await page.keyboard.down('ArrowRight');
     await expect.poll(() => page.evaluate(() => window.__SUSVENTURE_DEBUG__!.getStateSnapshot().player.tileX)).toBeGreaterThan(10);

@@ -13,6 +13,7 @@ test.describe('Fase 7 — Versão 1.0 (Caderno de Campo, Conquistas, Acessibilid
 
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto('/');
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     // 1. Visita UBS + Casa 14 -> desbloqueia entradas do Caderno e conquista Primeiro Expediente
@@ -22,6 +23,7 @@ test.describe('Fase 7 — Versão 1.0 (Caderno de Campo, Conquistas, Acessibilid
       dbg.teleport('int-house-acacias-14', 8, 10, 'up');
     });
 
+    await page.getByTestId('hud-menu').click();
     await page.getByTestId('hud-notebook-btn').click();
     await expect(page.getByTestId('notebook-modal')).toBeVisible();
     await expect(page.getByTestId('notebook-entry-nb-receita-bolo-fuba')).toContainText('Bolo de Fubá');
@@ -30,6 +32,7 @@ test.describe('Fase 7 — Versão 1.0 (Caderno de Campo, Conquistas, Acessibilid
     await expect(page.getByTestId('notebook-modal')).not.toBeVisible();
 
     // 2. Abre Opções -> testa os 3 perfis de dificuldade e toggles de acessibilidade
+    await page.getByTestId('hud-menu').click();
     await page.getByTestId('hud-settings-btn').click();
     await expect(page.getByTestId('settings-modal')).toBeVisible();
 
@@ -50,6 +53,7 @@ test.describe('Fase 7 — Versão 1.0 (Caderno de Campo, Conquistas, Acessibilid
     // 3. Salva (Save v7), recarrega e valida persistência das configurações + Caderno
     await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.saveGame());
     await page.reload();
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     const reloaded = await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.getStateSnapshot());

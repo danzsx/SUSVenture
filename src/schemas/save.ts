@@ -65,6 +65,11 @@ export const BackpackStateSchema = z.object({
 });
 
 export const HouseholdRuntimeStateSchema = z.object({
+  invitedToday: z.boolean().default(false),
+  everInvited: z.boolean().default(false),
+  gateRefusalsToday: z.number().int().min(0).default(0),
+  lastVisitDay: z.number().int().min(0).default(0),
+  visitedInCurrentRound: z.boolean().default(false),
   visitedToday: z.boolean(),
   yardInspectedToday: z.boolean(),
   yardClearedPerfectly: z.boolean(),
@@ -131,6 +136,7 @@ export const CampaignProgressStateSchema = z.object({
   visitedZones: z.array(z.string()),
   totalVisitsCompleted: z.number().int().min(0),
   totalYardsCleared: z.number().int().min(0),
+  microareaRoundsCompleted: z.number().int().min(0).default(0),
   completedQuestIds: z.array(z.string()),
   activeEventIds: z.array(z.string()),
 });
@@ -138,6 +144,13 @@ export const CampaignProgressStateSchema = z.object({
 export const NotebookRuntimeStateSchema = z.object({
   unlockedEntryIds: z.array(z.string()).default(['nb-causo-concurso']),
   unlockedAchievementIds: z.array(z.string()).default([]),
+});
+
+export const NpcDialogueMemorySchema = z.object({
+  visitCount: z.number().int().min(0).default(0),
+  lastVisitDay: z.number().int().min(0).default(0),
+  lastOutcome: z.string().nullable().default(null),
+  flags: z.array(z.string()).default([]),
 });
 
 export const GameStateSchema = z.object({
@@ -157,11 +170,12 @@ export const GameStateSchema = z.object({
   arcadeRecords: ArcadeRecordsStateSchema,
   settings: PlayerSettingsSchema,
   notebook: NotebookRuntimeStateSchema,
+  dialogueMemory: z.record(z.string(), NpcDialogueMemorySchema).default({}),
   flags: z.record(z.string(), z.boolean()),
 });
 
-export const SaveEnvelopeV7Schema = z.object({
-  schemaVersion: z.literal(7),
+export const SaveEnvelopeV10Schema = z.object({
+  schemaVersion: z.literal(10),
   savedAtDay: z.number().int().min(1),
   savedAtMinute: z.number().min(0).max(1440),
   state: GameStateSchema,
@@ -183,4 +197,8 @@ export type CampaignEndingId = z.infer<typeof CampaignEndingIdSchema>;
 export type CampaignProgressState = z.infer<typeof CampaignProgressStateSchema>;
 export type ArcadeRecordsState = z.infer<typeof ArcadeRecordsStateSchema>;
 export type NotebookRuntimeState = z.infer<typeof NotebookRuntimeStateSchema>;
-export type SaveEnvelopeV7 = z.infer<typeof SaveEnvelopeV7Schema>;
+export type NpcDialogueMemory = z.infer<typeof NpcDialogueMemorySchema>;
+export type SaveEnvelopeV10 = z.infer<typeof SaveEnvelopeV10Schema>;
+export type SaveEnvelopeV9 = SaveEnvelopeV10;
+export type SaveEnvelopeV8 = SaveEnvelopeV10;
+export type SaveEnvelopeV7 = SaveEnvelopeV10;

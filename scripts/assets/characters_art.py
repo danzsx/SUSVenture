@@ -71,6 +71,14 @@ CHARACTER_SPECS: list[CharacterSpec] = [
     CharacterSpec("char-npc-seu-raimundo", "portrait-npc-seu-raimundo", "parda_02", "bald_sides", (WOD1, ASP2, ASP4), "horta_overall", "cap_straw_mustache", WOD2, (GRN7, IPE5, PLS8)),
     CharacterSpec("char-npc-lucas", "portrait-npc-lucas", "negra_02", "afro_puff", (OUT0, OUT1, OUT3), "student_teal", "none", WOD1, (BLU7, HLT7, PLS8)),
     CharacterSpec("char-npc-dona-cleusa", "portrait-npc-dona-cleusa", "parda_01", "bun_silver", (WOD2, ASP4, PLS8), "syndic_blazer", "glasses_earrings", WOD2, (TER6, PLS7, PLS8)),
+    CharacterSpec("char-npc-dona-marli", "portrait-npc-dona-marli", "parda_01", "bun_silver", (ASP2, ASP4, PLS9), "floral_dress_warm", "glasses_earrings", WOD2, (IPE5, TER7, PLS8)),
+    CharacterSpec("char-npc-seu-benedito", "portrait-npc-seu-benedito", "negra_01", "bald_sides", (ASP1, ASP3, ASP5), "ochre_shirt", "mustache", WOD1, (HLT6, PLS7, PLS8)),
+    CharacterSpec("char-npc-tatiane", "portrait-npc-tatiane", "clara_01", "ponytail", (WOD1, WOD3, WOD6), "apron_coral", "earrings", GRN2, (BLU7, SALM1, PLS8)),
+    CharacterSpec("char-npc-seu-oswaldo", "portrait-npc-seu-oswaldo", "parda_02", "bald_sides", (ASP2, ASP4, PLS8), "cardigan_elder", "glasses_mustache", WOD2, (GRN7, IPE5, PLS8)),
+    CharacterSpec("char-npc-dona-ivete", "portrait-npc-dona-ivete", "negra_01", "bun_silver", (OUT1, ASP3, ASP5), "bakery_apron", "earrings", WOD1, (TER6, IPE5, PLS8)),
+    CharacterSpec("char-npc-rogerio", "portrait-npc-rogerio", "parda_01", "fade_short", (OUT0, WOD1, WOD3), "student_jacket", "cap_blue_beard", WOD2, (TER6, ASP5, PLS8)),
+    CharacterSpec("char-npc-dona-sonia", "portrait-npc-dona-sonia", "clara_01", "wavy_bob", (ASP3, ASP5, PLS9), "floral_dress", "glasses", BLU2, (IPE4, BLU8, PLS8)),
+    CharacterSpec("char-npc-renata", "portrait-npc-renata", "parda_02", "afro_puff", (OUT0, WOD1, TER2), "purple_trend", "earrings", WOD2, (PURP2, BOUG3, PLS8)),
 ]
 
 

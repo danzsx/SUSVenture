@@ -11,6 +11,7 @@ test('Casa 14 — visita da rua à área de serviço e volta', async ({ page }) 
   });
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
+  await page.getByTestId('menu-story').click();
   await page.waitForFunction(() => window.__SUSVENTURE_DEBUG__?.isReady());
   await page.evaluate(() => {
     const dbg = window.__SUSVENTURE_DEBUG__!;
@@ -29,7 +30,14 @@ test('Casa 14 — visita da rua à área de serviço e volta', async ({ page }) 
   // Aguarda a câmera alcançar o jogador após a aproximação pela lateral.
   await page.waitForTimeout(750);
   await page.screenshot({ path: join(output, 'fachada.png') });
-  await visit('rua-das-acacias', 29, 10.4, 'int-house-acacias-14');
+  await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.teleport('rua-das-acacias', 29, 10.4, 'up'));
+  await expect(page.getByTestId('interact-prompt')).toContainText('Bater palmas');
+  await page.keyboard.press('KeyE');
+  await page.getByTestId('dialogue-choice-nair_gate_polite_intro').click();
+  await page.getByTestId('dialogue-choice-nair_gate_respect_home').click();
+  await page.getByTestId('social-finish-btn').click();
+  await expect.poll(() => page.evaluate(() =>
+    window.__SUSVENTURE_DEBUG__!.getStateSnapshot().player.zoneId)).toBe('int-house-acacias-14');
   await page.keyboard.down('ArrowLeft');
   await page.waitForTimeout(290);
   await page.keyboard.up('ArrowLeft');

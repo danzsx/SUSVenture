@@ -23,6 +23,9 @@ from palette import OUT1, ROOT  # noqa: E402
 from tileset_art import build_tileset  # noqa: E402
 from acacias_14_art import build_art as build_residence_art
 from acacias_houses import build_houses_art
+from acacias_passages import build_passage_art
+from clinic_art import build_clinic_art
+from jardim_houses import build_jardim_houses_art
 from characters_art import (  # noqa: E402
     CHARACTER_SPECS,
     build_brutus_dog,
@@ -58,7 +61,12 @@ def main() -> None:
     # 1. Tileset (256x256, 16x16 tiles)
     tileset = build_tileset()
     tileset.save(OUT_TILESETS / "serra-clara-tiles.png")
-    build_residence_art(build_houses_art())
+    build_residence_art(
+        build_houses_art()
+        | build_jardim_houses_art()
+        | build_clinic_art()
+        | build_passage_art()
+    )
     build_contact_sheet([("serra-clara-tiles", tileset)], scale=2).save(OUT_CONTACTS / "tileset-sheet.png")
 
     # 2. Personagens (Alex + 18 NPCs) + Retratos nativos 64x64 (4 emoções)

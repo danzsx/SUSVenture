@@ -1,9 +1,16 @@
+import { streetPrint } from './field-icons';
+import { tabletFrame, visitScreen, type TabletPage } from './field-tablet';
+import type {
+  Act1ClimaxChoice,
+  Act1ClimaxOutcome,
+  Act1EvaluationReport,
+  PrologueStance,
+} from '@core/campaign/act1-narrative';
 import type { CampaignEndingReport } from '@core/campaign/ending-system';
 import { getItemDimensions } from '@core/player/backpack';
-import { getCurrentBeat } from '@core/minigames/social-harmony';
 import type { DayEndSummary, GameSimulation } from '@core/simulation';
 import { getWeatherModifiers } from '@core/time/weather';
-import type { SocialMove } from '@schemas/dialogue';
+import type { DialogueExpression } from '@schemas/dialogue';
 import type { BreedingAction, HouseholdData, YardBreedingSlot } from '@schemas/household';
 import type { ContentRegistry } from '@game/content-registry';
 
@@ -12,7 +19,12 @@ export interface OverlayCallbacks {
   onToast: (messagePtBr: string) => void;
   onStateUpdated: () => void;
   onAfterDayAdvance: () => void;
-  onPlaySfx: (kind: 'click' | 'stamp' | 'success' | 'error' | 'door' | 'bark' | 'water') => void;
+  onPlaySfx: (kind: 'click' | 'stamp' | 'success' | 'error' | 'door' | 'bark' | 'water' | 'clap') => void;
+  nearbyHouseholdAction: (house: HouseholdData) => string | null;
+  onHouseholdInteract: () => void;
+  onDialogueFocusChange?: (npcId: string | null) => void;
+  onGateVisitorChange?: (visitor: { npcId: string; worldX: number; worldY: number } | null) => void;
+  onEnterInvitedHouse?: (targetMap: string, targetSpawn: string) => void;
 }
 
 export class OverlayManager {
@@ -28,18 +40,32 @@ export class OverlayManager {
     | 'social'
     | 'yard'
     | 'chart'
-    | 'route'
     | 'day-summary'
+    | 'prologue'
+    | 'act1-climax'
+    | 'act1-closing'
     | 'ending' = 'none';
+  private prologueStep = 0;
+  private prologuePickedStance: PrologueStance = 'humored';
+  private climaxOutcome: Act1ClimaxOutcome | null = null;
   private selectedInstanceId: string | null = null;
   private activeYardTarget: { household: HouseholdData; slot: YardBreedingSlot } | null = null;
   private activeChartHouseholdId: string | null = null;
   private chartFlaggedIds = new Set<string>();
   private chartReferralChecked = false;
+  private tabletPage: TabletPage = 'visits';
+  private selectedHouseholdId = '';
   private routeDraftStops: string[] = [];
   private timingValue = 50;
   private timingDir = 1;
   private timingTimer: number | null = null;
+  private activeSocialNpcId: string | null = null;
+  private pendingGatePortal: { targetMap: string; targetSpawn: string; householdId: string } | null = null;
+  private lastSocialExpression: DialogueExpression = 'neutral';
+  private focusedChoiceIndex = 0;
+  private socialInputUnlockAt = 0;
+  private lastPointerX = -1;
+  private lastPointerY = -1;
 
   private backdropEl!: HTMLElement;
   private contentEl!: HTMLElement;
@@ -68,10 +94,25 @@ export class OverlayManager {
 
     window.addEventListener('keydown', (e) => {
       if (this.activeModal === 'none') return;
-      if (e.key === 'Escape' && this.activeModal !== 'day-summary') {
+      if (
+        e.key === 'Escape' &&
+        this.activeModal !== 'day-summary' &&
+        this.activeModal !== 'act1-climax' &&
+        this.activeModal !== 'act1-closing'
+      ) {
+        e.preventDefault();
+        if (this.activeModal === 'prologue') {
+          this.sim.completePrologue(this.prologuePickedStance);
+        }
         this.close();
-      } else if ((e.key === 'r' || e.key === 'R') && this.activeModal === 'backpack') {
+        return;
+      }
+      if ((e.key === 'r' || e.key === 'R') && this.activeModal === 'backpack') {
         this.rotateSelectedBackpackItem();
+        return;
+      }
+      if (this.activeModal === 'social') {
+        this.handleSocialKeydown(e);
       }
     });
   }
@@ -80,18 +121,37 @@ export class OverlayManager {
     return this.activeModal !== 'none';
   }
 
+  public dismissNarrativeIfOpen(): void {
+    if (
+      this.activeModal === 'prologue' ||
+      this.activeModal === 'act1-climax' ||
+      this.activeModal === 'act1-closing'
+    ) {
+      this.close();
+    }
+  }
+
   public close(): void {
     if (this.timingTimer !== null) {
       window.clearInterval(this.timingTimer);
       this.timingTimer = null;
     }
-    if (this.activeModal === 'social') {
+    const wasSocial = this.activeModal === 'social';
+    if (wasSocial) {
       this.sim.cancelSocialEncounter();
     }
     this.activeModal = 'none';
+    this.activeSocialNpcId = null;
+    this.pendingGatePortal = null;
     this.activeYardTarget = null;
-    this.backdropEl.classList.remove('open');
+    this.backdropEl.classList.remove('open', 'dialogue-mode');
+    this.contentEl.classList.remove('dialogue-shell');
     this.contentEl.innerHTML = '';
+    if (wasSocial) {
+      document.body.classList.remove('social-dialogue-active');
+      this.cb.onDialogueFocusChange?.(null);
+      this.cb.onGateVisitorChange?.(null);
+    }
     this.cb.onPauseChange(false);
     this.cb.onStateUpdated();
   }
@@ -293,48 +353,68 @@ export class OverlayManager {
       return;
     }
     this.activeModal = 'tablet';
+    this.tabletPage = 'visits';
+    this.routeDraftStops = [...this.sim.getState().routePlan.stops];
     this.backdropEl.classList.add('open');
     this.cb.onPauseChange(true);
     this.renderTablet();
+    this.contentEl.querySelector<HTMLElement>('[data-page="visits"]')?.focus();
   }
 
   private renderTablet(): void {
+    const selected = this.registry.households.find(h => h.id === this.selectedHouseholdId) ?? this.registry.households[0];
+    const body = this.tabletPage === 'route' ? this.routeScreen()
+      : this.tabletPage === 'missions' ? this.missionScreen()
+      : selected ? visitScreen(this.sim, this.registry, selected, this.cb.nearbyHouseholdAction(selected)) : '<p>Nenhum domicílio cadastrado.</p>';
+    this.contentEl.innerHTML = tabletFrame(this.sim, this.tabletPage, body);
+    this.contentEl.querySelector('[data-testid="modal-close"]')?.addEventListener('click', () => this.close());
+    const changePage = (page: TabletPage) => {
+      this.tabletPage = page;
+      this.renderTablet();
+      this.contentEl.querySelector<HTMLElement>(`[data-page="${page}"]`)?.focus();
+    };
+    this.contentEl.querySelectorAll<HTMLButtonElement>('[data-page]').forEach(btn => {
+      btn.onclick = () => changePage(btn.dataset.page as TabletPage);
+    });
+    this.contentEl.querySelectorAll<HTMLButtonElement>('[data-resident]').forEach(btn => {
+      btn.onclick = () => {
+        this.selectedHouseholdId = btn.dataset.resident!;
+        this.renderTablet();
+        this.contentEl.querySelector<HTMLElement>('[data-resident][aria-pressed="true"]')?.focus();
+      };
+    });
+    this.contentEl.querySelector('[data-household-interact]')?.addEventListener('click', () => {
+      if (!selected || !this.cb.nearbyHouseholdAction(selected)) return;
+      this.close();
+      this.cb.onHouseholdInteract();
+    });
+    this.contentEl.querySelector('[data-plan-resident]')?.addEventListener('click', () => changePage('route'));
+    if (this.tabletPage === 'route') this.bindRouteControls();
+    this.contentEl.querySelector('[data-testid="tablet-act1-climax-btn"]')?.addEventListener('click', () => {
+      this.cb.onPlaySfx('click');
+      this.openAct1Climax();
+    });
+    this.contentEl.querySelector('[data-testid="tablet-act1-eval-btn"]')?.addEventListener('click', () => {
+      this.cb.onPlaySfx('success');
+      const report = this.sim.evaluateAct1Closing(false);
+      this.openAct1Closing(report, true);
+    });
+    this.contentEl.querySelector('[data-testid="tablet-final-eval-btn"]')?.addEventListener('click', () => {
+      const report = this.sim.evaluateFinalProbationEnding();
+      this.cb.onPlaySfx('success');
+      this.openEndingReport(report);
+    });
+    this.contentEl.querySelector('[data-testid="tablet-sync-btn"]')?.addEventListener('click', () => {
+      const res = this.sim.syncTabletAtUbs();
+      this.cb.onPlaySfx('stamp');
+      this.cb.onToast(res.messagePtBr);
+      this.renderTablet();
+      this.contentEl.querySelector<HTMLElement>('[data-testid="tablet-sync-btn"]')?.focus();
+    });
+  }
+
+  private missionScreen(): string {
     const state = this.sim.getState();
-    const inUbs = state.player.zoneId === 'ubs-jardim-esperanca';
-    const pendingCount = Object.values(state.households).filter((h) => h.pendingSync).length;
-
-    const rowsHtml = this.registry.households
-      .map((h) => {
-        const rt = state.households[h.id];
-        const visitBadge = rt?.visitedToday ? '✓ Visita' : '○ Visita';
-        const yardBadge = rt?.yardInspectedToday
-          ? rt.yardClearedPerfectly
-            ? '★ Quintal 100%'
-            : '✓ Quintal'
-          : '○ Quintal';
-        const chartBadge = rt?.chartAuditedToday ? '✓ Prontuário' : '○ Prontuário';
-        const syncBadge = rt?.syncedToday
-          ? 'Sincronizado'
-          : rt?.pendingSync
-            ? 'Pendente Sync'
-            : 'A visitar';
-        return `
-          <div class="tablet-row" data-testid="tablet-house-${h.id}">
-            <div>
-              <strong>${h.address}</strong> — ${this.registry.npcsById[h.primaryNpcId]?.name ?? ''}
-              <div class="tablet-sub">${h.priorityLabelPtBr}</div>
-            </div>
-            <div class="tablet-badges">
-              <span class="pill ${rt?.visitedToday ? 'done' : ''}">${visitBadge}</span>
-              <span class="pill ${rt?.yardInspectedToday ? 'done' : ''}">${yardBadge}</span>
-              <span class="pill ${rt?.chartAuditedToday ? 'done' : ''}">${chartBadge}</span>
-              <span class="pill ${rt?.syncedToday ? 'done' : rt?.pendingSync ? 'warn' : ''}">${syncBadge}</span>
-            </div>
-          </div>
-        `;
-      })
-      .join('');
-
     const activeEvents = this.sim.getActiveWorldEvents();
     const completedSet = new Set(state.campaign.completedQuestIds);
     const visibleQuests = this.registry.quests.filter(
@@ -368,72 +448,146 @@ export class OverlayManager {
             .join('')
         : `<div class="tablet-sub">Sem alertas epidemiológicos ativos hoje. Índice de risco de dengue: ${state.campaign.dengueRiskLevel}%.</div>`;
 
+    const act1Milestones = this.sim.getAct1Milestones();
+    const showAct1Tracker = state.campaign.currentAct === 1 || !state.flags.act1_completed;
+    const milestonesHtml = showAct1Tracker
+      ? `<div class="act-milestones" data-testid="act1-milestones">
+          <h4>ARCO DO ATO I — VERÃO DAS CHUVAS (DIAS 1–16)</h4>
+          ${act1Milestones
+            .map(
+              (m) => `<div class="act-milestone-row ${m.done ? 'done' : m.active ? 'active' : ''}" data-testid="milestone-${m.id}">
+                <span>${m.done ? '✓' : m.active ? '▶' : '○'}</span>
+                <div>${m.titlePtBr}<small>${m.detailPtBr}</small></div>
+              </div>`,
+            )
+            .join('')}
+        </div>`
+      : '';
+
+    const canTriggerClimax = this.sim.shouldTriggerAct1Climax();
+    const canEvaluateAct1 = this.sim.canConcludeAct1();
     const canEvaluateEnding = state.campaign.currentAct >= 4 || state.clock.day >= 49;
 
-    this.contentEl.innerHTML = `
-      <div class="modal-card wide scrollable-modal" data-testid="tablet-modal">
-        <header class="modal-header">
-          <div>
-            <h3>Tablet e-SUS • Microárea 04 (Ato ${state.campaign.currentAct})</h3>
-            <span class="badge">Bateria: ${Math.round(state.player.tabletBattery)}% • Probatório: ${state.daily.probationScore} pts • Dengue: ${state.campaign.dengueRiskLevel}% • Horta: ${state.campaign.hortaStage}/3</span>
-          </div>
-          <button type="button" class="pixel-btn" data-testid="modal-close">Fechar [Esc]</button>
-        </header>
-
-        <div class="tablet-list">${rowsHtml}</div>
-
-        <section class="tablet-campaign" data-testid="tablet-campaign-section">
-          <h4>Alertas & Missões da Campanha (Atos I a IV)</h4>
-          ${eventsHtml}
-          <div class="tablet-quest-list">${questsHtml}</div>
-        </section>
-
-        <footer class="tablet-footer">
-          <span>Visitas: <strong>${state.daily.visitsCompleted}/4</strong> • Quintais: <strong>${state.daily.yardsCleared}/4</strong> • Prontuários: <strong>${state.daily.chartsAudited}/4</strong></span>
-          <div class="bp-actions" style="margin-bottom:0">
-            <button type="button" class="pixel-btn" data-testid="tablet-route-btn">Rota (${state.routePlan.stops.length}/3)</button>
-            ${
-              canEvaluateEnding
-                ? `<button type="button" class="pixel-btn accent" data-testid="tablet-final-eval-btn">Avaliação Final do Probatório</button>`
-                : ''
-            }
-            ${
-              inUbs
-                ? `<button type="button" class="pixel-btn accent" data-testid="tablet-sync-btn">Sincronizar (${pendingCount})</button>`
-                : ''
-            }
-          </div>
-        </footer>
-      </div>
-    `;
-
-    this.contentEl.querySelector('[data-testid="modal-close"]')?.addEventListener('click', () => this.close());
-    this.contentEl.querySelector('[data-testid="tablet-route-btn"]')?.addEventListener('click', () => {
-      this.openRoutePlanner();
-    });
-    this.contentEl.querySelector('[data-testid="tablet-final-eval-btn"]')?.addEventListener('click', () => {
-      const report = this.sim.evaluateFinalProbationEnding();
-      this.cb.onPlaySfx('success');
-      this.openEndingReport(report);
-    });
-    this.contentEl.querySelector('[data-testid="tablet-sync-btn"]')?.addEventListener('click', () => {
-      const res = this.sim.syncTabletAtUbs();
-      this.cb.onPlaySfx('stamp');
-      this.cb.onToast(res.messagePtBr);
-      this.renderTablet();
-    });
+    return `<section class="mission-screen" data-testid="tablet-campaign-section">
+      <h3>Missões do ato ${state.campaign.currentAct}</h3>
+      <p>Probatório · ${state.daily.probationScore} pts &nbsp; / &nbsp; Horta · ${state.campaign.hortaStage}/3 &nbsp; / &nbsp; Risco de dengue · ${state.campaign.dengueRiskLevel}%</p>
+      ${eventsHtml}
+      ${milestonesHtml}
+      ${canTriggerClimax ? '<button class="field-action" data-testid="tablet-act1-climax-btn">⚠ Atender Alerta da UBS — Caso Dona Nair (UPA)</button>' : ''}
+      ${canEvaluateAct1 ? '<button class="field-action" data-testid="tablet-act1-eval-btn">★ Concluir Ato I — 1ª Avaliação do Probatório</button>' : ''}
+      <div class="tablet-quest-list">${questsHtml}</div>
+      <p>Visitas: ${state.daily.visitsCompleted}/${this.registry.households.length} · Quintais: ${state.daily.yardsCleared}/${this.registry.households.length} · Prontuários: ${state.daily.chartsAudited}/${this.registry.households.length}</p>
+      ${canEvaluateEnding ? '<button class="field-action" data-testid="tablet-final-eval-btn">Avaliação final do probatório</button>' : ''}
+    </section>`;
   }
 
-  // --- 3. SINTONIA DO PAPO v1 ---
+  // --- 3. INTERFACE DE DIÁLOGO (CAIXA INFERIOR COM OPÇÕES EMPILHADAS) ---
   public openSocialEncounter(npcId: string): void {
     const started = this.sim.beginSocialEncounter(npcId);
     if (!started) return;
+    this.pendingGatePortal = null;
     this.activeModal = 'social';
+    this.activeSocialNpcId = npcId;
+    this.lastSocialExpression = started.view?.expression ?? 'neutral';
+    this.focusedChoiceIndex = 0;
+    this.socialInputUnlockAt = performance.now() + 140;
     this.timingValue = 50;
     this.timingDir = 1;
-    this.backdropEl.classList.add('open');
+    this.backdropEl.classList.add('open', 'dialogue-mode');
+    this.contentEl.classList.add('dialogue-shell');
+    document.body.classList.add('social-dialogue-active');
+    this.cb.onDialogueFocusChange?.(npcId);
     this.cb.onPauseChange(true);
     this.renderSocialEncounter();
+  }
+
+  public openGateEncounter(
+    householdId: string,
+    portal: { targetMap: string; targetSpawn: string; worldX: number; worldY: number },
+  ): void {
+    const knock = this.sim.knockAtHouseholdGate(householdId);
+    if (knock.status === 'already_invited') {
+      this.cb.onEnterInvitedHouse?.(portal.targetMap, portal.targetSpawn);
+      return;
+    }
+    if (knock.status !== 'answered') {
+      this.cb.onToast(knock.messagePtBr);
+      return;
+    }
+
+    this.pendingGatePortal = {
+      targetMap: portal.targetMap,
+      targetSpawn: portal.targetSpawn,
+      householdId,
+    };
+    this.activeModal = 'social';
+    this.activeSocialNpcId = knock.npcId;
+    this.lastSocialExpression = knock.view?.expression ?? 'neutral';
+    this.focusedChoiceIndex = 0;
+    this.socialInputUnlockAt = performance.now() + 140;
+    this.timingValue = 50;
+    this.timingDir = 1;
+    this.backdropEl.classList.add('open', 'dialogue-mode');
+    this.contentEl.classList.add('dialogue-shell');
+    document.body.classList.add('social-dialogue-active');
+    this.cb.onGateVisitorChange?.({
+      npcId: knock.npcId,
+      worldX: portal.worldX,
+      worldY: portal.worldY,
+    });
+    this.cb.onDialogueFocusChange?.(knock.npcId);
+    this.cb.onPauseChange(true);
+    this.renderSocialEncounter();
+  }
+
+  private expressionToSuffix(expression: DialogueExpression): string {
+    return expression === 'neutral' ? '' : `-${expression}`;
+  }
+
+  private handleSocialKeydown(e: KeyboardEvent): void {
+    const buttons = Array.from(
+      this.contentEl.querySelectorAll<HTMLButtonElement>('.dialogue-choice-btn'),
+    );
+    if (buttons.length === 0) return;
+
+    if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+      e.preventDefault();
+      buttons[(this.focusedChoiceIndex + 1) % buttons.length]?.focus();
+      return;
+    }
+    if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+      e.preventDefault();
+      buttons[(this.focusedChoiceIndex - 1 + buttons.length) % buttons.length]?.focus();
+      return;
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (performance.now() < this.socialInputUnlockAt) return;
+      const target = buttons[this.focusedChoiceIndex] ?? buttons[0];
+      target?.click();
+      return;
+    }
+    if (/^[1-9]$/.test(e.key)) {
+      const idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < buttons.length) {
+        e.preventDefault();
+        this.setFocusedChoiceIndex(idx);
+        buttons[idx]?.click();
+      }
+    }
+  }
+
+  private setFocusedChoiceIndex(index: number): void {
+    const buttons = Array.from(
+      this.contentEl.querySelectorAll<HTMLButtonElement>('.dialogue-choice-btn'),
+    );
+    if (buttons.length === 0) return;
+    this.focusedChoiceIndex = Math.max(0, Math.min(buttons.length - 1, index));
+    buttons.forEach((btn, idx) => {
+      const focused = idx === this.focusedChoiceIndex;
+      btn.classList.toggle('is-focused', focused);
+
+    });
   }
 
   private renderSocialEncounter(lastResultText?: string): void {
@@ -443,34 +597,72 @@ export class OverlayManager {
     }
 
     const active = this.sim.getActiveSocialEncounter();
-    if (!active) {
-      // Finalizado!
+    const view = this.sim.getActiveDialogueView();
+
+    if (!active || !view) {
+      // Encerramento de encontros no modo clássico por beats (mantém mesma caixa inferior)
+      const npc = this.activeSocialNpcId ? this.registry.npcsById[this.activeSocialNpcId] : null;
+      const speakerName = npc?.name ?? 'Morador';
+      const portraitSrc = npc
+        ? `/assets/portraits/${npc.appearance.portraitKey}${this.expressionToSuffix(this.lastSocialExpression)}.png`
+        : '/assets/portraits/portrait-npc-dona-nair.png';
+
+      this.focusedChoiceIndex = 0;
       this.contentEl.innerHTML = `
-        <div class="modal-card" data-testid="social-modal">
-          <header class="modal-header">
-            <h3>Visita Concluída</h3>
-          </header>
-          <p class="social-speech" data-testid="social-result">${lastResultText ?? 'Visita registrada no Tablet e-SUS!'}</p>
-          <div class="modal-actions">
-            <button type="button" class="pixel-btn accent" data-testid="social-finish-btn">Continuar</button>
+        <section class="dialogue-stage-box" data-testid="social-modal" data-dialogue-state="finished" role="dialog" aria-label="Conversa com ${speakerName}">
+          <div class="dialogue-stage-portrait-wrap">
+            <img
+              class="dialogue-stage-portrait"
+              data-testid="social-portrait"
+              data-expression="${this.lastSocialExpression}"
+              src="${portraitSrc}"
+              alt="${speakerName}"
+            />
           </div>
-        </div>
+          <div class="dialogue-stage-content">
+            <div class="dialogue-spoken" tabindex="0" aria-label="Fala de ${speakerName}">
+            <div class="dialogue-stage-header">
+              <span class="dialogue-speaker-tag" data-testid="social-speaker">${speakerName}</span>
+            </div>
+            <p class="dialogue-stage-speech" data-testid="social-result">${lastResultText ?? 'Visita registrada no Tablet e-SUS!'}</p>
+            </div>
+            <div class="dialogue-choices-stack" data-testid="social-choices" role="group" aria-label="Respostas de Alex">
+              <button
+                type="button"
+                class="dialogue-choice-btn is-focused"
+                data-choice-index="0"
+                data-testid="social-finish-btn"
+              >
+                <span class="dialogue-choice-cursor" aria-hidden="true">▶</span>
+                <span class="dialogue-choice-text">“Até logo, ${speakerName}.”</span>
+              </button>
+            </div>
+          </div>
+        </section>
       `;
       this.contentEl.querySelector('[data-testid="social-finish-btn"]')?.addEventListener('click', () => {
+        this.cb.onPlaySfx('click');
         this.close();
       });
       return;
     }
 
     const { encounter, state } = active;
-    const beat = getCurrentBeat(encounter, state);
     const npc = this.registry.npcsById[encounter.npcId];
-    if (!beat || !npc) return;
+    if (!npc) return;
 
-    const timingBarHtml = beat.requiresTimingWindow
+    this.lastSocialExpression = view.expression;
+    this.focusedChoiceIndex = 0;
+    const speakerName = view.speakerNamePtBr ?? npc.name;
+    const portraitSrc = `/assets/portraits/${npc.appearance.portraitKey}${this.expressionToSuffix(view.expression)}.png`;
+
+    const pauseCueText =
+      view.pauseCuePtBr ??
+      (view.mode === 'beats' && state.lastFeedbackPtBr ? state.lastFeedbackPtBr : '');
+
+    const timingBarHtml = view.requiresTimingWindow
       ? `
-        <div class="timing-wrap" data-testid="social-timing-bar">
-          <div class="timing-label">Pausa de Saída — clique em <strong>Redirecionar</strong> quando o marcador passar na faixa verde!</div>
+        <div class="dialogue-timing-strip" data-testid="social-timing-bar">
           <div class="timing-track">
             <div class="timing-zone"></div>
             <div class="timing-marker" data-testid="social-timing-marker" style="left: ${this.timingValue}%"></div>
@@ -479,50 +671,83 @@ export class OverlayManager {
       `
       : '';
 
-    const emotionSuffix =
-      beat.cue === 'resistance' || beat.cue === 'fake_news'
-        ? '-grumpy'
-        : beat.cue === 'vent' || beat.cue === 'clinical_hint'
-          ? '-worried'
-          : beat.cue === 'closing'
-            ? '-happy'
-            : '';
+    const choicesHtml = view.options
+      .map((opt, idx) => {
+        const isFocused = idx === this.focusedChoiceIndex;
+        const testId =
+          opt.id === '__finish_stay__'
+            ? 'social-finish-stay-btn'
+            : opt.isEndingAcknowledge
+              ? 'social-finish-btn'
+              : view.mode === 'beats' && opt.moveHint
+                ? `move-${opt.moveHint}`
+                : `dialogue-choice-${opt.id}`;
+        const moveAttr = opt.moveHint ? `data-move="${opt.moveHint}"` : '';
+        return `
+          <button
+            type="button"
+            class="dialogue-choice-btn ${isFocused ? 'is-focused' : ''}"
+            data-choice-index="${idx}"
+            data-choice-id="${opt.id}"
+            ${moveAttr}
+            data-testid="${testId}"
+          >
+            <span class="dialogue-choice-cursor" aria-hidden="true">▶</span>
+            <span class="dialogue-choice-text">${opt.textPtBr}</span>
+          </button>
+        `;
+      })
+      .join('');
+
+    const speechAnimStyle =
+      view.pauseMs > 0 ? `style="--dialogue-pause-ms: ${view.pauseMs}ms"` : '';
+    const speechTestId = view.isEnding ? 'social-result' : 'social-text';
 
     this.contentEl.innerHTML = `
-      <div class="modal-card wide" data-testid="social-modal">
-        <header class="modal-header">
-          <div>
-            <h3>${encounter.titlePtBr}</h3>
-            <span class="badge cue-${beat.cue}" data-testid="social-cue">${beat.cueLabelPtBr} (${state.beatIndex + 1}/${encounter.beats.length})</span>
+      <section
+        class="dialogue-stage-box"
+        data-testid="social-modal"
+        data-encounter-id="${view.encounterId}"
+        data-encounter-kind="${view.encounterKind}"
+        data-node-id="${view.nodeId}"
+        data-dialogue-mode="${view.mode}"
+        role="dialog"
+        aria-label="Conversa com ${speakerName}"
+      >
+        <div class="dialogue-stage-portrait-wrap">
+          <img
+            class="dialogue-stage-portrait"
+            data-testid="social-portrait"
+            data-expression="${view.expression}"
+            src="${portraitSrc}"
+            alt="${speakerName}"
+          />
+        </div>
+        <div class="dialogue-stage-content">
+            <div class="dialogue-spoken" tabindex="0" aria-label="Fala de ${speakerName}">
+          <div class="dialogue-stage-header">
+            <span class="dialogue-speaker-tag" data-testid="social-speaker">${speakerName}</span>
+            ${
+              pauseCueText
+                ? `<span class="dialogue-pause-cue" data-testid="social-pause-cue">${pauseCueText}</span>`
+                : ''
+            }
           </div>
-          <button type="button" class="pixel-btn" data-testid="modal-close">Sair [Esc]</button>
-        </header>
-
-        <div class="social-meters">
-          <div>Sintonia: <strong data-testid="social-harmony">${state.harmony}%</strong></div>
-          <div>Paciência: <strong data-testid="social-patience">${state.patience}%</strong></div>
-        </div>
-
-        <div class="social-stage">
-          <img class="dialogue-portrait" data-testid="social-portrait" src="/assets/portraits/${npc.appearance.portraitKey}${emotionSuffix}.png" alt="${npc.name}" />
-          <div>
-            <p class="social-speech" data-testid="social-text">“${beat.textPtBr}”</p>
-            ${state.lastFeedbackPtBr ? `<p class="social-feedback">${state.lastFeedbackPtBr}</p>` : ''}
+          <p
+            class="dialogue-stage-speech ${view.pauseMs > 0 ? 'has-pause-beat' : ''}"
+            data-testid="${speechTestId}"
+            ${speechAnimStyle}
+          >${view.textPtBr}</p>
+          ${timingBarHtml}
+          </div>
+            <div class="dialogue-choices-stack" data-testid="social-choices" role="group" aria-label="Respostas de Alex">
+            ${choicesHtml}
           </div>
         </div>
-
-        ${timingBarHtml}
-
-        <div class="social-moves">
-          <button type="button" class="pixel-btn" data-move="validate" data-testid="move-validate">1. Validar & Ouvir</button>
-          <button type="button" class="pixel-btn" data-move="redirect" data-testid="move-redirect">2. Redirecionar na Pausa</button>
-          <button type="button" class="pixel-btn" data-move="present_fact" data-testid="move-present_fact">3. Mostrar Fato / Folheto</button>
-          <button type="button" class="pixel-btn accent" data-move="close_warmly" data-testid="move-close_warmly">4. Despedir com Jeito</button>
-        </div>
-      </div>
+      </section>
     `;
 
-    if (beat.requiresTimingWindow) {
+    if (view.requiresTimingWindow) {
       const marker = this.contentEl.querySelector<HTMLElement>('[data-testid="social-timing-marker"]');
       this.timingTimer = window.setInterval(() => {
         this.timingValue += this.timingDir * 4;
@@ -537,19 +762,46 @@ export class OverlayManager {
       }, 45);
     }
 
-    this.contentEl.querySelector('[data-testid="modal-close"]')?.addEventListener('click', () => this.close());
-    this.contentEl.querySelectorAll<HTMLButtonElement>('[data-move]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const move = btn.dataset.move as SocialMove;
-        const res = this.sim.playSocialMove(move, this.timingValue);
+    this.contentEl.querySelectorAll<HTMLButtonElement>('.dialogue-choice-btn').forEach((btn, idx) => {
+      btn.addEventListener('pointermove', (ev) => {
+        if (ev.clientX === this.lastPointerX && ev.clientY === this.lastPointerY) return;
+        this.lastPointerX = ev.clientX;
+        this.lastPointerY = ev.clientY;
+        btn.focus({ preventScroll: true });
+      });
+      btn.addEventListener('focus', () => {
+        this.setFocusedChoiceIndex(idx);
+      });
+      btn.addEventListener('click', (ev) => {
+        this.lastPointerX = ev.clientX;
+        this.lastPointerY = ev.clientY;
+        const choiceId = btn.dataset.choiceId ?? '';
+        this.cb.onPlaySfx('click');
+        const res = this.sim.playDialogueChoice(choiceId, this.timingValue);
         if (!res) return;
+
         if (res.state.finished) {
-          this.cb.onToast(
-            res.state.succeeded
-              ? `Visita registrada! Ritmo x${this.sim.getState().player.rhythmMultiplier.toFixed(1)}`
-              : 'Visita encerrada — ficha anotada no Tablet.',
-          );
-          this.renderSocialEncounter(res.state.lastFeedbackPtBr);
+          if (res.state.mode === 'branching') {
+            const gatePortal = this.pendingGatePortal;
+            const shouldEnterHouse = Boolean(
+              res.state.grantsHouseEntry && gatePortal && choiceId === '__finish_enter__',
+            );
+            if (res.state.closingSummaryPtBr) {
+              this.cb.onToast(res.state.closingSummaryPtBr);
+            }
+            this.close();
+            if (shouldEnterHouse && gatePortal) {
+              this.cb.onEnterInvitedHouse?.(gatePortal.targetMap, gatePortal.targetSpawn);
+            }
+          } else {
+            this.lastSocialExpression = res.state.succeeded ? 'happy' : 'worried';
+            this.cb.onToast(
+              res.state.succeeded
+                ? `Visita registrada! Ritmo x${this.sim.getState().player.rhythmMultiplier.toFixed(1)}`
+                : 'Visita encerrada — ficha anotada no Tablet.',
+            );
+            this.renderSocialEncounter(res.state.lastFeedbackPtBr);
+          }
         } else {
           this.renderSocialEncounter();
         }
@@ -620,6 +872,11 @@ export class OverlayManager {
 
     // --- 5. DETETIVE DO e-SUS (CONFERÊNCIA DE PRONTUÁRIO) ---
   public openChartAudit(householdId: string): void {
+    const elig = this.sim.getHouseholdVisitEligibility(householdId);
+    if (!elig.allowed) {
+      this.cb.onToast(elig.messagePtBr);
+      return;
+    }
     const chart = this.sim.findChartForHousehold(householdId);
     if (!chart) {
       this.cb.onToast('Nenhum prontuário disponível para esta casa.');
@@ -722,42 +979,46 @@ export class OverlayManager {
 
   // --- 6. PLANEJAMENTO MATINAL DE ROTA (MURAL DA UBS) ---
   public openRoutePlanner(): void {
-    this.activeModal = 'route';
+    this.activeModal = 'tablet';
+    this.tabletPage = 'route';
     this.routeDraftStops = [...this.sim.getState().routePlan.stops];
     this.backdropEl.classList.add('open');
     this.cb.onPauseChange(true);
-    this.renderRoutePlanner();
+    this.renderTablet();
   }
 
-  private renderRoutePlanner(): void {
+  private routeScreen(): string {
+    const round = this.sim.getMicroareaRoundProgress();
     const cardsHtml = this.registry.households
       .map((h) => {
         const orderIdx = this.routeDraftStops.indexOf(h.id);
         const npc = this.registry.npcsById[h.primaryNpcId];
+        const elig = this.sim.getHouseholdVisitEligibility(h.id);
+        const locked = !elig.allowed && orderIdx < 0;
+        const subtitle = !elig.allowed
+          ? elig.reason === 'microarea_round_incomplete'
+            ? `${npc?.name ?? ''} • Visitada nesta volta`
+            : `${npc?.name ?? ''} • Em dia (retorno Dia ${elig.nextAvailableDay})`
+          : `${npc?.name ?? ''} • ${h.priorityLabelPtBr}`;
         return `
           <button
             type="button"
             class="route-card ${orderIdx >= 0 ? 'selected' : ''}"
+            aria-pressed="${orderIdx >= 0}"
+            ${locked || (orderIdx < 0 && this.routeDraftStops.length >= 3) ? 'disabled' : ''}
             data-route-stop="${h.id}"
             data-testid="route-stop-${h.id}"
           >
             <strong>${orderIdx >= 0 ? `#${orderIdx + 1} ` : ''}${h.address}</strong>
-            <span>${npc?.name ?? ''} • ${h.priorityLabelPtBr}</span>
+            <span>${subtitle}</span>
           </button>
         `;
       })
       .join('');
 
-    this.contentEl.innerHTML = `
-      <div class="modal-card wide" data-testid="route-modal">
-        <header class="modal-header">
-          <div>
-            <h3>Mural da Microárea 04 — Planejamento de Rota</h3>
-            <span class="badge">Escolha 2 a 3 paradas na ordem desejada para ganhar bônus ★ Rota Otimizada (+60 pts)!</span>
-          </div>
-          <button type="button" class="pixel-btn" data-testid="modal-close">Fechar [Esc]</button>
-        </header>
-
+    return `<section class="route-screen" data-testid="route-modal">
+        <h3>Planejamento de rota</h3>
+        <p>Marque duas ou três casas pendentes na ordem da visita para ganhar o bônus de 60 pontos. Giro da microárea: <strong>${round.completedCount}/${round.totalCount}</strong>.</p>
         <div class="route-grid">${cardsHtml}</div>
 
         <footer class="tablet-footer">
@@ -767,10 +1028,10 @@ export class OverlayManager {
             <button type="button" class="pixel-btn accent" data-testid="route-save-btn">Fixar Alfinetes da Rota</button>
           </div>
         </footer>
-      </div>
-    `;
+      </section>`;
+  }
 
-    this.contentEl.querySelector('[data-testid="modal-close"]')?.addEventListener('click', () => this.close());
+  private bindRouteControls(): void {
     this.contentEl.querySelectorAll<HTMLButtonElement>('[data-route-stop]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const sid = btn.dataset.routeStop ?? '';
@@ -781,13 +1042,15 @@ export class OverlayManager {
           this.routeDraftStops.push(sid);
         }
         this.cb.onPlaySfx('click');
-        this.renderRoutePlanner();
+        this.renderTablet();
+        this.contentEl.querySelector<HTMLElement>(`[data-route-stop="${sid}"]`)?.focus();
       });
     });
 
     this.contentEl.querySelector('[data-testid="route-clear-btn"]')?.addEventListener('click', () => {
       this.routeDraftStops = [];
-      this.renderRoutePlanner();
+      this.renderTablet();
+      this.contentEl.querySelector<HTMLElement>('[data-testid="route-clear-btn"]')?.focus();
     });
 
     this.contentEl.querySelector('[data-testid="route-save-btn"]')?.addEventListener('click', () => {
@@ -808,6 +1071,8 @@ export class OverlayManager {
     this.backdropEl.classList.add('open');
     this.cb.onPauseChange(true);
     const weatherLabel = getWeatherModifiers(summary.nextWeather).labelPtBr;
+    const triggersAct1Closing =
+      summary.dayCompleted === 16 && !this.sim.getState().flags.act1_completed;
 
     this.contentEl.innerHTML = `
       <div class="modal-card" data-testid="day-summary-modal">
@@ -827,16 +1092,305 @@ export class OverlayManager {
         ${summary.paydayReport ? `<p class="social-feedback" data-testid="payday-report">${summary.paydayReport.messagePtBr}</p>` : ''}
         <div class="modal-actions">
           <button type="button" class="pixel-btn accent" data-testid="day-summary-continue">
-            Acordar no Dia ${summary.dayCompleted + 1}
+            ${triggersAct1Closing ? 'Ir para 1ª Avaliação do Probatório (Fechar Ato I)' : `Acordar no Dia ${summary.dayCompleted + 1}`}
           </button>
         </div>
       </div>
     `;
 
     this.contentEl.querySelector('[data-testid="day-summary-continue"]')?.addEventListener('click', () => {
+      if (triggersAct1Closing) {
+        this.cb.onPlaySfx('success');
+        const report = this.sim.evaluateAct1Closing(false);
+        this.openAct1Closing(report, false);
+        return;
+      }
       this.close();
       this.cb.onAfterDayAdvance();
     });
+  }
+
+  // --- 7B. PRÓLOGO — "O CONCURSO ERRADO" (AMBIENTAÇÃO INICIAL DO ALEX) ---
+  public openPrologue(): void {
+    this.activeModal = 'prologue';
+    this.prologueStep = 0;
+    this.prologuePickedStance = 'humored';
+    this.backdropEl.classList.add('open');
+    this.cb.onPauseChange(true);
+    this.renderPrologue();
+  }
+
+  private renderPrologue(): void {
+    const step = this.prologueStep;
+    const scenes = [
+      {
+        tag: 'PRÓLOGO · 02H47 DA MADRUGADA · SERRA CLARA',
+        title: 'O Concurso Errado',
+        portrait: '/assets/portraits/portrait-alex-worried.png',
+        text: 'Dois boletos atrasados da faculdade noturna, o aluguel da kitnet vencendo na sexta e uma xícara de café requentado. Com sono na madrugada, Alex digita o código 044 em vez de 042 no edital da Prefeitura — achando que era vaga de Auxiliar Administrativo no ar-condicionado.',
+        sub: 'Quando o Diário Oficial sai, o nome de Alex está lá em primeiro lugar: Agente Comunitário de Saúde (ACS) — Microárea 04, Jardim Esperança.',
+      },
+      {
+        tag: 'DIA 1 · 07H00 · KITNET DO ALEX',
+        title: '“É Só Andar no Bairro e Entregar Panfleto...”',
+        portrait: '/assets/portraits/portrait-alex.png',
+        text: 'Sem grana para desistir da nomeação, Alex pendura o colete azul do SUS na cadeira, olha o sol de verão entrando pela janela da kitnet e se convence: “Qual a dificuldade? Ando umas quadras, bato um papo, pago a faculdade e passo no estágio probatório.”',
+        sub: 'O despertador já tocou três vezes e o ônibus das sete passou reto. A Enfermeira Lúcia espera na UBS Jardim Esperança, a poucos passos da Rua das Acácias.',
+      },
+      {
+        tag: 'DIA 1 · PRIMEIRO EXPEDIENTE · ESCOLHA DE POSTURA',
+        title: 'Como Alex Encara o Primeiro Dia?',
+        portrait: '/assets/portraits/portrait-alex-happy.png',
+        text: 'Mochila 4×3 nas costas, garrafa d’água, protetor solar e Tablet e-SUS carregado. Antes de abrir a porta da kitnet e encarar a Rua das Acácias, qual é o espírito do Alex hoje?',
+        sub: 'Sua atitude inicial dá um pequeno bônus no começo da jornada — e molda a primeira impressão no bairro.',
+      },
+      {
+        tag: 'CHEGADA À MICROÁREA 04 · ENFERMEIRA LÚCIA',
+        title: 'Bem-Vindo ao Jardim Esperança',
+        portrait: '/assets/portraits/portrait-npc-lucia-happy.png',
+        text: '“Quase derrubou café no meu prontuário no primeiro minuto, hein Alex! Respira fundo: sua Microárea 04 tem 12 famílias entre a Rua das Acácias, a Travessa do Ipê (ao sul) e a Rua São Bento (depois da Praça). Bate palma no portão antes de entrar, olha os quintais e sincroniza as fichas aqui na UBS.”',
+        sub: 'Objetivo do Ato I (Dias 1–16): conquistar a confiança das famílias do Jardim Esperança, enfrentar o verão e passar na 1ª Avaliação do Estágio Probatório no Dia 16!',
+      },
+    ] as const;
+
+    const current = scenes[Math.min(step, scenes.length - 1)]!;
+    const isStanceStep = step === 2;
+    const isLastStep = step === scenes.length - 1;
+
+    const choicesHtml = isStanceStep
+      ? `<div class="narrative-choices">
+          <button type="button" class="narrative-choice-btn" data-prologue-stance="humored" data-testid="prologue-stance-humored">
+            ☕ “Se o edital me mandou pra rua, bora encarar no café coado e no bom humor!” (+6 Ânimo, +0.1 Ritmo)
+          </button>
+          <button type="button" class="narrative-choice-btn" data-prologue-stance="pragmatic" data-testid="prologue-stance-pragmatic">
+            📋 “Foco total: pagar o aluguel, a faculdade e fechar o probatório sem tropeço.” (+5 Fôlego, +0.15 Ritmo)
+          </button>
+          <button type="button" class="narrative-choice-btn" data-prologue-stance="anxious" data-testid="prologue-stance-anxious">
+            📱 “Vou revisar o Tablet e a mochila três vezes pra não pagar mico na frente da Lúcia!” (+0.2 Ritmo)
+          </button>
+        </div>`
+      : '';
+
+    this.contentEl.innerHTML = `
+      <div class="modal-card narrative-card" data-testid="prologue-modal" data-step="${step}">
+        <header class="narrative-hero">
+          ${streetPrint}
+          <img class="narrative-hero-portrait" src="${current.portrait}" alt="" />
+          <div>
+            <small>${current.tag}</small>
+            <h3>${current.title}</h3>
+            <span class="narrative-scene-tag">Cena ${step + 1} / ${scenes.length}</span>
+          </div>
+        </header>
+        <div class="narrative-body">
+          <p class="narrative-text">${current.text}</p>
+          <p class="narrative-sub">${current.sub}</p>
+          ${choicesHtml}
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="pixel-btn" data-testid="prologue-skip-btn">Pular introdução [Esc]</button>
+          ${
+            !isStanceStep
+              ? `<button type="button" class="pixel-btn accent" data-testid="${isLastStep ? 'prologue-finish-btn' : 'prologue-next-btn'}">
+                  ${isLastStep ? 'Começar Expediente na Kitnet →' : 'Continuar →'}
+                </button>`
+              : ''
+          }
+        </div>
+      </div>
+    `;
+
+    this.contentEl.querySelector('[data-testid="prologue-skip-btn"]')?.addEventListener('click', () => {
+      const outcome = this.sim.completePrologue(this.prologuePickedStance);
+      this.cb.onPlaySfx('click');
+      this.close();
+      this.cb.onToast(outcome.toastPtBr);
+    });
+
+    this.contentEl.querySelector('[data-testid="prologue-next-btn"]')?.addEventListener('click', () => {
+      this.cb.onPlaySfx('click');
+      this.prologueStep += 1;
+      this.renderPrologue();
+    });
+
+    this.contentEl.querySelectorAll<HTMLButtonElement>('[data-prologue-stance]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const stance = (btn.dataset.prologueStance as PrologueStance) || 'humored';
+        this.prologuePickedStance = stance;
+        this.cb.onPlaySfx('stamp');
+        this.prologueStep += 1;
+        this.renderPrologue();
+      });
+    });
+
+    this.contentEl.querySelector('[data-testid="prologue-finish-btn"]')?.addEventListener('click', () => {
+      const outcome = this.sim.completePrologue(this.prologuePickedStance);
+      this.cb.onPlaySfx('success');
+      this.close();
+      this.cb.onToast(outcome.toastPtBr);
+    });
+
+    const primaryFocus =
+      this.contentEl.querySelector<HTMLElement>('[data-testid="prologue-next-btn"]') ??
+      this.contentEl.querySelector<HTMLElement>('[data-testid="prologue-finish-btn"]') ??
+      this.contentEl.querySelector<HTMLElement>('[data-testid="prologue-stance-humored"]');
+    primaryFocus?.focus();
+  }
+
+  // --- 7C. CLÍMAX DRAMÁTICO DO ATO I (DONA NAIR NA UPA + BRONCA DA LÚCIA) ---
+  public openAct1Climax(): void {
+    this.activeModal = 'act1-climax';
+    this.climaxOutcome = null;
+    this.backdropEl.classList.add('open');
+    this.cb.onPauseChange(true);
+    this.renderAct1Climax();
+  }
+
+  private renderAct1Climax(): void {
+    if (!this.climaxOutcome) {
+      this.contentEl.innerHTML = `
+        <div class="modal-card narrative-card" data-testid="act1-climax-modal" data-phase="confrontation">
+          <header class="narrative-hero">
+            ${streetPrint}
+            <img class="narrative-hero-portrait" src="/assets/portraits/portrait-npc-lucia-grumpy.png" alt="Enfermeira Lúcia" />
+            <div>
+              <small>CLÍMAX DO ATO I · ALERTA DA MADRUGADA NA UBS</small>
+              <h3>Dona Nair Foi Parar na UPA</h3>
+              <span class="narrative-scene-tag">Enfermeira Lúcia · Microárea 04</span>
+            </div>
+          </header>
+          <div class="narrative-body">
+            <p class="narrative-text">“Alex, para o que você tá fazendo e olha aqui. A Dona Nair da Rua das Acácias, 14 deu entrada na UPA às duas da manhã com a pressão em 21 por 12. Ela tinha parado a Losartana pra tentar controlar com chá e escondeu tudo pra não preocupar a filha.”</p>
+            <p class="narrative-sub">“Eu sei que você tá correndo pra bater meta e pagar a faculdade, mas planilha preenchida rápido não segura pressão de ninguém! Cada ficha nesse tablet tem uma pessoa inteira atrás da porta.”</p>
+            <div class="narrative-choices">
+              <button type="button" class="narrative-choice-btn" data-climax-choice="take_responsibility" data-testid="climax-choice-take_responsibility">
+                “Você tem razão, Lúcia — eu olhei o número na ficha e deixei passar o medo dela. Quero ir lá hoje sem pressa.”
+              </button>
+              <button type="button" class="narrative-choice-btn" data-climax-choice="ask_autonomy_help" data-testid="climax-choice-ask_autonomy_help">
+                “Como eu ajudo a Dona Nair a aceitar cuidado sem ela achar que vai perder a autonomia da própria casa?”
+              </button>
+              <button type="button" class="narrative-choice-btn" data-climax-choice="defensive" data-testid="climax-choice-defensive">
+                “Mas ela jurou que tava ótima, Lúcia — e o Sílvio vive cobrando o giro rápido da microárea...”
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      this.contentEl.querySelectorAll<HTMLButtonElement>('[data-climax-choice]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const choice = btn.dataset.climaxChoice as Act1ClimaxChoice;
+          this.climaxOutcome = this.sim.resolveAct1Climax(choice);
+          this.cb.onPlaySfx(choice === 'defensive' ? 'error' : 'stamp');
+          this.renderAct1Climax();
+        });
+      });
+      this.contentEl.querySelector<HTMLElement>('[data-testid="climax-choice-take_responsibility"]')?.focus();
+      return;
+    }
+
+    const res = this.climaxOutcome;
+    this.contentEl.innerHTML = `
+      <div class="modal-card narrative-card" data-testid="act1-climax-modal" data-phase="resolution">
+        <header class="narrative-hero">
+          ${streetPrint}
+          <img class="narrative-hero-portrait" src="/assets/portraits/portrait-npc-lucia-worried.png" alt="Enfermeira Lúcia" />
+          <div>
+            <small>CLÍMAX DO ATO I · RETORNO PRIORITÁRIO LIBERADO</small>
+            <h3>“Cada Ficha Tem Uma Pessoa Dentro”</h3>
+            <span class="narrative-scene-tag">Rua das Acácias, 14 · Prioridade Hoje</span>
+          </div>
+        </header>
+        <div class="narrative-body">
+          <div class="narrative-speaker-row">
+            <img src="/assets/portraits/portrait-npc-lucia-worried.png" alt="" />
+            <p><strong>Enfermeira Lúcia:</strong> “${res.luciaReplyPtBr}”</p>
+          </div>
+          <div class="narrative-speaker-row">
+            <img src="/assets/portraits/portrait-npc-tereza-happy.png" alt="" />
+            <p>${res.terezaNotePtBr}</p>
+          </div>
+          <div class="narrative-unlock-box">
+            ★ Visita clínica prioritária liberada na Casa 14 (Dona Nair) — você já pode bater palmas no portão dela hoje mesmo fora do ciclo mensal!
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="pixel-btn accent" data-testid="act1-climax-finish-btn">
+            Entendido — Ir Ver a Dona Nair →
+          </button>
+        </div>
+      </div>
+    `;
+
+    this.contentEl.querySelector('[data-testid="act1-climax-finish-btn"]')?.addEventListener('click', () => {
+      const toast = res.toastPtBr;
+      this.climaxOutcome = null;
+      this.close();
+      this.cb.onToast(toast);
+    });
+    this.contentEl.querySelector<HTMLElement>('[data-testid="act1-climax-finish-btn"]')?.focus();
+  }
+
+  // --- 7D. FECHAMENTO DO ATO I (DIA 16 — 1ª AVALIAÇÃO DO ESTÁGIO PROBATÓRIO) ---
+  public openAct1Closing(report: Act1EvaluationReport, advanceDayOnContinue: boolean): void {
+    this.activeModal = 'act1-closing';
+    this.backdropEl.classList.add('open');
+    this.cb.onPauseChange(true);
+
+    this.contentEl.innerHTML = `
+      <div class="modal-card wide narrative-card scrollable-modal" data-testid="act1-closing-modal" data-tier="${report.tier}">
+        <header class="narrative-hero">
+          ${streetPrint}
+          <img class="narrative-hero-portrait" src="/assets/portraits/portrait-npc-lucia-happy.png" alt="Enfermeira Lúcia" />
+          <div>
+            <small>FECHAMENTO DO ATO I · VERÃO DAS CHUVAS (DIA 16)</small>
+            <h3 data-testid="act1-closing-title">${report.titlePtBr}</h3>
+            <span class="narrative-scene-tag">${report.subtitlePtBr}</span>
+          </div>
+        </header>
+
+        <div class="narrative-body">
+          <div class="summary-grid">
+            <div>Casas cobertas no Jardim Esperança: <strong>${report.metrics.householdsCovered}/${report.metrics.totalHouseholds}</strong></div>
+            <div>Voltas completas na microárea: <strong>${report.metrics.roundsCompleted}</strong></div>
+            <div>Quintais vistoriados: <strong>${report.metrics.yardsCleared}</strong></div>
+            <div>Vínculo Médio da Microárea: <strong>${report.metrics.avgTrust} / 5</strong></div>
+            <div>Acompanhamento Dona Nair (UPA): <strong>${report.metrics.nairFollowupDone ? '✓ Reconciliado' : 'Pendente no Ato II'}</strong></div>
+            <div>Bônus do 1º Ciclo: <strong>+${report.bonusScore} pts · +R$ ${report.bonusMoney}</strong></div>
+          </div>
+
+          <div class="narrative-verdict-box">
+            <div class="narrative-speaker-row">
+              <img src="/assets/portraits/portrait-npc-silvio.png" alt="Sílvio" />
+              <p>${report.silvioVerdictPtBr}</p>
+            </div>
+            <div class="narrative-speaker-row">
+              <img src="/assets/portraits/portrait-npc-lucia-happy.png" alt="Enfermeira Lúcia" />
+              <p>${report.luciaVerdictPtBr}</p>
+            </div>
+          </div>
+
+          <div class="narrative-storm-box">⛈️ ${report.stormHookPtBr}</div>
+          <div class="narrative-unlock-box" data-testid="act2-unlock-banner">🍂 ${report.act2PreviewPtBr}</div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="pixel-btn accent" data-testid="act1-closing-continue">
+            Iniciar Ato II — Outono Seco (Dia 17) →
+          </button>
+        </div>
+      </div>
+    `;
+
+    this.contentEl.querySelector('[data-testid="act1-closing-continue"]')?.addEventListener('click', () => {
+      if (advanceDayOnContinue && this.sim.getState().clock.day <= 16) {
+        this.sim.evaluateAct1Closing(true);
+      }
+      this.cb.onPlaySfx('success');
+      this.close();
+      this.cb.onAfterDayAdvance();
+    });
+    this.contentEl.querySelector<HTMLElement>('[data-testid="act1-closing-continue"]')?.focus();
   }
 
   // --- 8. EPÍLOGO RAMIFICADO & PÓS-JOGO LIVRE (SV-026) ---

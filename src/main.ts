@@ -1,4 +1,7 @@
 import './ui/styles.css';
+import './ui/field.css';
+import './ui/field-menus.css';
+import { installOverlayKeyboard } from '@ui/overlay-keyboard';
 import Phaser from 'phaser';
 import { GameSimulation } from '@core/simulation';
 import { SaveManager, type StorageAdapter } from '@core/state/save-manager';
@@ -51,6 +54,7 @@ function bootstrap(): void {
     events: registry.events,
     quests: registry.quests,
     notebook: registry.notebook,
+    ambientLife: registry.ambientLife,
   });
 
   const applySettingsToDomAndAudio = (): void => {
@@ -77,11 +81,35 @@ function bootstrap(): void {
   let openArcadeRef: () => void = () => undefined;
   let openStudyShopRef: () => void = () => undefined;
   let openNotebookRef: () => void = () => undefined;
+  let reopenTitle = false;
   let openSettingsRef: () => void = () => undefined;
+
+  let hasSavedGame = Boolean(existingState);
 
   const hud = new HudController(
     uiRoot,
     {
+      onMenuPause: (paused) => sim.setPaused(paused),
+      onStartStory: (fromTitle) => {
+        if (fromTitle && !sim.getState().flags.prologue_seen) {
+          overlays.openPrologue();
+        }
+      },
+      onNewGame: () => {
+        saveManager.clear();
+        hasSavedGame = false;
+        overlays.close();
+        phase4Modals.close();
+        phase7Modals.close();
+        hud.closeDialogue();
+        sim.resetToNewGame();
+        if (mapScene.isReady()) {
+          mapScene.loadZone('kitnet-alex', 7, 7, 'down');
+        }
+        hud.updateState(sim.getState());
+        overlays.openPrologue();
+      },
+      onInteract: () => mapScene.triggerNearestInteraction(),
       onQuickSlot: (slotIndex) => {
       audio.playSfx('click');
       if (slotIndex === 0) {
@@ -111,7 +139,12 @@ function bootstrap(): void {
       }
     },
     onCloseDialogue: () => {
+      mapScene.setDialogueFocus(null);
       sim.setPaused(false);
+    },
+    onSelectDialogueTopic: (npcId, topicId) => {
+      audio.playSfx('click');
+      return sim.selectNpcDialogueTopic(npcId, topicId);
     },
     onToggleAudio: () => audio.toggleMute(),
     onOpenArcade: () => {
@@ -126,7 +159,8 @@ function bootstrap(): void {
       audio.playSfx('click');
       openNotebookRef();
     },
-    onOpenSettings: () => {
+    onOpenSettings: (fromTitle) => {
+      reopenTitle = fromTitle;
       audio.playSfx('click');
       openSettingsRef();
     },
@@ -161,10 +195,30 @@ function bootstrap(): void {
     },
     onAfterDayAdvance: () => {
       saveManager.save(sim.getState());
+      hasSavedGame = true;
       mapScene.loadZone('kitnet-alex', 7, 7, 'down');
+      if (sim.shouldTriggerAct1Climax()) {
+        overlays.openAct1Climax();
+        return;
+      }
       hud.showToast('Bom dia! Novo expediente começando — progresso salvo automaticamente.');
     },
     onPlaySfx: (kind) => audio.playSfx(kind),
+    nearbyHouseholdAction: house => mapScene.getHouseholdInteraction(house),
+    onHouseholdInteract: () => mapScene.triggerNearestInteraction(),
+    onDialogueFocusChange: (npcId) => {
+      mapScene.setDialogueFocus(npcId);
+    },
+    onGateVisitorChange: (visitor) => {
+      if (visitor) {
+        mapScene.showGateVisitor(visitor.npcId, visitor.worldX, visitor.worldY);
+      } else {
+        mapScene.clearGateVisitor();
+      }
+    },
+    onEnterInvitedHouse: (targetMap, targetSpawn) => {
+      mapScene.enterInvitedHouse(targetMap, targetSpawn);
+    },
   });
 
   const phase4Modals = new Phase4ModalManager(uiRoot, sim, registry, {
@@ -180,7 +234,13 @@ function bootstrap(): void {
   });
 
   const phase7Modals = new Phase7ModalManager(uiRoot, sim, registry, {
-    onPauseChange: (paused) => sim.setPaused(paused),
+    onPauseChange: (paused) => {
+      sim.setPaused(paused);
+      if (!paused && reopenTitle) {
+        reopenTitle = false;
+        hud.openMenu('title', hasSavedGame);
+      }
+    },
     onToast: (msg) => hud.showToast(msg),
     onSettingsChanged: () => {
       applySettingsToDomAndAudio();
@@ -207,6 +267,10 @@ function bootstrap(): void {
     audio.playSfx('success');
     hud.showToast(`★ Missão concluída: ${quest.titlePtBr}! (+${quest.rewardProbationScore} pts)`);
   });
+  sim.events.on('microarea:round_completed', ({ messagePtBr }) => {
+    audio.playSfx('success');
+    hud.showToast(messagePtBr);
+  });
   sim.events.on('achievement:unlocked', ({ achievement }) => {
     audio.playSfx('success');
     hud.showToast(`${achievement.icon} Conquista desbloqueada: ${achievement.titlePtBr}!`);
@@ -214,14 +278,20 @@ function bootstrap(): void {
 
   mapScene.initServices(sim, {
     onToast: (msg) => hud.showToast(msg),
-    onOpenDialogue: (_npcId, name, title, portraitKey, text, trust) => {
+    onOpenDialogue: (npcId, name, title, portraitKey, text, trust, expression, topics) => {
       audio.playSfx('click');
       sim.setPaused(true);
-      hud.openDialogue(name, title, portraitKey, text, trust);
+      mapScene.setDialogueFocus(npcId);
+      hud.openDialogue(name, title, portraitKey, text, trust, expression, npcId, topics);
     },
     onOpenSocialEncounter: (npcId) => {
       audio.playSfx('click');
+      hud.clearToast();
       overlays.openSocialEncounter(npcId);
+    },
+    onKnockHouseholdGate: (householdId, portal) => {
+      hud.clearToast();
+      overlays.openGateEncounter(householdId, portal);
     },
     onOpenYardAction: (household, slot) => {
       overlays.openYardAction(household, slot);
@@ -244,25 +314,43 @@ function bootstrap(): void {
     onOpenTablet: () => {
       if (!hud.isDialogueOpen()) overlays.openTablet();
     },
+    onOpenAct1Closing: () => {
+      const report = sim.evaluateAct1Closing(false);
+      overlays.openAct1Closing(report, true);
+    },
     onSleepRequested: () => {
       const summary = sim.sleepToNextDay();
       overlays.openDaySummary(summary);
     },
     onSaveRequested: () => {
       saveManager.save(sim.getState());
+      hasSavedGame = true;
       audio.playSfx('stamp');
       hud.showToast('Progresso salvo (F5)!');
     },
     onPlaySfx: (kind) => audio.playSfx(kind),
-    onZoneLoaded: (_zoneId, displayName, yardHousehold) => {
+    onClapCallout: (x, y) => hud.showClapCallout(x, y),
+    onSpeechBubblesChanged: (bubbles) => hud.setSpeechBubbles(bubbles),
+    onZoneLoaded: (zoneId, displayName, yardHousehold) => {
       activeYardHousehold = yardHousehold;
       hud.setZoneName(displayName);
       refreshYardBanner();
+      if (
+        zoneId === 'ubs-jardim-esperanca' &&
+        sim.shouldTriggerAct1Climax() &&
+        !overlays.isOpen() &&
+        !hud.isDialogueOpen()
+      ) {
+        overlays.openAct1Climax();
+      }
     },
-    onPromptChanged: (labelPtBr) => {
-      hud.setInteractPrompt(labelPtBr);
+    onPromptChanged: (labelPtBr, x, y) => {
+      hud.setInteractPrompt(labelPtBr, x, y);
     },
   });
+
+  installOverlayKeyboard(uiRoot);
+  hud.openMenu('title', Boolean(existingState));
 
   const game = new Phaser.Game({
     type: Phaser.AUTO,

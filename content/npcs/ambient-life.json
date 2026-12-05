@@ -1,0 +1,898 @@
+{
+  "profiles": {
+    "npc-carla": { "wanderRadiusPx": 10, "moveSpeedPx": 22, "pauseMinMs": 2800, "pauseMaxMs": 5800 },
+    "npc-seu-zeca": { "wanderRadiusPx": 12, "moveSpeedPx": 22, "pauseMinMs": 2600, "pauseMaxMs": 5400 },
+    "npc-silvio": { "wanderRadiusPx": 16, "moveSpeedPx": 24, "pauseMinMs": 2500, "pauseMaxMs": 5200 },
+    "npc-lucia": { "wanderRadiusPx": 22, "moveSpeedPx": 28, "pauseMinMs": 2200, "pauseMaxMs": 4600 },
+    "npc-tereza": { "wanderRadiusPx": 30, "moveSpeedPx": 26, "pauseMinMs": 2000, "pauseMaxMs": 4400 },
+    "npc-bruno": { "wanderRadiusPx": 30, "moveSpeedPx": 30, "pauseMinMs": 1800, "pauseMaxMs": 4000 },
+    "npc-dr-rafael": { "wanderRadiusPx": 20, "moveSpeedPx": 24, "pauseMinMs": 2600, "pauseMaxMs": 5000 },
+    "npc-seu-geraldo": { "wanderRadiusPx": 32, "moveSpeedPx": 22, "pauseMinMs": 2200, "pauseMaxMs": 4800 },
+    "npc-jessica": { "wanderRadiusPx": 32, "moveSpeedPx": 30, "pauseMinMs": 1800, "pauseMaxMs": 3800 },
+    "npc-marina": { "wanderRadiusPx": 26, "moveSpeedPx": 28, "pauseMinMs": 2000, "pauseMaxMs": 4200 },
+    "npc-dona-nair": { "wanderRadiusPx": 20, "moveSpeedPx": 20, "pauseMinMs": 2600, "pauseMaxMs": 5200 },
+    "npc-seu-antonio": { "wanderRadiusPx": 18, "moveSpeedPx": 19, "pauseMinMs": 2800, "pauseMaxMs": 5600 },
+    "npc-seu-valdir": { "wanderRadiusPx": 20, "moveSpeedPx": 22, "pauseMinMs": 2600, "pauseMaxMs": 5400 },
+    "npc-camila": { "wanderRadiusPx": 22, "moveSpeedPx": 30, "pauseMinMs": 1800, "pauseMaxMs": 3800 }
+  },
+  "barksByNpcId": {
+    "npc-lucia": [
+      { "textPtBr": "Cadê o café? Hoje a planilha de metas tá puxada..." },
+      { "textPtBr": "Sol forte demais lá fora. Passa protetor antes de sair!", "weather": ["sunny", "heatwave"] },
+      { "textPtBr": "Com essa chuva, olho vivo nos quintais e nas calhas!", "weather": ["light_rain", "heavy_rain"] },
+      { "textPtBr": "Bom dia, microárea 04! Vamos fazer direito.", "timeOfDay": ["morning"] },
+      { "textPtBr": "Você tá pegando o jeito da rua, Alex. Dá pra ver no vínculo.", "minTrust": 3 }
+    ],
+    "npc-tereza": [
+      { "textPtBr": "Dezoito anos de sola gasta e esse bairro ainda me surpreende!" },
+      { "textPtBr": "Se o cachorro tá quieto demais, desconfia, viu?", "zoneId": "rua-das-acacias" },
+      { "textPtBr": "Pega a sombra das árvores, menino, o asfalto tá fritando ovo!", "weather": ["sunny", "heatwave"] },
+      { "textPtBr": "Chuva de verão passa rápido, mas deixa água parada por uma semana.", "weather": ["light_rain", "heavy_rain"] },
+      { "textPtBr": "Ô, Alex! Tá virando agente raiz já!", "minTrust": 3 }
+    ],
+    "npc-bruno": [
+      { "textPtBr": "Vacina em dia e pastel de carne na quarta: equilíbrio perfeito!" },
+      { "textPtBr": "Se o estoque de gelo da caixa térmica acabar, eu surto!" },
+      { "textPtBr": "Fim de expediente na praça é sagrado. Chega junto!", "zoneId": "praca-das-mangueiras" },
+      { "textPtBr": "Esse calor pede água gelada e sombra de mangueira.", "weather": ["heatwave", "sunny"] },
+      { "textPtBr": "Fala, parceiro! Sobrevivendo aos boletos e aos portões?", "minTrust": 2 }
+    ],
+    "npc-carla": [
+      { "textPtBr": "Bom dia! Cartão do SUS na mão que a fila anda mais rápido." },
+      { "textPtBr": "O telefone da UBS não para cinco minutos, misericórdia..." },
+      { "textPtBr": "Quando chove assim, metade falta e a outra metade chega ensopada.", "weather": ["light_rain", "heavy_rain"] },
+      { "textPtBr": "Alex, deixei recado de vizinho separado aqui no balcão!", "minTrust": 2 }
+    ],
+    "npc-dr-rafael": [
+      { "textPtBr": "A faculdade ensina o protocolo; o bairro ensina a realidade." },
+      { "textPtBr": "Fila de cardiologia ainda em quatro meses... precisamos acompanhar de perto." },
+      { "textPtBr": "Na visita domiciliar a gente vê o que o consultório esconde.", "zoneId": "parque-das-flores" },
+      { "textPtBr": "Seus relatórios no e-SUS tão ajudando muito na conduta, Alex.", "minTrust": 2 }
+    ],
+    "npc-silvio": [
+      { "textPtBr": "A Secretaria cobrou a cobertura vacinal de novo hoje cedo..." },
+      { "textPtBr": "Orçamento curto, demanda alta... a matemática nunca fecha sozinha." },
+      { "textPtBr": "Boa produtividade hoje, Alex. Mantém o ritmo sem estourar o prazo.", "minTrust": 2 },
+      { "textPtBr": "Fim de tarde e ainda falta fechar o relatório mensal.", "timeOfDay": ["afternoon", "evening"] }
+    ],
+    "npc-seu-geraldo": [
+      { "textPtBr": "Bateu bucha de sena! Ninguém me segura nessa mesa hoje!" },
+      { "textPtBr": "Café do Zeca de manhã desperta até estátua.", "zoneId": "padaria-seu-zeca" },
+      { "textPtBr": "Sombra de mangueira não tem ar-condicionado que pague!", "weather": ["sunny", "heatwave"] },
+      { "textPtBr": "Fala, agente! Quer saber quem tá em casa hoje?", "minTrust": 2 }
+    ],
+    "npc-seu-zeca": [
+      { "textPtBr": "Pão de queijo quentinho saindo da fornada agora!" },
+      { "textPtBr": "Marmita caprichada pra aguentar o sol da microárea!" },
+      { "textPtBr": "Dia de chuva vende mais cafezinho pingado que água.", "weather": ["light_rain", "heavy_rain"] },
+      { "textPtBr": "Ô Alex, eu prometi caminhar amanhã... hoje só mais uma coxinha!", "minTrust": 2 }
+    ],
+    "npc-dona-nair": [
+      { "textPtBr": "Bolo de fubá no forno e café passado — cheiro bom pela casa!" },
+      { "textPtBr": "Só vim olhar o movimento da Rua das Acácias um instantinho.", "zoneId": "rua-das-acacias" },
+      { "textPtBr": "Ai, esse abafamento me deixa com a cabeça pesada...", "weather": ["heatwave"] },
+      { "textPtBr": "Ô meu filho, sempre bom te ver passando por aqui!", "minTrust": 3 }
+    ],
+    "npc-seu-antonio": [
+      { "textPtBr": "Lembro quando essa rua inteira era só terra batida e pé de goiaba!" },
+      { "textPtBr": "Um dedo de prosa espanta metade da tristeza da casa." },
+      { "textPtBr": "Chuva mansa assim dá saudade dos tempos de oficina...", "weather": ["light_rain", "heavy_rain"] },
+      { "textPtBr": "Entra, Alex! Tenho um causo curto... quer dizer, nem tão curto!", "minTrust": 2 }
+    ],
+    "npc-camila": [
+      { "textPtBr": "Enzo, calça esse tênis logo que já tô atrasada pro segundo turno!" },
+      { "textPtBr": "Entre um trampo e outro, o dia evapora sem eu nem piscar." },
+      { "textPtBr": "Chuva na hora da saída da escola é sempre um caos...", "weather": ["light_rain", "heavy_rain"] },
+      { "textPtBr": "Valeu por lembrar da carteirinha do Enzo, Alex!", "minTrust": 2 }
+    ],
+    "npc-seu-valdir": [
+      { "textPtBr": "Hmph... ninguém mexe nos meus pneus sem pedir licença!" },
+      { "textPtBr": "Quieto, Brutus! Deixa o menino passar na calçada." },
+      { "textPtBr": "Essa chuva vai encher aquelas lonas de novo, que saco...", "weather": ["light_rain", "heavy_rain"] },
+      { "textPtBr": "Até que você não é folgado igual os outros, agente.", "minTrust": 3 }
+    ],
+    "npc-jessica": [
+      { "textPtBr": "Gente, o grupo do bairro hoje tá pegando fogo — 87 áudios!" },
+      { "textPtBr": "Alguém viu aquela postagem sobre vacina? Vou checar antes de mandar..." },
+      { "textPtBr": "Calor de derreter a maquiagem inteira, socorro!", "weather": ["heatwave", "sunny"] },
+      { "textPtBr": "Alex! Se tiver aviso oficial da UBS, manda pra mim que eu fixo no grupo!", "minTrust": 3 }
+    ],
+    "npc-dona-neide": [
+      { "textPtBr": "Mais três bainhas pra entregar antes das seis..." },
+      { "textPtBr": "O Lucas ficou acordado até tarde de novo, fico tão preocupada." },
+      { "textPtBr": "Obrigada por parar pra ouvir sem julgar, Alex.", "minTrust": 2 },
+      { "textPtBr": "Do alto dessa ladeira dá pra ver a chuva chegando lá longe.", "weather": ["cloudy", "light_rain", "heavy_rain"] }
+    ],
+    "npc-lucas": [
+      { "textPtBr": "Fones no máximo... pelo menos o barulho do mundo abaixa um pouco." },
+      { "textPtBr": "Aqui perto do córrego o vento de tarde até ajuda a clarear a mente." },
+      { "textPtBr": "Todo mundo fala pra 'sair mais', mas ninguém pergunta como eu tô." },
+      { "textPtBr": "Valeu por não chegar dando sermão, Alex.", "minTrust": 2 }
+    ],
+    "npc-marina": [
+      { "textPtBr": "Resumo de epidemiologia pronto... só falta sobreviver à prova!" },
+      { "textPtBr": "Alex, você almoçou direito hoje ou viveu só de café da UBS?" },
+      { "textPtBr": "Noite de aula depois de turno inteiro exige café duplo.", "timeOfDay": ["evening"] },
+      { "textPtBr": "Você mudou muito desde o primeiro dia do concurso, sabia?", "minTrust": 3 }
+    ],
+    "npc-seu-raimundo": [
+      { "textPtBr": "Terra boa só precisa de cuidado e mutirão — olha esse canteiro!" },
+      { "textPtBr": "Chuva forte alaga a baixada rápido; tem que ficar esperto.", "weather": ["light_rain", "heavy_rain"] },
+      { "textPtBr": "Quem planta junto cuida do bairro junto." },
+      { "textPtBr": "Trouxe muda de manjericão pra dividir com a turma!", "minTrust": 2 }
+    ],
+    "npc-dona-cleusa": [
+      { "textPtBr": "No Parque das Flores tudo funciona com regra e ata assinada!" },
+      { "textPtBr": "O interfone do Bloco B tá falhando de novo, vou cobrar o zelador." },
+      { "textPtBr": "Se o pessoal da UBS combinar horário certinho, eu ajudo a organizar.", "minTrust": 2 },
+      { "textPtBr": "Sol batendo direto no pátio do condomínio hoje.", "weather": ["sunny", "heatwave"] }
+    ],
+    "npc-dona-marli": [
+      { "textPtBr": "Esse chá de erva-cidreira acalma qualquer tarde agitada." },
+      { "textPtBr": "Na Travessa do Ipê o vento balança as flores amarelas que é uma beleza!", "zoneId": "travessa-do-ipe" },
+      { "textPtBr": "Tô cuidando direitinho dos pés agora, sem andar descalça no quintal.", "minTrust": 2 },
+      { "textPtBr": "Com essa garoa, melhor recolher a roupa do varal.", "weather": ["light_rain", "heavy_rain"] }
+    ],
+    "npc-seu-benedito": [
+      { "textPtBr": "Navalha afiada e conversa em dia: assim que se toca barbearia!" },
+      { "textPtBr": "A sombra dos ipês aqui fora tá melhor que ventilador.", "zoneId": "travessa-do-ipe" },
+      { "textPtBr": "Tô maneirando no sal do torresmo... quase sempre!", "minTrust": 2 },
+      { "textPtBr": "Quem passa na Travessa sem cumprimentar perde a melhor fofoca." }
+    ],
+    "npc-tatiane": [
+      { "textPtBr": "Shhh... o Gael finalmente pegou no sono agora há pouco." },
+      { "textPtBr": "Mãe de primeira viagem dorme com um olho aberto, né?" },
+      { "textPtBr": "Anotando cada vacina no calendário da geladeira!", "minTrust": 2 },
+      { "textPtBr": "Esse calor deixa o bebê todo irritadinho.", "weather": ["heatwave"] }
+    ],
+    "npc-seu-oswaldo": [
+      { "textPtBr": "Poeira seca me aperta o peito... prefiro quando cai uma garoa." },
+      { "textPtBr": "Confiro a validade da bombinha toda segunda-feira agora.", "minTrust": 2 },
+      { "textPtBr": "No silêncio da sala, o rádio de pilha faz companhia boa." },
+      { "textPtBr": "Calor seco demais hoje — tô tomando água devagarinho.", "weather": ["heatwave", "sunny"] }
+    ],
+    "npc-dona-ivete": [
+      { "textPtBr": "A tampa da caixa d'água tá bem amarrada — conferi duas vezes!" },
+      { "textPtBr": "Na Rua São Bento todo mundo se conhece pelo nome da mãe.", "zoneId": "rua-sao-bento" },
+      { "textPtBr": "Troquei o refrigerante por suco de limão sem açúcar... tô tentando!", "minTrust": 2 },
+      { "textPtBr": "Chuva chegando — hora de checar as calhas do muro.", "weather": ["light_rain", "heavy_rain"] }
+    ],
+    "npc-rogerio": [
+      { "textPtBr": "Ficar de repouso pós-cirurgia é mais difícil que trabalhar em obra..." },
+      { "textPtBr": "Joguei fora aquela cartela vencida que o vizinho tinha me dado.", "minTrust": 2 },
+      { "textPtBr": "Cada dia dói menos pra levantar da cadeira — sinal bom." },
+      { "textPtBr": "Se der uma chuva boa hoje, pelo menos refresca o quarto.", "weather": ["light_rain", "heavy_rain"] }
+    ],
+    "npc-dona-sonia": [
+      { "textPtBr": "Deixei os remédios do Hélio separadinhos por cor e horário." },
+      { "textPtBr": "Cuidar de quem a gente ama cansa, mas não troco por nada." },
+      { "textPtBr": "Obrigada por lembrar de perguntar como eu tô também, Alex.", "minTrust": 2 },
+      { "textPtBr": "Fim de tarde tranquilo aqui na São Bento.", "timeOfDay": ["afternoon", "evening"] }
+    ],
+    "npc-renata": [
+      { "textPtBr": "Escova, corte e terapia grátis — bem-vindo ao salão!" },
+      { "textPtBr": "Na porta do salão passa toda notícia da Rua São Bento.", "zoneId": "rua-sao-bento" },
+      { "textPtBr": "Agendei meu preventivo na UBS e ainda convenci duas clientes!", "minTrust": 2 },
+      { "textPtBr": "Com esse mormaço, hoje só cabelo preso!", "weather": ["heatwave", "sunny"] }
+    ]
+  },
+  "topicsByNpcId": {
+    "npc-lucia": [
+      {
+        "id": "lucia-microarea",
+        "labelPtBr": "Dica da microárea",
+        "replyPtBr": "Não tenta abraçar o bairro inteiro correndo, Alex. Olha quem tá na janela certa: Dona Nair sai pro portão depois do meio-dia, e na Travessa do Ipê o Seu Benedito e a Dona Marli aparecem na calçada no começo da tarde.",
+        "expression": "neutral"
+      },
+      {
+        "id": "lucia-equipe",
+        "labelPtBr": "Como tá a equipe hoje?",
+        "replyPtBr": "A Carla segurou vinte fichas só até as nove, o Bruno tá fazendo milagre com o estoque da sala de vacina e o Sílvio tá na cola da planilha. Mesmo cansados, a gente fecha junto.",
+        "expression": "worried",
+        "moodDelta": 2
+      },
+      {
+        "id": "lucia-cafe",
+        "labelPtBr": "Pagar um café / desabafo",
+        "replyPtBr": "Haha, se eu tomar mais um copo viro motor 2.0! Mas valeu pela lembrança. Ver um novato escutando de verdade os moradores tira um peso enorme das minhas costas.",
+        "expression": "happy",
+        "moodDelta": 4,
+        "trustDelta": 1
+      }
+    ],
+    "npc-tereza": [
+      {
+        "id": "tereza-manhas",
+        "labelPtBr": "Segredo de veterana",
+        "replyPtBr": "Quer dica que não tá em manual nenhum? Repara no quintal antes mesmo de bater palmas, e nunca discute com morador debaixo de sol quente. Sombra e escuta abrem qualquer portão.",
+        "expression": "happy",
+        "moodDelta": 3
+      },
+      {
+        "id": "tereza-fofoca",
+        "labelPtBr": "O que a rua tá falando?",
+        "replyPtBr": "O povo comenta tudo! Quando você trata uma casa com respeito, no dia seguinte a vizinha já abre o portão mais mansa. A Rádio Peão trabalha a favor de quem mostra a cara.",
+        "expression": "neutral"
+      },
+      {
+        "id": "tereza-saude",
+        "labelPtBr": "Como anda o seu joelho?",
+        "replyPtBr": "Ih, tá dando uma chiada nas subidas do Alto da Vista, mas não conta pra Lúcia senão ela me prende na recepção! Enquanto eu aguentar andar, meu lugar é na rua.",
+        "expression": "worried",
+        "trustDelta": 1
+      }
+    ],
+    "npc-bruno": [
+      {
+        "id": "bruno-vacina",
+        "labelPtBr": "Movimento da sala de vacina",
+        "replyPtBr": "Hoje o pessoal tá vindo aos poucos, mas quando rola boato no grupo da Jéssica a sala esvazia na hora. Se você acalmar as famílias na rua, já salva meu plantão!",
+        "expression": "neutral"
+      },
+      {
+        "id": "bruno-pastel",
+        "labelPtBr": "Pastel e futebol de quarta",
+        "replyPtBr": "Tô te falando: pastel de carne com caldo de cana cura metade do estresse do SUS! Depois do turno eu colo lá na Praça das Mangueiras — aparece lá pra dar uma respirada.",
+        "expression": "happy",
+        "moodDelta": 5,
+        "trustDelta": 1
+      },
+      {
+        "id": "bruno-dica",
+        "labelPtBr": "Alguma dica de campo?",
+        "replyPtBr": "Sempre passa na mesa de insumos antes de sair no sol das dez. Protetor solar e garrafa cheia fazem diferença absurda no fôlego!",
+        "expression": "happy"
+      }
+    ],
+    "npc-carla": [
+      {
+        "id": "carla-recepcao",
+        "labelPtBr": "Quem passou na recepção?",
+        "replyPtBr": "De manhã cedo veio gente da Rua São Bento perguntar de receita, e o Seu Geraldo passou deixando recado pra você tomar café no Zeca antes das nove!",
+        "expression": "happy"
+      },
+      {
+        "id": "carla-pressao",
+        "labelPtBr": "Dia corrido no balcão?",
+        "replyPtBr": "Menino, teve senhor que queria exame de ressonância pra amanhã de manhã... respirei fundo, expliquei a regulação e consegui encaixar o retorno dele. Haja voz!",
+        "expression": "worried",
+        "moodDelta": 2
+      },
+      {
+        "id": "carla-apoio",
+        "labelPtBr": "Agradecer pela organização",
+        "replyPtBr": "Ô Alex, ouvir um 'obrigada' nesse balcão vale ouro! Qualquer recado da tua microárea eu já deixo marcadinho no sistema pra você.",
+        "expression": "happy",
+        "trustDelta": 1,
+        "moodDelta": 3
+      }
+    ],
+    "npc-dr-rafael": [
+      {
+        "id": "rafael-casos",
+        "labelPtBr": "Algum caso pra ficar de olho?",
+        "replyPtBr": "Fica atento aos idosos que dizem que 'tá tudo ótimo' mas não mostram a caixa de remédio. Às vezes o comprimido acabou há duas semanas e eles ficam com vergonha de avisar.",
+        "expression": "worried"
+      },
+      {
+        "id": "rafael-sus",
+        "labelPtBr": "Adaptação na UBS",
+        "replyPtBr": "Confesso que no começo eu achava que bastava prescrever certinho. Aprendi rápido com você e a Dona Tereza que sem vínculo na casa do paciente, a receita vira papel na gaveta.",
+        "expression": "happy",
+        "trustDelta": 1,
+        "moodDelta": 3
+      },
+      {
+        "id": "rafael-parque",
+        "labelPtBr": "Visitas da tarde",
+        "replyPtBr": "Depois das treze eu costumo subir pro Parque das Flores acompanhar casos crônicos. Se precisar alinhar algum prontuário do e-SUS, me chama!",
+        "expression": "neutral"
+      }
+    ],
+    "npc-silvio": [
+      {
+        "id": "silvio-metas",
+        "labelPtBr": "Como estão as metas do mês?",
+        "replyPtBr": "A Secretaria olha número de visitas cadastradas, cobertura vacinal e controle de foco de dengue. Sincronizar o Tablet aqui na UBS todo dia conta muito pro relatório!",
+        "expression": "neutral"
+      },
+      {
+        "id": "silvio-pressao",
+        "labelPtBr": "Cobrança pesada da Secretaria?",
+        "replyPtBr": "Eu sei que pareço chato cobrando planilha, Alex. Mas se eu não comprovar produção, cortam verba de insumo justamente de quem tá na ponta. Tô tentando equilibrar os pratos.",
+        "expression": "worried",
+        "trustDelta": 1
+      },
+      {
+        "id": "silvio-probatorio",
+        "labelPtBr": "Estágio probatório",
+        "replyPtBr": "No Dia 16 fechamos a primeira avaliação. Quem cumpre a ronda da microárea e mantém vínculo com as famílias passa tranquilo.",
+        "expression": "neutral"
+      }
+    ],
+    "npc-seu-geraldo": [
+      {
+        "id": "geraldo-horarios",
+        "labelPtBr": "Quem encontro na rua agora?",
+        "replyPtBr": "Anota aí: de manhã cedo eu fico no Zeca; depois das nove é dominó aqui na Praça. Na Rua das Acácias a Dona Nair aparece no portão entre meio-dia e quatro, e na Travessa do Ipê o Benedito sai pra calçada à tarde!",
+        "expression": "happy"
+      },
+      {
+        "id": "geraldo-domino",
+        "labelPtBr": "Acompanhar uma jogada",
+        "replyPtBr": "Olha só o golpe: fecha o seis e deixa o adversário comprar o monte inteiro! Hahaha, rir um pouco na sombra recarrega qualquer agente cansado.",
+        "expression": "happy",
+        "moodDelta": 5,
+        "trustDelta": 1
+      },
+      {
+        "id": "geraldo-historia",
+        "labelPtBr": "História do Jardim Esperança",
+        "replyPtBr": "Essas mangueiras da praça foram plantadas há mais de quarenta anos! Todo mutirão bom desse bairro começou debaixo dessa copa.",
+        "expression": "neutral"
+      }
+    ],
+    "npc-seu-zeca": [
+      {
+        "id": "zeca-movimento",
+        "labelPtBr": "Como tá o movimento da padaria?",
+        "replyPtBr": "De manhã sai café igual água! E quando você passa por aqui de colete azul, o pessoal já aproveita pra perguntar se tem vacina na UBS.",
+        "expression": "happy"
+      },
+      {
+        "id": "zeca-caminhada",
+        "labelPtBr": "E a caminhada matinal?",
+        "replyPtBr": "Aí você me pegou no pulo, Alex... dei duas voltas na praça ontem! Tô tentando trocar o segundo salgado por fruta, juro!",
+        "expression": "worried",
+        "trustDelta": 1
+      },
+      {
+        "id": "zeca-energia",
+        "labelPtBr": "Dica pra segurar o turno",
+        "replyPtBr": "Não sai de barriga vazia pro sol não! Um pão de queijo ou uma marmita aqui no balcão segura teu fôlego até o fim do expediente.",
+        "expression": "happy",
+        "moodDelta": 3
+      }
+    ],
+    "npc-dona-nair": [
+      {
+        "id": "nair-bolo",
+        "labelPtBr": "Cheirinho de bolo hoje?",
+        "replyPtBr": "Bolo de fubá com erva-doce! E antes que você faça cara de fiscal, coloquei metade do açúcar que eu usava antes, viu?",
+        "expression": "happy",
+        "moodDelta": 4,
+        "trustDelta": 1
+      },
+      {
+        "id": "nair-filha",
+        "labelPtBr": "Notícias da sua filha?",
+        "replyPtBr": "Ela ligou domingo e ficou me cobrando se eu tô medindo a pressão. Falei que agora tenho um agente chato — quer dizer, atencioso — passando aqui!",
+        "expression": "happy"
+      },
+      {
+        "id": "nair-vizinhos",
+        "labelPtBr": "Como estão os vizinhos?",
+        "replyPtBr": "O Seu Antônio tá falando sozinho com o rádio de novo — quando puder, dá uma passada lá que ele fica todo animado!",
+        "expression": "neutral"
+      }
+    ],
+    "npc-seu-antonio": [
+      {
+        "id": "antonio-causo",
+        "labelPtBr": "Ouvir um causo rápido",
+        "replyPtBr": "Em 1984 caiu uma chuva tão forte que uma bacia de roupa desceu a Rua das Acácias parecendo barquinho! Hahaha, hoje pelo menos a gente tem calçamento.",
+        "expression": "happy",
+        "moodDelta": 4,
+        "trustDelta": 1
+      },
+      {
+        "id": "antonio-praca",
+        "labelPtBr": "Vai descer pra Praça hoje?",
+        "replyPtBr": "Tô criando coragem pra desafiar o Seu Geraldo no dominó. Ele se acha invencível, mas eu ainda tenho a memória afiada!",
+        "expression": "happy"
+      },
+      {
+        "id": "antonio-remedios",
+        "labelPtBr": "Tudo certo com os remédios?",
+        "replyPtBr": "Tudo marcadinho no papel que você me ajudou a colar na porta da geladeira. Agora não confundo mais o da manhã com o da noite.",
+        "expression": "neutral"
+      }
+    ],
+    "npc-camila": [
+      {
+        "id": "camila-enzo",
+        "labelPtBr": "Como tá o Enzo?",
+        "replyPtBr": "Cheio de energia, correndo pela sala! Depois que a gente organizou a carteirinha dele na UBS, tirei um peso enorme da cabeça.",
+        "expression": "happy",
+        "trustDelta": 1
+      },
+      {
+        "id": "camila-rotina",
+        "labelPtBr": "Conseguindo descansar?",
+        "replyPtBr": "Dois empregos não dão muita folga, mas a vizinha me ajudou a buscar o Enzo ontem. Saber que a gente não tá sozinha muda tudo.",
+        "expression": "worried",
+        "moodDelta": 2
+      },
+      {
+        "id": "camila-quintal",
+        "labelPtBr": "Tudo seco no quintal?",
+        "replyPtBr": "Virei todos os baldes depois da última chuva! Até o Enzo virou 'inspetor de mosquito' lá atrás.",
+        "expression": "happy"
+      }
+    ],
+    "npc-seu-valdir": [
+      {
+        "id": "valdir-brutus",
+        "labelPtBr": "Como anda o Brutus?",
+        "replyPtBr": "Aquele vira-lata só faz cena pra desconhecido. Se você trouxe petisco ou falou calmo com ele, já ganhou guarda-costas na rua.",
+        "expression": "neutral",
+        "trustDelta": 1
+      },
+      {
+        "id": "valdir-oficina",
+        "labelPtBr": "Saudade da oficina?",
+        "replyPtBr": "Trinta anos consertando motor não saem da cabeça da noite pro dia. Por isso guardei tanta peça... mas sei que pneu com água não dá.",
+        "expression": "worried"
+      },
+      {
+        "id": "valdir-bairro",
+        "labelPtBr": "Precisando de algum conserto?",
+        "replyPtBr": "Se quebrarem algum banco da praça ou portão da horta comunitária, me avisa. Eu reclamo, mas eu conserto.",
+        "expression": "happy",
+        "moodDelta": 3
+      }
+    ],
+    "npc-jessica": [
+      {
+        "id": "jessica-grupo",
+        "labelPtBr": "Novidades no grupo do bairro?",
+        "replyPtBr": "Hoje inventaram que a UBS ia fechar pra reforma — mentira pura! Já mandei o horário certinho lá pra cortar o boato pela raiz.",
+        "expression": "happy",
+        "trustDelta": 1
+      },
+      {
+        "id": "jessica-vendas",
+        "labelPtBr": "Como vão as vendas?",
+        "replyPtBr": "Tô vendendo protetor solar igual água nesse verão! Até recomendo o da UBS pra quem tá sem grana — saúde primeiro, né?",
+        "expression": "happy",
+        "moodDelta": 3
+      },
+      {
+        "id": "jessica-alto",
+        "labelPtBr": "Como tá o Alto da Vista?",
+        "replyPtBr": "Subida braba, mas a vista compensa! A Dona Neide tá trabalhando dobrado na costura essa semana, bom dar uma passada lá.",
+        "expression": "neutral"
+      }
+    ],
+    "npc-dona-neide": [
+      {
+        "id": "neide-costura",
+        "labelPtBr": "Muitas encomendas hoje?",
+        "replyPtBr": "Graças a Deus tem serviço, mas as costas cobram. Pelo menos quando converso um pouco, o tempo passa mais leve.",
+        "expression": "neutral",
+        "moodDelta": 2
+      },
+      {
+        "id": "neide-lucas",
+        "labelPtBr": "Como anda o Lucas?",
+        "replyPtBr": "Ele anda descendo até a Vila do Córrego pra escutar música perto da horta. Já é um começo sair um pouco do quarto, né?",
+        "expression": "worried",
+        "trustDelta": 1
+      },
+      {
+        "id": "neide-apoio",
+        "labelPtBr": "Lembrar do acolhimento na UBS",
+        "replyPtBr": "Saber que o Dr. Rafael e a equipe escutam sem pressa me deu coragem pra marcar o atendimento. Obrigada, Alex.",
+        "expression": "happy"
+      }
+    ],
+    "npc-lucas": [
+      {
+        "id": "lucas-musica",
+        "labelPtBr": "O que você tá ouvindo?",
+        "replyPtBr": "Uns beats lo-fi e rap nacional das antigas. Ajuda a organizar a cabeça quando tudo parece barulho demais.",
+        "expression": "neutral",
+        "moodDelta": 3
+      },
+      {
+        "id": "lucas-horta",
+        "labelPtBr": "Curtiu a horta do Seu Raimundo?",
+        "replyPtBr": "Ele me chamou pra ajudar a regar ontem sem ficar me fazendo mil perguntas. Até que mexer com terra acalma mesmo.",
+        "expression": "happy",
+        "trustDelta": 1
+      },
+      {
+        "id": "lucas-mae",
+        "labelPtBr": "Conversou com a Dona Neide?",
+        "replyPtBr": "Sei que ela se preocupa demais... vou tentar jantar com ela na mesa hoje sem o celular.",
+        "expression": "neutral"
+      }
+    ],
+    "npc-marina": [
+      {
+        "id": "marina-faculdade",
+        "labelPtBr": "Como tão as aulas?",
+        "replyPtBr": "O professor passou um seminário gigante de saúde coletiva. Tuas histórias da microárea viraram metade dos meus exemplos!",
+        "expression": "happy",
+        "moodDelta": 4
+      },
+      {
+        "id": "marina-equilibrio",
+        "labelPtBr": "Desabafar sobre o expediente",
+        "replyPtBr": "Respira, Alex. Você não precisa salvar a cidade inteira num dia só. Faz tua parte bem feita e guarda energia pra sua vida também.",
+        "expression": "happy",
+        "moodDelta": 5,
+        "trustDelta": 1
+      },
+      {
+        "id": "marina-estudo",
+        "labelPtBr": "Dica pros estudos",
+        "replyPtBr": "Passa na banca ou na faculdade quando sobrar um tempo — cada aula assistida facilita muito as provas no fim do ato.",
+        "expression": "neutral"
+      }
+    ],
+    "npc-seu-raimundo": [
+      {
+        "id": "raimundo-horta",
+        "labelPtBr": "Como tá a horta comunitária?",
+        "replyPtBr": "Alface, cebolinha e boldo crescendo bonito! Com mais gente nos mutirões, esse terreno vai alimentar metade da Vila do Córrego.",
+        "expression": "happy",
+        "moodDelta": 4,
+        "trustDelta": 1
+      },
+      {
+        "id": "raimundo-corrego",
+        "labelPtBr": "Risco de alagamento?",
+        "replyPtBr": "Quando chove forte, o bueiro da curva entope rápido. Limpeza de lixo no terreno evita água parada e enchente ao mesmo tempo.",
+        "expression": "worried"
+      },
+      {
+        "id": "raimundo-lucas",
+        "labelPtBr": "E o Lucas por aqui?",
+        "replyPtBr": "Menino bom, só precisava de um canto sem cobrança. Deixei um canteiro de temperos por conta dele!",
+        "expression": "happy"
+      }
+    ],
+    "npc-dona-cleusa": [
+      {
+        "id": "cleusa-condominio",
+        "labelPtBr": "Como tá o Parque das Flores?",
+        "replyPtBr": "No Bloco A tá tudo alinhado; no Bloco B ainda tem morador esquecendo pratinho de planta na sacada. Já passei circular!",
+        "expression": "neutral"
+      },
+      {
+        "id": "cleusa-parceria",
+        "labelPtBr": "Organizar visitas dos blocos",
+        "replyPtBr": "Quando você avisa no interfone e vem uniformizado, o pessoal atende rapidinho. Parceria organizada funciona!",
+        "expression": "happy",
+        "trustDelta": 1
+      },
+      {
+        "id": "cleusa-dr-rafael",
+        "labelPtBr": "Dr. Rafael passou por aqui?",
+        "replyPtBr": "Sim, atendeu dois acamados no térreo hoje à tarde. Os moradores elogiaram muito a equipe da UBS.",
+        "expression": "happy",
+        "moodDelta": 3
+      }
+    ],
+    "npc-dona-marli": [
+      {
+        "id": "marli-pes",
+        "labelPtBr": "Como anda o cuidado com os pés?",
+        "replyPtBr": "Tô usando o espelhinho todo dia depois do banho e nunca mais andei descalça no cimento quente. Bem melhor!",
+        "expression": "happy",
+        "trustDelta": 1
+      },
+      {
+        "id": "marli-travessa",
+        "labelPtBr": "Movimento na Travessa do Ipê",
+        "replyPtBr": "O Seu Benedito vive conversando na calçada e a Tatiane tá toda dedicada ao bebezinho dela. Rua boa de morar!",
+        "expression": "happy",
+        "moodDelta": 2
+      },
+      {
+        "id": "marli-cha",
+        "labelPtBr": "Aceitar um gole de chá",
+        "replyPtBr": "Erva-cidreira fresquinha do quintal — sem açúcar! Dá uma acalmada boa na correria.",
+        "expression": "happy",
+        "moodDelta": 4
+      }
+    ],
+    "npc-seu-benedito": [
+      {
+        "id": "benedito-barbearia",
+        "labelPtBr": "Papo de barbearia",
+        "replyPtBr": "Aqui na cadeira o pessoal confessa tudo: quem tá com a pressão alta, quem fugiu do exame... eu já mando tudo pra UBS!",
+        "expression": "happy",
+        "moodDelta": 3,
+        "trustDelta": 1
+      },
+      {
+        "id": "benedito-pressao",
+        "labelPtBr": "Aferiu a pressão essa semana?",
+        "replyPtBr": "Aferi sim, deu 13 por 8! O segredo foi diminuir o sal e parar de brigar com o juiz do jogo na TV.",
+        "expression": "happy"
+      },
+      {
+        "id": "benedito-vizinhos",
+        "labelPtBr": "Notícias da Travessa",
+        "replyPtBr": "O Seu Oswaldo anda mais animado desde que você revisou a bombinha dele. Fez bem danado pro homem!",
+        "expression": "neutral"
+      }
+    ],
+    "npc-tatiane": [
+      {
+        "id": "tatiane-gael",
+        "labelPtBr": "Como tá o pequeno Gael?",
+        "replyPtBr": "Ganhando peso direitinho e rindo pra todo mundo! A enfermeira Lúcia elogiou a caderneta dele na consulta.",
+        "expression": "happy",
+        "moodDelta": 4,
+        "trustDelta": 1
+      },
+      {
+        "id": "tatiane-puerperio",
+        "labelPtBr": "E você, tá se cuidando?",
+        "replyPtBr": "Tô tentando dormir quando ele dorme e aceitar ajuda da minha mãe. Antes eu achava que tinha que dar conta de tudo sozinha.",
+        "expression": "neutral"
+      },
+      {
+        "id": "tatiane-vacina",
+        "labelPtBr": "Próxima vacina no calendário",
+        "replyPtBr": "Já deixei o lembrete no celular pro dia certinho. O Bruno da sala de vacina é super cuidadoso com bebê!",
+        "expression": "happy"
+      }
+    ],
+    "npc-seu-oswaldo": [
+      {
+        "id": "oswaldo-respiracao",
+        "labelPtBr": "Como tá o fôlego hoje?",
+        "replyPtBr": "Com a bombinha nova na validade e a janela limpa de poeira, tô respirando sem chiado. Outro mundo, rapaz!",
+        "expression": "happy",
+        "trustDelta": 1
+      },
+      {
+        "id": "oswaldo-radio",
+        "labelPtBr": "O que tá passando no rádio?",
+        "replyPtBr": "Previsão do tempo e música sertaneja raiz! O locutor falou que vai chover no fim da semana — bom pra baixar a poeira.",
+        "expression": "neutral",
+        "moodDelta": 2
+      },
+      {
+        "id": "oswaldo-dica",
+        "labelPtBr": "Algum recado pros vizinhos?",
+        "replyPtBr": "Fala pro Benedito guardar o jornal de domingo pra mim, que eu gosto de fazer as palavras cruzadas!",
+        "expression": "happy"
+      }
+    ],
+    "npc-dona-ivete": [
+      {
+        "id": "ivete-caixa",
+        "labelPtBr": "Caixa d'água bem vedada?",
+        "replyPtBr": "Firme igual cofre! Depois da vistoria com você eu nunca mais deixei tampa frouxa nem balde destampado.",
+        "expression": "happy",
+        "trustDelta": 1
+      },
+      {
+        "id": "ivete-alimentacao",
+        "labelPtBr": "Como vai a glicemia?",
+        "replyPtBr": "Cortando o pão branco à noite e caminhando até a praça com a Renata. Já tô me sentindo bem mais disposta!",
+        "expression": "happy",
+        "moodDelta": 3
+      },
+      {
+        "id": "ivete-saobento",
+        "labelPtBr": "Novidades da Rua São Bento",
+        "replyPtBr": "O Rogério já tá andando pelo quintal sem mancar tanto, e a Dona Sônia agradeceu muito sua visita!",
+        "expression": "neutral"
+      }
+    ],
+    "npc-rogerio": [
+      {
+        "id": "rogerio-recuperacao",
+        "labelPtBr": "Como vai a recuperação?",
+        "replyPtBr": "Os pontos cicatrizaram certinho depois que parei de inventar remédio por conta própria. Obrigado pelo puxão de orelha!",
+        "expression": "happy",
+        "trustDelta": 1
+      },
+      {
+        "id": "rogerio-trabalho",
+        "labelPtBr": "Ansioso pra voltar à ativa?",
+        "replyPtBr": "Demais! Mas prometi pro Dr. Rafael esperar a alta completa pra não ter que operar de novo.",
+        "expression": "neutral",
+        "moodDelta": 2
+      },
+      {
+        "id": "rogerio-vizinhos",
+        "labelPtBr": "Os vizinhos tão dando força?",
+        "replyPtBr": "A Dona Ivete trouxe sopa ontem e a Renata me emprestou umas revistas. Bairro unido faz diferença!",
+        "expression": "happy"
+      }
+    ],
+    "npc-dona-sonia": [
+      {
+        "id": "sonia-helio",
+        "labelPtBr": "Como tá o Seu Hélio hoje?",
+        "replyPtBr": "Hoje ele lembrou de todas as músicas antigas no café da manhã e ficou super calmo. Dias assim aquecem o coração.",
+        "expression": "happy",
+        "moodDelta": 4,
+        "trustDelta": 1
+      },
+      {
+        "id": "sonia-descanso",
+        "labelPtBr": "Conseguiu um tempinho pra você?",
+        "replyPtBr": "Minha sobrinha ficou com ele duas horas ontem e eu consegui ir ao salão da Renata! Voltei renovada.",
+        "expression": "happy"
+      },
+      {
+        "id": "sonia-organizacao",
+        "labelPtBr": "Tudo certo com as receitas?",
+        "replyPtBr": "A caixinha organizadora por turno salvou minha rotina. Não sobrou nem faltou nenhum comprimido.",
+        "expression": "neutral"
+      }
+    ],
+    "npc-renata": [
+      {
+        "id": "renata-salao",
+        "labelPtBr": "Qual a boa do salão hoje?",
+        "replyPtBr": "Lotado desde as nove! E olha: já convenci três clientes a atualizar o preventivo lá na UBS. Tô virando tua assistente!",
+        "expression": "happy",
+        "moodDelta": 4,
+        "trustDelta": 1
+      },
+      {
+        "id": "renata-caminhada",
+        "labelPtBr": "Grupo de caminhada da rua",
+        "replyPtBr": "Eu e a Dona Ivete tamos puxando caminhada cedinho antes do sol esquentar. Se quiser acompanhar um dia, chega junto!",
+        "expression": "happy"
+      },
+      {
+        "id": "renata-fofoca",
+        "labelPtBr": "O que falam da UBS por aqui?",
+        "replyPtBr": "O povo notou que agora tem agente passando com calma na Rua São Bento. Fazia tempo que a rua não se sentia tão lembrada!",
+        "expression": "happy"
+      }
+    ]
+  },
+  "ambientPairs": [
+    {
+      "id": "pair-ubs-lucia-tereza",
+      "zoneId": "ubs-jardim-esperanca",
+      "npcA": "npc-lucia",
+      "npcB": "npc-tereza",
+      "turns": [
+        { "npcId": "npc-lucia", "textPtBr": "Tereza, a lista de gestantes e idosos da Microárea 04 já subiu no sistema?" },
+        { "npcId": "npc-tereza", "textPtBr": "Subiu sim, chefe! E o Alex já tá pegando o ritmo dos portões." },
+        { "npcId": "npc-lucia", "textPtBr": "Ótimo. Só lembra ele de não pular o café e a água nesse calor." }
+      ]
+    },
+    {
+      "id": "pair-ubs-bruno-carla",
+      "zoneId": "ubs-jardim-esperanca",
+      "npcA": "npc-bruno",
+      "npcB": "npc-carla",
+      "turns": [
+        { "npcId": "npc-bruno", "textPtBr": "Carla, sobrou alguém pra vacina da gripe antes do almoço?" },
+        { "npcId": "npc-carla", "textPtBr": "Três fichas, Bruno! E vê se não come meu biscoito da copa de novo!" },
+        { "npcId": "npc-bruno", "textPtBr": "Calúnia! Foi o vento que abriu o pacote..." }
+      ]
+    },
+    {
+      "id": "pair-ubs-rafael-lucia",
+      "zoneId": "ubs-jardim-esperanca",
+      "npcA": "npc-dr-rafael",
+      "npcB": "npc-lucia",
+      "turns": [
+        { "npcId": "npc-dr-rafael", "textPtBr": "Lúcia, a regulação da cardiologia ainda tá travada há três meses..." },
+        { "npcId": "npc-lucia", "textPtBr": "Vamos segurar o acompanhamento aqui na ponta com os ACS, doutor." }
+      ]
+    },
+    {
+      "id": "pair-ubs-silvio-carla",
+      "zoneId": "ubs-jardim-esperanca",
+      "npcA": "npc-silvio",
+      "npcB": "npc-carla",
+      "turns": [
+        { "npcId": "npc-silvio", "textPtBr": "Carla, a Secretaria pediu o fechamento do e-SUS até o fim da tarde." },
+        { "npcId": "npc-carla", "textPtBr": "Pode deixar, Sílvio — assim que o pessoal sincronizar o tablet eu fecho!" }
+      ]
+    },
+    {
+      "id": "pair-ubs-tereza-bruno",
+      "zoneId": "ubs-jardim-esperanca",
+      "npcA": "npc-tereza",
+      "npcB": "npc-bruno",
+      "turns": [
+        { "npcId": "npc-tereza", "textPtBr": "Bruno, separa caixa térmica extra que o povo da Travessa vai vacinar!" },
+        { "npcId": "npc-bruno", "textPtBr": "Aí sim, Dona Tereza! Com você na rua a sala de vacina não fica vazia." }
+      ]
+    },
+    {
+      "id": "pair-padaria-zeca-geraldo",
+      "zoneId": "padaria-seu-zeca",
+      "npcA": "npc-seu-zeca",
+      "npcB": "npc-seu-geraldo",
+      "turns": [
+        { "npcId": "npc-seu-zeca", "textPtBr": "O de sempre, Geraldo? Pingado forte e pão na chapa?" },
+        { "npcId": "npc-seu-geraldo", "textPtBr": "Com pouca manteiga hoje, Zeca, senão a enfermeira da UBS puxa nossa orelha!" },
+        { "npcId": "npc-seu-zeca", "textPtBr": "Hahaha, tá certo! O nosso agente novo tá de olho em nós dois." }
+      ]
+    },
+    {
+      "id": "pair-praca-geraldo-bruno",
+      "zoneId": "praca-das-mangueiras",
+      "npcA": "npc-seu-geraldo",
+      "npcB": "npc-bruno",
+      "weatherExclude": ["heavy_rain"],
+      "turns": [
+        { "npcId": "npc-seu-geraldo", "textPtBr": "Chegou atrasado pro dominó de novo, Bruno!" },
+        { "npcId": "npc-bruno", "textPtBr": "Tava fechando a sala de vacina, Seu Geraldo! Prepara que hoje eu ganho!" },
+        { "npcId": "npc-seu-geraldo", "textPtBr": "Sonhar não paga imposto, meu rapaz! Senta aí." }
+      ]
+    },
+    {
+      "id": "pair-acacias-nair-tereza",
+      "zoneId": "rua-das-acacias",
+      "npcA": "npc-dona-nair",
+      "npcB": "npc-tereza",
+      "weatherExclude": ["heavy_rain"],
+      "turns": [
+        { "npcId": "npc-dona-nair", "textPtBr": "Ô Tereza! Entra pra tomar um café, fiz bolo de fubá!" },
+        { "npcId": "npc-tereza", "textPtBr": "Só se você me jurar que tomou o remédio da pressão hoje cedo, Nair!" },
+        { "npcId": "npc-dona-nair", "textPtBr": "Tomei sim, mulher! Vocês da UBS combinam as perguntas, né?" }
+      ]
+    },
+    {
+      "id": "pair-ipe-marli-benedito",
+      "zoneId": "travessa-do-ipe",
+      "npcA": "npc-dona-marli",
+      "npcB": "npc-seu-benedito",
+      "weatherExclude": ["heavy_rain"],
+      "turns": [
+        { "npcId": "npc-seu-benedito", "textPtBr": "Boa tarde, Dona Marli! Esse ipê amarelo tá bonito demais hoje, né?" },
+        { "npcId": "npc-dona-marli", "textPtBr": "Lindo, Seu Benedito! E o pessoal da UBS passou cedinho olhando a rua toda." }
+      ]
+    },
+    {
+      "id": "pair-saobento-ivete-renata",
+      "zoneId": "rua-sao-bento",
+      "npcA": "npc-dona-ivete",
+      "npcB": "npc-renata",
+      "weatherExclude": ["heavy_rain"],
+      "turns": [
+        { "npcId": "npc-renata", "textPtBr": "Dona Ivete, tá de pé nossa caminhada amanhã às sete?" },
+        { "npcId": "npc-dona-ivete", "textPtBr": "Com certeza, Renata! Tênis já tá separado perto da porta!" }
+      ]
+    },
+    {
+      "id": "pair-alto-neide-jessica",
+      "zoneId": "alto-da-vista",
+      "npcA": "npc-dona-neide",
+      "npcB": "npc-jessica",
+      "turns": [
+        { "npcId": "npc-jessica", "textPtBr": "Dona Neide, a saia que a senhora ajustou ficou perfeita! Postei até nos stories!" },
+        { "npcId": "npc-dona-neide", "textPtBr": "Obrigada, Jéssica! Só não inventa fofoca da UBS no grupo hoje, tá?" },
+        { "npcId": "npc-jessica", "textPtBr": "Prometo! Agora eu checo com o Alex antes de encaminhar!" }
+      ]
+    },
+    {
+      "id": "pair-corrego-raimundo-lucas",
+      "zoneId": "vila-do-corrego",
+      "npcA": "npc-seu-raimundo",
+      "npcB": "npc-lucas",
+      "turns": [
+        { "npcId": "npc-seu-raimundo", "textPtBr": "Lucas, aquele canteiro de cebolinha que você regou já tá brotando!" },
+        { "npcId": "npc-lucas", "textPtBr": "Sério? Legal... amanhã eu passo mais cedo pra ajudar na adubação." }
+      ]
+    },
+    {
+      "id": "pair-parque-cleusa-rafael",
+      "zoneId": "parque-das-flores",
+      "npcA": "npc-dona-cleusa",
+      "npcB": "npc-dr-rafael",
+      "turns": [
+        { "npcId": "npc-dona-cleusa", "textPtBr": "Doutor Rafael, deixei a lista dos idosos do Bloco A separada na portaria." },
+        { "npcId": "npc-dr-rafael", "textPtBr": "Excelente organização, Dona Cleusa! Assim a visita rende muito mais." }
+      ]
+    }
+  ]
+}

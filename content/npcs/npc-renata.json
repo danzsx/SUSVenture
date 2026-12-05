@@ -1,0 +1,48 @@
+{
+  "id": "npc-renata",
+  "name": "Renata",
+  "role": "resident",
+  "title": "Cabeleireira de Bairro — Rua São Bento, 23",
+  "householdId": "house-saobento-23",
+  "appearance": {
+    "body": "adult_f",
+    "skinTone": "parda_02",
+    "hair": "curly_dark",
+    "outfit": "influencer_purple",
+    "accessory": "none",
+    "spriteKey": "char-npc-renata",
+    "portraitKey": "portrait-npc-renata"
+  },
+  "personalityTraits": ["fast_talker", "warm", "overworked"],
+  "greetingPtBr": "Entra correndo que a próxima cliente chega em quinze minutos! Eu sei tudo o que rola nessa rua, menos onde guardei meu pedido de exame.",
+  "initialTrust": 1,
+  "initialAdherence": 36,
+  "socialLinks": [
+    { "targetNpcId": "npc-camila", "relation": "customer", "weight": 0.3 },
+    { "targetNpcId": "npc-dona-ivete", "relation": "neighbor_friend", "weight": 0.25 }
+  ],
+  "schedule": [
+    {
+      "startMin": 420,
+      "endMin": 750,
+      "zoneId": "int-house-saobento-23",
+      "anchor": "sb23_living",
+      "facing": "down"
+    },
+    {
+      "startMin": 750,
+      "endMin": 900,
+      "zoneId": "rua-sao-bento",
+      "anchor": "sb_house23_gate",
+      "facing": "down",
+      "weatherExclude": ["heavy_rain"]
+    },
+    {
+      "startMin": 900,
+      "endMin": 1410,
+      "zoneId": "int-house-saobento-23",
+      "anchor": "sb23_living",
+      "facing": "down"
+    }
+  ]
+}

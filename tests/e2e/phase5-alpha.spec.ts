@@ -12,6 +12,8 @@ test.describe('Fase 5 — Versão Alpha (Alto da Vista, Av. Brasilinha, Eventos 
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
     await page.goto('/');
+
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     // 1. Avança para Dia 18 (Ato II) -> Onda de Boatos aparece no banner do HUD!
@@ -69,6 +71,7 @@ test.describe('Fase 5 — Versão Alpha (Alto da Vista, Av. Brasilinha, Eventos 
 
     // 4. Confere Missões e Alertas no Tablet e-SUS
     await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.openTablet());
+    await page.getByTestId('tablet-missions-btn').click();
     await expect(page.getByTestId('tablet-campaign-section')).toBeVisible();
     await expect(page.getByTestId('tablet-quest-q-act2-02')).toContainText('Concluída');
     await expect(page.getByTestId('tablet-quest-q-act2-03')).toContainText('Concluída');
@@ -77,6 +80,7 @@ test.describe('Fase 5 — Versão Alpha (Alto da Vista, Av. Brasilinha, Eventos 
     // 5. Salva e recarrega (Save v5)
     await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.saveGame());
     await page.reload();
+    await page.getByTestId('menu-story').click();
     await page.waitForFunction(() => Boolean(window.__SUSVENTURE_DEBUG__?.isReady()));
 
     const reloaded = await page.evaluate(() => window.__SUSVENTURE_DEBUG__!.getStateSnapshot());
